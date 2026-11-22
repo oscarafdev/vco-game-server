@@ -1,3 +1,4 @@
+#include "game_fixture.hpp"
 #include "actor_storage_fixture.hpp"
 #include "vco/game/guild_commit.hpp"
 #include "vco/social/guild_projection.hpp"
@@ -12,9 +13,7 @@ void check(bool ok, const char *why) {
 void guild_service_tests() {
     using namespace vco;
     using namespace vco::game;
-    auto config = read_json("config/server.json");
-    if (auto path = std::getenv("VCO_RESOURCE_PATH"))
-        config["ResourcePath"] = path;
+    auto config = game_fixture_settings();
     Data data(config);
     ActorStorageFixture fixture;
     auto state = std::make_shared<vco::social::State>(data.packets, read_json("data/contracts/social.json"));

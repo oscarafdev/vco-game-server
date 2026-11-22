@@ -1,3 +1,4 @@
+#include "game_fixture.hpp"
 #include "persistence_fixture.hpp"
 #include "vco/game/items.hpp"
 #include "vco/game/player.hpp"
@@ -48,9 +49,7 @@ void tutorial_tests() {
     auto invalid = rules["Progress"];
     check(!tutorial::moved(invalid, std::numeric_limits<float>::quiet_NaN(), rules),
           "Invalid movement cannot advance the guide");
-    auto config = read_json("config/server.json");
-    if (auto path = std::getenv("VCO_RESOURCE_PATH"))
-        config["ResourcePath"] = path;
+    auto config = game_fixture_settings();
     Data data(config);
     Player p(data, "tutorial");
     auto record = data.character_defaults;

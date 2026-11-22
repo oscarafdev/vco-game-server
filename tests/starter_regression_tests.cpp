@@ -1,3 +1,4 @@
+#include "game_fixture.hpp"
 #include "persistence_fixture.hpp"
 #include "vco/game/items.hpp"
 #include <set>
@@ -10,7 +11,7 @@ void check(bool condition, const char *reason) {
 void starter_regression_tests() {
     using namespace vco;
     using namespace vco::game;
-    auto config = read_json("config/server.json");
+    auto config = game_fixture_settings();
     config["Language"] = "es";
     Data data(config);
     check(data.text("item.healthFull", "fallback") == "Tu salud ya está al máximo.",

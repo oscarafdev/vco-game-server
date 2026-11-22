@@ -1,3 +1,4 @@
+#include "game_fixture.hpp"
 #include "actor_storage_fixture.hpp"
 #include "vco/game/account_directory.hpp"
 #include "vco/game/items.hpp"
@@ -11,9 +12,7 @@ void check(bool ok, const char *why) {
 void mail_tests() {
     using namespace vco;
     using namespace vco::game;
-    auto config = read_json("config/server.json");
-    if (auto path = std::getenv("VCO_RESOURCE_PATH"))
-        config["ResourcePath"] = path;
+    auto config = game_fixture_settings();
     Data data(config);
     auto sender = std::make_shared<Player>(data, "mail-sender"),
          receiver = std::make_shared<Player>(data, "mail-receiver");

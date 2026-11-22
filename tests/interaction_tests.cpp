@@ -1,3 +1,4 @@
+#include "game_fixture.hpp"
 #include "vco/game/player.hpp"
 #include "vco/game/world.hpp"
 namespace {
@@ -9,9 +10,7 @@ void check(bool ok, const char *reason) {
 void interaction_tests() {
     using namespace vco;
     using namespace vco::game;
-    auto config = read_json("config/server.json");
-    if (auto path = std::getenv("VCO_RESOURCE_PATH"))
-        config["ResourcePath"] = path;
+    auto config = game_fixture_settings();
     Data data(config);
     data.rules["Combat"]["DamageSpreadPercent"] = 0;
     auto make = [&](const std::string &name, int object) {

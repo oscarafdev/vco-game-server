@@ -1,3 +1,4 @@
+#include "game_fixture.hpp"
 #include "persistence_fixture.hpp"
 #include "vco/game/player.hpp"
 #include <limits>
@@ -16,7 +17,7 @@ void ocean_map_tests() {
         std::cout << "SKIP native ocean frame checks: original client resources not mounted\n";
         return;
     }
-    auto config = read_json("config/server.json");
+    auto config = game_fixture_settings();
     config["ResourcePath"] = path;
     Data data(config);
     auto record = data.character_defaults;

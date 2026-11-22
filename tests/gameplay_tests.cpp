@@ -1,3 +1,4 @@
+#include "game_fixture.hpp"
 #include "vco/game/items.hpp"
 #include "vco/game/player.hpp"
 namespace {
@@ -9,9 +10,7 @@ void check(bool condition, const char *reason) {
 void gameplay_tests() {
     using namespace vco;
     using namespace vco::game;
-    auto config = read_json("config/server.json");
-    if (auto path = std::getenv("VCO_RESOURCE_PATH"))
-        config["ResourcePath"] = path;
+    auto config = game_fixture_settings();
     Data data(config);
     auto record = data.character_defaults;
     record["Name"] = "CppGameplay";

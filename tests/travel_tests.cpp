@@ -1,3 +1,4 @@
+#include "game_fixture.hpp"
 #include "vco/game/items.hpp"
 #include "vco/game/link_area.hpp"
 #include "vco/game/player.hpp"
@@ -27,7 +28,7 @@ void travel_tests() {
         std::cout << "PASS link crossing geometry; original travel integration requires VCO_RESOURCE_PATH\n";
         return;
     }
-    auto config = read_json("config/server.json");
+    auto config = game_fixture_settings();
     config["ResourcePath"] = resource;
     Data data(config);
     auto record = data.character_defaults;

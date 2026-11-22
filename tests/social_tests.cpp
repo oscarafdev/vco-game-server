@@ -1,3 +1,4 @@
+#include "game_fixture.hpp"
 #include "persistence_fixture.hpp"
 #include "vco/game/player.hpp"
 #include "vco/game/world.hpp"
@@ -144,9 +145,7 @@ void social_tests() {
     state.leave("b");
     check(has("a", protocol.table_rows("Friends", Json::array({{"Bob", 2}}))),
           "Friend logout removes online bit without removing durable list membership");
-    auto config = read_json("config/server.json");
-    if (auto path = std::getenv("VCO_RESOURCE_PATH"))
-        config["ResourcePath"] = path;
+    auto config = game_fixture_settings();
     game::Data data(config);
     auto p = std::make_shared<game::Player>(data, "friend-fixture");
     auto record = data.character_defaults;

@@ -1,3 +1,4 @@
+#include "game_fixture.hpp"
 #include "vco/game/data.hpp"
 #include "vco/game/player.hpp"
 #include "vco/protocol/guild_packets.hpp"
@@ -9,7 +10,7 @@ void protocol_parity() {
     auto fixtures = read_json("data/contracts/packet-fixtures.json");
     auto catalog = read_json("data/game/itemprops.json");
     auto creation = read_json("data/game/creation.json");
-    game::Data data(read_json("config/server.json"));
+    game::Data data(game_fixture_settings());
     for (auto &fixture : fixtures) {
         std::string operation = fixture["operation"];
         auto &args = fixture["arguments"];

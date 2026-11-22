@@ -1,3 +1,4 @@
+#include "game_fixture.hpp"
 #include "persistence_fixture.hpp"
 #include "vco/game/player.hpp"
 #include "vco/game/world.hpp"
@@ -10,9 +11,7 @@ void check(bool ok, const char *why) {
 void pet_tests() {
     using namespace vco;
     using namespace vco::game;
-    auto config = read_json("config/server.json");
-    if (auto path = std::getenv("VCO_RESOURCE_PATH"))
-        config["ResourcePath"] = path;
+    auto config = game_fixture_settings();
     Data data(config);
     const Json *vendor = nullptr;
     for (auto &npc : data.npcs)
