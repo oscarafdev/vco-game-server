@@ -1,0 +1,92 @@
+{
+  "Enabled": true,
+  "DeckSpawn": [
+    0,
+    15.21172,
+    -33.2
+  ],
+  "BattleSpawn": [
+    0,
+    0,
+    0
+  ],
+  "HighSeasSpawn": [
+    -741,
+    0,
+    -180
+  ],
+  "StartingSailors": 10,
+  "Actors": [
+    {
+      "Id": 91001,
+      "Scene": 1900002,
+      "Model": 3201033,
+      "Name": "IDName00005207",
+      "X": 0,
+      "Y": 15.21172,
+      "Z": -35,
+      "ChatSet": "npc00001"
+    },
+    {
+      "Id": 91002,
+      "Scene": 1900002,
+      "Model": 3201016,
+      "Name": "IDName00005208",
+      "X": -4,
+      "Y": 15.21172,
+      "Z": -35,
+      "ChatSet": "npc00001",
+      "Shop": {
+        "23": [
+          "IDName00004590"
+        ]
+      }
+    },
+    {
+      "Id": 91003,
+      "Scene": 1900002,
+      "Model": 3201020,
+      "Name": "IDName00005209",
+      "X": 4,
+      "Y": 15.21105,
+      "Z": -35,
+      "ChatSet": "npc00001",
+      "Shop": {
+        "18": []
+      }
+    },
+    {
+      "Id": 91004,
+      "Scene": 1024002,
+      "Model": 3202044,
+      "Name": "IDName00005382",
+      "X": 5.18,
+      "Y": 3.48,
+      "Z": -38.44,
+      "ChatSet": "npc02421",
+      "GreetingResourceKey": "31"
+    }
+  ],
+  "PracticeShips": [
+    {
+      "Id": 91901,
+      "Scene": 1900007,
+      "Model": 2011001,
+      "Name": "Nameless Pirate",
+      "Level": 1,
+      "Hull": 400,
+      "Sail": 300,
+      "Sailors": 10,
+      "Cannons": 2,
+      "Cannon": "IDName00000579",
+      "Ammunition": "IDName00000333",
+      "HitPercent": 60,
+      "Gold": 0,
+      "Reputation": 0,
+      "RespawnSeconds": 30,
+      "X": 60,
+      "Z": 40,
+      "Heading": 2700
+    }
+  ]
+}

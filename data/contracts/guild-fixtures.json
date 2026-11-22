@@ -1,0 +1,6244 @@
+[
+  {
+    "context": {
+      "Profile": {
+        "Name": "GuildAlice",
+        "Photo": 3101001,
+        "Title": "",
+        "Country": "Greece",
+        "Skills": 14
+      },
+      "Founding": false,
+      "Money": 100000,
+      "HighestSkill": 11,
+      "TeamLeader": false,
+      "Supporters": [],
+      "Online": {
+        "GuildAlice": {
+          "Name": "GuildAlice",
+          "Photo": 3101001,
+          "Title": "",
+          "Country": "Greece",
+          "Skills": 14
+        },
+        "GuildBob": {
+          "Name": "GuildBob",
+          "Photo": 3101001,
+          "Title": "",
+          "Country": "Greece",
+          "Skills": 4
+        },
+        "GuildCleo": {
+          "Name": "GuildCleo",
+          "Photo": 3101001,
+          "Title": "",
+          "Country": "Greece",
+          "Skills": 4
+        },
+        "GuildDora": {
+          "Name": "GuildDora",
+          "Photo": 3101001,
+          "Title": "",
+          "Country": "Greece",
+          "Skills": 14
+        }
+      }
+    },
+    "words": [
+      "CreateCons",
+      "Marineros",
+      "31",
+      "Ley",
+      "del",
+      "mar"
+    ],
+    "rules": {
+      "FounderSkillLevel": 11,
+      "CreationFee": 100000,
+      "Supporters": 4,
+      "RequireSupporters": false,
+      "MemberLimit": 20
+    },
+    "before": {
+      "Guilds": []
+    },
+    "after": {
+      "Guilds": []
+    },
+    "fee": 0
+  },
+  {
+    "context": {
+      "Profile": {
+        "Name": "GuildAlice",
+        "Photo": 3101001,
+        "Title": "",
+        "Country": "Greece",
+        "Skills": 14
+      },
+      "Founding": true,
+      "Money": 100000,
+      "HighestSkill": 11,
+      "TeamLeader": false,
+      "Supporters": [],
+      "Online": {
+        "GuildAlice": {
+          "Name": "GuildAlice",
+          "Photo": 3101001,
+          "Title": "",
+          "Country": "Greece",
+          "Skills": 14
+        },
+        "GuildBob": {
+          "Name": "GuildBob",
+          "Photo": 3101001,
+          "Title": "",
+          "Country": "Greece",
+          "Skills": 4
+        },
+        "GuildCleo": {
+          "Name": "GuildCleo",
+          "Photo": 3101001,
+          "Title": "",
+          "Country": "Greece",
+          "Skills": 4
+        },
+        "GuildDora": {
+          "Name": "GuildDora",
+          "Photo": 3101001,
+          "Title": "",
+          "Country": "Greece",
+          "Skills": 14
+        }
+      }
+    },
+    "words": [
+      "CreateCons",
+      "Marineros",
+      "31",
+      "Ley",
+      "del",
+      "mar"
+    ],
+    "rules": {
+      "FounderSkillLevel": 11,
+      "CreationFee": 100000,
+      "Supporters": 4,
+      "RequireSupporters": false,
+      "MemberLimit": 20
+    },
+    "before": {
+      "Guilds": []
+    },
+    "after": {
+      "Guilds": [
+        {
+          "Name": "Marineros",
+          "Flag": 31,
+          "Tenet": "Ley del mar",
+          "Fund": 100000,
+          "Level": 1,
+          "Commerce": 0,
+          "Industry": 0,
+          "Headquarters": "",
+          "ApplyClosed": false,
+          "Members": [
+            {
+              "Name": "GuildAlice",
+              "Duty": 4,
+              "Department": "",
+              "Contribution": 100,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 14
+            }
+          ],
+          "Applicants": [],
+          "Departments": [],
+          "DepartmentRequests": [],
+          "Relations": {}
+        }
+      ]
+    },
+    "fee": 100000
+  },
+  {
+    "context": {
+      "Profile": {
+        "Name": "GuildBob",
+        "Photo": 3101001,
+        "Title": "",
+        "Country": "Greece",
+        "Skills": 4
+      },
+      "Founding": false,
+      "Money": 1000,
+      "HighestSkill": 1,
+      "TeamLeader": false,
+      "Supporters": [],
+      "Online": {
+        "GuildAlice": {
+          "Name": "GuildAlice",
+          "Photo": 3101001,
+          "Title": "",
+          "Country": "Greece",
+          "Skills": 14
+        },
+        "GuildBob": {
+          "Name": "GuildBob",
+          "Photo": 3101001,
+          "Title": "",
+          "Country": "Greece",
+          "Skills": 4
+        },
+        "GuildCleo": {
+          "Name": "GuildCleo",
+          "Photo": 3101001,
+          "Title": "",
+          "Country": "Greece",
+          "Skills": 4
+        },
+        "GuildDora": {
+          "Name": "GuildDora",
+          "Photo": 3101001,
+          "Title": "",
+          "Country": "Greece",
+          "Skills": 14
+        }
+      }
+    },
+    "words": [
+      "JoinCons",
+      "Marineros"
+    ],
+    "rules": {
+      "FounderSkillLevel": 11,
+      "CreationFee": 100000,
+      "Supporters": 4,
+      "RequireSupporters": false,
+      "MemberLimit": 20
+    },
+    "before": {
+      "Guilds": [
+        {
+          "Name": "Marineros",
+          "Flag": 31,
+          "Tenet": "Ley del mar",
+          "Fund": 100000,
+          "Level": 1,
+          "Commerce": 0,
+          "Industry": 0,
+          "Headquarters": "",
+          "ApplyClosed": false,
+          "Members": [
+            {
+              "Name": "GuildAlice",
+              "Duty": 4,
+              "Department": "",
+              "Contribution": 100,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 14
+            }
+          ],
+          "Applicants": [],
+          "Departments": [],
+          "DepartmentRequests": [],
+          "Relations": {}
+        }
+      ]
+    },
+    "after": {
+      "Guilds": [
+        {
+          "Name": "Marineros",
+          "Flag": 31,
+          "Tenet": "Ley del mar",
+          "Fund": 100000,
+          "Level": 1,
+          "Commerce": 0,
+          "Industry": 0,
+          "Headquarters": "",
+          "ApplyClosed": false,
+          "Members": [
+            {
+              "Name": "GuildAlice",
+              "Duty": 4,
+              "Department": "",
+              "Contribution": 100,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 14
+            }
+          ],
+          "Applicants": [
+            {
+              "Name": "GuildBob",
+              "Duty": 0,
+              "Department": "",
+              "Contribution": 0,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 4
+            }
+          ],
+          "Departments": [],
+          "DepartmentRequests": [],
+          "Relations": {}
+        }
+      ]
+    },
+    "fee": 0
+  },
+  {
+    "context": {
+      "Profile": {
+        "Name": "GuildAlice",
+        "Photo": 3101001,
+        "Title": "",
+        "Country": "Greece",
+        "Skills": 14
+      },
+      "Founding": false,
+      "Money": 0,
+      "HighestSkill": 11,
+      "TeamLeader": false,
+      "Supporters": [],
+      "Online": {
+        "GuildAlice": {
+          "Name": "GuildAlice",
+          "Photo": 3101001,
+          "Title": "",
+          "Country": "Greece",
+          "Skills": 14
+        },
+        "GuildBob": {
+          "Name": "GuildBob",
+          "Photo": 3101001,
+          "Title": "",
+          "Country": "Greece",
+          "Skills": 4
+        },
+        "GuildCleo": {
+          "Name": "GuildCleo",
+          "Photo": 3101001,
+          "Title": "",
+          "Country": "Greece",
+          "Skills": 4
+        },
+        "GuildDora": {
+          "Name": "GuildDora",
+          "Photo": 3101001,
+          "Title": "",
+          "Country": "Greece",
+          "Skills": 14
+        }
+      }
+    },
+    "words": [
+      "ProcessConsApply",
+      "GuildBob",
+      "1"
+    ],
+    "rules": {
+      "FounderSkillLevel": 11,
+      "CreationFee": 100000,
+      "Supporters": 4,
+      "RequireSupporters": false,
+      "MemberLimit": 20
+    },
+    "before": {
+      "Guilds": [
+        {
+          "Name": "Marineros",
+          "Flag": 31,
+          "Tenet": "Ley del mar",
+          "Fund": 100000,
+          "Level": 1,
+          "Commerce": 0,
+          "Industry": 0,
+          "Headquarters": "",
+          "ApplyClosed": false,
+          "Members": [
+            {
+              "Name": "GuildAlice",
+              "Duty": 4,
+              "Department": "",
+              "Contribution": 100,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 14
+            }
+          ],
+          "Applicants": [
+            {
+              "Name": "GuildBob",
+              "Duty": 0,
+              "Department": "",
+              "Contribution": 0,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 4
+            }
+          ],
+          "Departments": [],
+          "DepartmentRequests": [],
+          "Relations": {}
+        }
+      ]
+    },
+    "after": {
+      "Guilds": [
+        {
+          "Name": "Marineros",
+          "Flag": 31,
+          "Tenet": "Ley del mar",
+          "Fund": 100000,
+          "Level": 1,
+          "Commerce": 0,
+          "Industry": 0,
+          "Headquarters": "",
+          "ApplyClosed": false,
+          "Members": [
+            {
+              "Name": "GuildAlice",
+              "Duty": 4,
+              "Department": "",
+              "Contribution": 100,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 14
+            },
+            {
+              "Name": "GuildBob",
+              "Duty": 0,
+              "Department": "",
+              "Contribution": 0,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 4
+            }
+          ],
+          "Applicants": [],
+          "Departments": [],
+          "DepartmentRequests": [],
+          "Relations": {}
+        }
+      ]
+    },
+    "fee": 0
+  },
+  {
+    "context": {
+      "Profile": {
+        "Name": "GuildAlice",
+        "Photo": 3101001,
+        "Title": "",
+        "Country": "Greece",
+        "Skills": 14
+      },
+      "Founding": false,
+      "Money": 0,
+      "HighestSkill": 11,
+      "TeamLeader": false,
+      "Supporters": [],
+      "Online": {
+        "GuildAlice": {
+          "Name": "GuildAlice",
+          "Photo": 3101001,
+          "Title": "",
+          "Country": "Greece",
+          "Skills": 14
+        },
+        "GuildBob": {
+          "Name": "GuildBob",
+          "Photo": 3101001,
+          "Title": "",
+          "Country": "Greece",
+          "Skills": 4
+        },
+        "GuildCleo": {
+          "Name": "GuildCleo",
+          "Photo": 3101001,
+          "Title": "",
+          "Country": "Greece",
+          "Skills": 4
+        },
+        "GuildDora": {
+          "Name": "GuildDora",
+          "Photo": 3101001,
+          "Title": "",
+          "Country": "Greece",
+          "Skills": 14
+        }
+      }
+    },
+    "words": [
+      "SetConsDuty",
+      "GuildBob",
+      "1"
+    ],
+    "rules": {
+      "FounderSkillLevel": 11,
+      "CreationFee": 100000,
+      "Supporters": 4,
+      "RequireSupporters": false,
+      "MemberLimit": 20
+    },
+    "before": {
+      "Guilds": [
+        {
+          "Name": "Marineros",
+          "Flag": 31,
+          "Tenet": "Ley del mar",
+          "Fund": 100000,
+          "Level": 1,
+          "Commerce": 0,
+          "Industry": 0,
+          "Headquarters": "",
+          "ApplyClosed": false,
+          "Members": [
+            {
+              "Name": "GuildAlice",
+              "Duty": 4,
+              "Department": "",
+              "Contribution": 100,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 14
+            },
+            {
+              "Name": "GuildBob",
+              "Duty": 0,
+              "Department": "",
+              "Contribution": 0,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 4
+            }
+          ],
+          "Applicants": [],
+          "Departments": [],
+          "DepartmentRequests": [],
+          "Relations": {}
+        }
+      ]
+    },
+    "after": {
+      "Guilds": [
+        {
+          "Name": "Marineros",
+          "Flag": 31,
+          "Tenet": "Ley del mar",
+          "Fund": 100000,
+          "Level": 1,
+          "Commerce": 0,
+          "Industry": 0,
+          "Headquarters": "",
+          "ApplyClosed": false,
+          "Members": [
+            {
+              "Name": "GuildAlice",
+              "Duty": 4,
+              "Department": "",
+              "Contribution": 100,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 14
+            },
+            {
+              "Name": "GuildBob",
+              "Duty": 1,
+              "Department": "",
+              "Contribution": 0,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 4
+            }
+          ],
+          "Applicants": [],
+          "Departments": [],
+          "DepartmentRequests": [],
+          "Relations": {}
+        }
+      ]
+    },
+    "fee": 0
+  },
+  {
+    "context": {
+      "Profile": {
+        "Name": "GuildBob",
+        "Photo": 3101001,
+        "Title": "",
+        "Country": "Greece",
+        "Skills": 4
+      },
+      "Founding": false,
+      "Money": 1000,
+      "HighestSkill": 1,
+      "TeamLeader": false,
+      "Supporters": [],
+      "Online": {
+        "GuildAlice": {
+          "Name": "GuildAlice",
+          "Photo": 3101001,
+          "Title": "",
+          "Country": "Greece",
+          "Skills": 14
+        },
+        "GuildBob": {
+          "Name": "GuildBob",
+          "Photo": 3101001,
+          "Title": "",
+          "Country": "Greece",
+          "Skills": 4
+        },
+        "GuildCleo": {
+          "Name": "GuildCleo",
+          "Photo": 3101001,
+          "Title": "",
+          "Country": "Greece",
+          "Skills": 4
+        },
+        "GuildDora": {
+          "Name": "GuildDora",
+          "Photo": 3101001,
+          "Title": "",
+          "Country": "Greece",
+          "Skills": 14
+        }
+      }
+    },
+    "words": [
+      "ProcessConsApply",
+      "GuildCleo",
+      "1"
+    ],
+    "rules": {
+      "FounderSkillLevel": 11,
+      "CreationFee": 100000,
+      "Supporters": 4,
+      "RequireSupporters": false,
+      "MemberLimit": 20
+    },
+    "before": {
+      "Guilds": [
+        {
+          "Name": "Marineros",
+          "Flag": 31,
+          "Tenet": "Ley del mar",
+          "Fund": 100000,
+          "Level": 1,
+          "Commerce": 0,
+          "Industry": 0,
+          "Headquarters": "",
+          "ApplyClosed": false,
+          "Members": [
+            {
+              "Name": "GuildAlice",
+              "Duty": 4,
+              "Department": "",
+              "Contribution": 100,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 14
+            },
+            {
+              "Name": "GuildBob",
+              "Duty": 1,
+              "Department": "",
+              "Contribution": 0,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 4
+            }
+          ],
+          "Applicants": [],
+          "Departments": [],
+          "DepartmentRequests": [],
+          "Relations": {}
+        }
+      ]
+    },
+    "after": {
+      "Guilds": [
+        {
+          "Name": "Marineros",
+          "Flag": 31,
+          "Tenet": "Ley del mar",
+          "Fund": 100000,
+          "Level": 1,
+          "Commerce": 0,
+          "Industry": 0,
+          "Headquarters": "",
+          "ApplyClosed": false,
+          "Members": [
+            {
+              "Name": "GuildAlice",
+              "Duty": 4,
+              "Department": "",
+              "Contribution": 100,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 14
+            },
+            {
+              "Name": "GuildBob",
+              "Duty": 1,
+              "Department": "",
+              "Contribution": 0,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 4
+            }
+          ],
+          "Applicants": [],
+          "Departments": [],
+          "DepartmentRequests": [],
+          "Relations": {}
+        }
+      ]
+    },
+    "fee": 0
+  },
+  {
+    "context": {
+      "Profile": {
+        "Name": "GuildCleo",
+        "Photo": 3101001,
+        "Title": "",
+        "Country": "Greece",
+        "Skills": 4
+      },
+      "Founding": false,
+      "Money": 1000,
+      "HighestSkill": 1,
+      "TeamLeader": false,
+      "Supporters": [],
+      "Online": {
+        "GuildAlice": {
+          "Name": "GuildAlice",
+          "Photo": 3101001,
+          "Title": "",
+          "Country": "Greece",
+          "Skills": 14
+        },
+        "GuildBob": {
+          "Name": "GuildBob",
+          "Photo": 3101001,
+          "Title": "",
+          "Country": "Greece",
+          "Skills": 4
+        },
+        "GuildCleo": {
+          "Name": "GuildCleo",
+          "Photo": 3101001,
+          "Title": "",
+          "Country": "Greece",
+          "Skills": 4
+        },
+        "GuildDora": {
+          "Name": "GuildDora",
+          "Photo": 3101001,
+          "Title": "",
+          "Country": "Greece",
+          "Skills": 14
+        }
+      }
+    },
+    "words": [
+      "JoinCons",
+      "Marineros"
+    ],
+    "rules": {
+      "FounderSkillLevel": 11,
+      "CreationFee": 100000,
+      "Supporters": 4,
+      "RequireSupporters": false,
+      "MemberLimit": 20
+    },
+    "before": {
+      "Guilds": [
+        {
+          "Name": "Marineros",
+          "Flag": 31,
+          "Tenet": "Ley del mar",
+          "Fund": 100000,
+          "Level": 1,
+          "Commerce": 0,
+          "Industry": 0,
+          "Headquarters": "",
+          "ApplyClosed": false,
+          "Members": [
+            {
+              "Name": "GuildAlice",
+              "Duty": 4,
+              "Department": "",
+              "Contribution": 100,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 14
+            },
+            {
+              "Name": "GuildBob",
+              "Duty": 1,
+              "Department": "",
+              "Contribution": 0,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 4
+            }
+          ],
+          "Applicants": [],
+          "Departments": [],
+          "DepartmentRequests": [],
+          "Relations": {}
+        }
+      ]
+    },
+    "after": {
+      "Guilds": [
+        {
+          "Name": "Marineros",
+          "Flag": 31,
+          "Tenet": "Ley del mar",
+          "Fund": 100000,
+          "Level": 1,
+          "Commerce": 0,
+          "Industry": 0,
+          "Headquarters": "",
+          "ApplyClosed": false,
+          "Members": [
+            {
+              "Name": "GuildAlice",
+              "Duty": 4,
+              "Department": "",
+              "Contribution": 100,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 14
+            },
+            {
+              "Name": "GuildBob",
+              "Duty": 1,
+              "Department": "",
+              "Contribution": 0,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 4
+            }
+          ],
+          "Applicants": [
+            {
+              "Name": "GuildCleo",
+              "Duty": 0,
+              "Department": "",
+              "Contribution": 0,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 4
+            }
+          ],
+          "Departments": [],
+          "DepartmentRequests": [],
+          "Relations": {}
+        }
+      ]
+    },
+    "fee": 0
+  },
+  {
+    "context": {
+      "Profile": {
+        "Name": "GuildBob",
+        "Photo": 3101001,
+        "Title": "",
+        "Country": "Greece",
+        "Skills": 4
+      },
+      "Founding": false,
+      "Money": 1000,
+      "HighestSkill": 1,
+      "TeamLeader": false,
+      "Supporters": [],
+      "Online": {
+        "GuildAlice": {
+          "Name": "GuildAlice",
+          "Photo": 3101001,
+          "Title": "",
+          "Country": "Greece",
+          "Skills": 14
+        },
+        "GuildBob": {
+          "Name": "GuildBob",
+          "Photo": 3101001,
+          "Title": "",
+          "Country": "Greece",
+          "Skills": 4
+        },
+        "GuildCleo": {
+          "Name": "GuildCleo",
+          "Photo": 3101001,
+          "Title": "",
+          "Country": "Greece",
+          "Skills": 4
+        },
+        "GuildDora": {
+          "Name": "GuildDora",
+          "Photo": 3101001,
+          "Title": "",
+          "Country": "Greece",
+          "Skills": 14
+        }
+      }
+    },
+    "words": [
+      "ProcessConsApply",
+      "GuildCleo",
+      "1"
+    ],
+    "rules": {
+      "FounderSkillLevel": 11,
+      "CreationFee": 100000,
+      "Supporters": 4,
+      "RequireSupporters": false,
+      "MemberLimit": 20
+    },
+    "before": {
+      "Guilds": [
+        {
+          "Name": "Marineros",
+          "Flag": 31,
+          "Tenet": "Ley del mar",
+          "Fund": 100000,
+          "Level": 1,
+          "Commerce": 0,
+          "Industry": 0,
+          "Headquarters": "",
+          "ApplyClosed": false,
+          "Members": [
+            {
+              "Name": "GuildAlice",
+              "Duty": 4,
+              "Department": "",
+              "Contribution": 100,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 14
+            },
+            {
+              "Name": "GuildBob",
+              "Duty": 1,
+              "Department": "",
+              "Contribution": 0,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 4
+            }
+          ],
+          "Applicants": [
+            {
+              "Name": "GuildCleo",
+              "Duty": 0,
+              "Department": "",
+              "Contribution": 0,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 4
+            }
+          ],
+          "Departments": [],
+          "DepartmentRequests": [],
+          "Relations": {}
+        }
+      ]
+    },
+    "after": {
+      "Guilds": [
+        {
+          "Name": "Marineros",
+          "Flag": 31,
+          "Tenet": "Ley del mar",
+          "Fund": 100000,
+          "Level": 1,
+          "Commerce": 0,
+          "Industry": 0,
+          "Headquarters": "",
+          "ApplyClosed": false,
+          "Members": [
+            {
+              "Name": "GuildAlice",
+              "Duty": 4,
+              "Department": "",
+              "Contribution": 100,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 14
+            },
+            {
+              "Name": "GuildBob",
+              "Duty": 1,
+              "Department": "",
+              "Contribution": 0,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 4
+            },
+            {
+              "Name": "GuildCleo",
+              "Duty": 0,
+              "Department": "",
+              "Contribution": 0,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 4
+            }
+          ],
+          "Applicants": [],
+          "Departments": [],
+          "DepartmentRequests": [],
+          "Relations": {}
+        }
+      ]
+    },
+    "fee": 0
+  },
+  {
+    "context": {
+      "Profile": {
+        "Name": "GuildAlice",
+        "Photo": 3101001,
+        "Title": "",
+        "Country": "Greece",
+        "Skills": 14
+      },
+      "Founding": false,
+      "Money": 0,
+      "HighestSkill": 11,
+      "TeamLeader": false,
+      "Supporters": [],
+      "Online": {
+        "GuildAlice": {
+          "Name": "GuildAlice",
+          "Photo": 3101001,
+          "Title": "",
+          "Country": "Greece",
+          "Skills": 14
+        },
+        "GuildBob": {
+          "Name": "GuildBob",
+          "Photo": 3101001,
+          "Title": "",
+          "Country": "Greece",
+          "Skills": 4
+        },
+        "GuildCleo": {
+          "Name": "GuildCleo",
+          "Photo": 3101001,
+          "Title": "",
+          "Country": "Greece",
+          "Skills": 4
+        },
+        "GuildDora": {
+          "Name": "GuildDora",
+          "Photo": 3101001,
+          "Title": "",
+          "Country": "Greece",
+          "Skills": 14
+        }
+      }
+    },
+    "words": [
+      "SetConsDuty",
+      "GuildBob",
+      "3"
+    ],
+    "rules": {
+      "FounderSkillLevel": 11,
+      "CreationFee": 100000,
+      "Supporters": 4,
+      "RequireSupporters": false,
+      "MemberLimit": 20
+    },
+    "before": {
+      "Guilds": [
+        {
+          "Name": "Marineros",
+          "Flag": 31,
+          "Tenet": "Ley del mar",
+          "Fund": 100000,
+          "Level": 1,
+          "Commerce": 0,
+          "Industry": 0,
+          "Headquarters": "",
+          "ApplyClosed": false,
+          "Members": [
+            {
+              "Name": "GuildAlice",
+              "Duty": 4,
+              "Department": "",
+              "Contribution": 100,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 14
+            },
+            {
+              "Name": "GuildBob",
+              "Duty": 1,
+              "Department": "",
+              "Contribution": 0,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 4
+            },
+            {
+              "Name": "GuildCleo",
+              "Duty": 0,
+              "Department": "",
+              "Contribution": 0,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 4
+            }
+          ],
+          "Applicants": [],
+          "Departments": [],
+          "DepartmentRequests": [],
+          "Relations": {}
+        }
+      ]
+    },
+    "after": {
+      "Guilds": [
+        {
+          "Name": "Marineros",
+          "Flag": 31,
+          "Tenet": "Ley del mar",
+          "Fund": 100000,
+          "Level": 1,
+          "Commerce": 0,
+          "Industry": 0,
+          "Headquarters": "",
+          "ApplyClosed": false,
+          "Members": [
+            {
+              "Name": "GuildAlice",
+              "Duty": 4,
+              "Department": "",
+              "Contribution": 100,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 14
+            },
+            {
+              "Name": "GuildBob",
+              "Duty": 3,
+              "Department": "",
+              "Contribution": 0,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 4
+            },
+            {
+              "Name": "GuildCleo",
+              "Duty": 0,
+              "Department": "",
+              "Contribution": 0,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 4
+            }
+          ],
+          "Applicants": [],
+          "Departments": [],
+          "DepartmentRequests": [],
+          "Relations": {}
+        }
+      ]
+    },
+    "fee": 0
+  },
+  {
+    "context": {
+      "Profile": {
+        "Name": "GuildAlice",
+        "Photo": 3101001,
+        "Title": "",
+        "Country": "Greece",
+        "Skills": 14
+      },
+      "Founding": false,
+      "Money": 0,
+      "HighestSkill": 11,
+      "TeamLeader": false,
+      "Supporters": [],
+      "Online": {
+        "GuildAlice": {
+          "Name": "GuildAlice",
+          "Photo": 3101001,
+          "Title": "",
+          "Country": "Greece",
+          "Skills": 14
+        },
+        "GuildBob": {
+          "Name": "GuildBob",
+          "Photo": 3101001,
+          "Title": "",
+          "Country": "Greece",
+          "Skills": 4
+        },
+        "GuildCleo": {
+          "Name": "GuildCleo",
+          "Photo": 3101001,
+          "Title": "",
+          "Country": "Greece",
+          "Skills": 4
+        },
+        "GuildDora": {
+          "Name": "GuildDora",
+          "Photo": 3101001,
+          "Title": "",
+          "Country": "Greece",
+          "Skills": 14
+        }
+      }
+    },
+    "words": [
+      "TransferConsProffer",
+      "GuildBob",
+      "25"
+    ],
+    "rules": {
+      "FounderSkillLevel": 11,
+      "CreationFee": 100000,
+      "Supporters": 4,
+      "RequireSupporters": false,
+      "MemberLimit": 20
+    },
+    "before": {
+      "Guilds": [
+        {
+          "Name": "Marineros",
+          "Flag": 31,
+          "Tenet": "Ley del mar",
+          "Fund": 100000,
+          "Level": 1,
+          "Commerce": 0,
+          "Industry": 0,
+          "Headquarters": "",
+          "ApplyClosed": false,
+          "Members": [
+            {
+              "Name": "GuildAlice",
+              "Duty": 4,
+              "Department": "",
+              "Contribution": 100,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 14
+            },
+            {
+              "Name": "GuildBob",
+              "Duty": 3,
+              "Department": "",
+              "Contribution": 0,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 4
+            },
+            {
+              "Name": "GuildCleo",
+              "Duty": 0,
+              "Department": "",
+              "Contribution": 0,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 4
+            }
+          ],
+          "Applicants": [],
+          "Departments": [],
+          "DepartmentRequests": [],
+          "Relations": {}
+        }
+      ]
+    },
+    "after": {
+      "Guilds": [
+        {
+          "Name": "Marineros",
+          "Flag": 31,
+          "Tenet": "Ley del mar",
+          "Fund": 100000,
+          "Level": 1,
+          "Commerce": 0,
+          "Industry": 0,
+          "Headquarters": "",
+          "ApplyClosed": false,
+          "Members": [
+            {
+              "Name": "GuildAlice",
+              "Duty": 4,
+              "Department": "",
+              "Contribution": 75,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 14
+            },
+            {
+              "Name": "GuildBob",
+              "Duty": 3,
+              "Department": "",
+              "Contribution": 25,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 4
+            },
+            {
+              "Name": "GuildCleo",
+              "Duty": 0,
+              "Department": "",
+              "Contribution": 0,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 4
+            }
+          ],
+          "Applicants": [],
+          "Departments": [],
+          "DepartmentRequests": [],
+          "Relations": {}
+        }
+      ]
+    },
+    "fee": 0
+  },
+  {
+    "context": {
+      "Profile": {
+        "Name": "GuildBob",
+        "Photo": 3101001,
+        "Title": "",
+        "Country": "Greece",
+        "Skills": 4
+      },
+      "Founding": false,
+      "Money": 1000,
+      "HighestSkill": 1,
+      "TeamLeader": false,
+      "Supporters": [],
+      "Online": {
+        "GuildAlice": {
+          "Name": "GuildAlice",
+          "Photo": 3101001,
+          "Title": "",
+          "Country": "Greece",
+          "Skills": 14
+        },
+        "GuildBob": {
+          "Name": "GuildBob",
+          "Photo": 3101001,
+          "Title": "",
+          "Country": "Greece",
+          "Skills": 4
+        },
+        "GuildCleo": {
+          "Name": "GuildCleo",
+          "Photo": 3101001,
+          "Title": "",
+          "Country": "Greece",
+          "Skills": 4
+        },
+        "GuildDora": {
+          "Name": "GuildDora",
+          "Photo": 3101001,
+          "Title": "",
+          "Country": "Greece",
+          "Skills": 14
+        }
+      }
+    },
+    "words": [
+      "SetConsTenet",
+      "Navegar",
+      "juntos"
+    ],
+    "rules": {
+      "FounderSkillLevel": 11,
+      "CreationFee": 100000,
+      "Supporters": 4,
+      "RequireSupporters": false,
+      "MemberLimit": 20
+    },
+    "before": {
+      "Guilds": [
+        {
+          "Name": "Marineros",
+          "Flag": 31,
+          "Tenet": "Ley del mar",
+          "Fund": 100000,
+          "Level": 1,
+          "Commerce": 0,
+          "Industry": 0,
+          "Headquarters": "",
+          "ApplyClosed": false,
+          "Members": [
+            {
+              "Name": "GuildAlice",
+              "Duty": 4,
+              "Department": "",
+              "Contribution": 75,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 14
+            },
+            {
+              "Name": "GuildBob",
+              "Duty": 3,
+              "Department": "",
+              "Contribution": 25,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 4
+            },
+            {
+              "Name": "GuildCleo",
+              "Duty": 0,
+              "Department": "",
+              "Contribution": 0,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 4
+            }
+          ],
+          "Applicants": [],
+          "Departments": [],
+          "DepartmentRequests": [],
+          "Relations": {}
+        }
+      ]
+    },
+    "after": {
+      "Guilds": [
+        {
+          "Name": "Marineros",
+          "Flag": 31,
+          "Tenet": "Navegar juntos",
+          "Fund": 100000,
+          "Level": 1,
+          "Commerce": 0,
+          "Industry": 0,
+          "Headquarters": "",
+          "ApplyClosed": false,
+          "Members": [
+            {
+              "Name": "GuildAlice",
+              "Duty": 4,
+              "Department": "",
+              "Contribution": 75,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 14
+            },
+            {
+              "Name": "GuildBob",
+              "Duty": 3,
+              "Department": "",
+              "Contribution": 25,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 4
+            },
+            {
+              "Name": "GuildCleo",
+              "Duty": 0,
+              "Department": "",
+              "Contribution": 0,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 4
+            }
+          ],
+          "Applicants": [],
+          "Departments": [],
+          "DepartmentRequests": [],
+          "Relations": {}
+        }
+      ]
+    },
+    "fee": 0
+  },
+  {
+    "context": {
+      "Profile": {
+        "Name": "GuildBob",
+        "Photo": 3101001,
+        "Title": "",
+        "Country": "Greece",
+        "Skills": 4
+      },
+      "Founding": false,
+      "Money": 1000,
+      "HighestSkill": 1,
+      "TeamLeader": false,
+      "Supporters": [],
+      "Online": {
+        "GuildAlice": {
+          "Name": "GuildAlice",
+          "Photo": 3101001,
+          "Title": "",
+          "Country": "Greece",
+          "Skills": 14
+        },
+        "GuildBob": {
+          "Name": "GuildBob",
+          "Photo": 3101001,
+          "Title": "",
+          "Country": "Greece",
+          "Skills": 4
+        },
+        "GuildCleo": {
+          "Name": "GuildCleo",
+          "Photo": 3101001,
+          "Title": "",
+          "Country": "Greece",
+          "Skills": 4
+        },
+        "GuildDora": {
+          "Name": "GuildDora",
+          "Photo": 3101001,
+          "Title": "",
+          "Country": "Greece",
+          "Skills": 14
+        }
+      }
+    },
+    "words": [
+      "CloseConsApply",
+      "1"
+    ],
+    "rules": {
+      "FounderSkillLevel": 11,
+      "CreationFee": 100000,
+      "Supporters": 4,
+      "RequireSupporters": false,
+      "MemberLimit": 20
+    },
+    "before": {
+      "Guilds": [
+        {
+          "Name": "Marineros",
+          "Flag": 31,
+          "Tenet": "Navegar juntos",
+          "Fund": 100000,
+          "Level": 1,
+          "Commerce": 0,
+          "Industry": 0,
+          "Headquarters": "",
+          "ApplyClosed": false,
+          "Members": [
+            {
+              "Name": "GuildAlice",
+              "Duty": 4,
+              "Department": "",
+              "Contribution": 75,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 14
+            },
+            {
+              "Name": "GuildBob",
+              "Duty": 3,
+              "Department": "",
+              "Contribution": 25,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 4
+            },
+            {
+              "Name": "GuildCleo",
+              "Duty": 0,
+              "Department": "",
+              "Contribution": 0,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 4
+            }
+          ],
+          "Applicants": [],
+          "Departments": [],
+          "DepartmentRequests": [],
+          "Relations": {}
+        }
+      ]
+    },
+    "after": {
+      "Guilds": [
+        {
+          "Name": "Marineros",
+          "Flag": 31,
+          "Tenet": "Navegar juntos",
+          "Fund": 100000,
+          "Level": 1,
+          "Commerce": 0,
+          "Industry": 0,
+          "Headquarters": "",
+          "ApplyClosed": true,
+          "Members": [
+            {
+              "Name": "GuildAlice",
+              "Duty": 4,
+              "Department": "",
+              "Contribution": 75,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 14
+            },
+            {
+              "Name": "GuildBob",
+              "Duty": 3,
+              "Department": "",
+              "Contribution": 25,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 4
+            },
+            {
+              "Name": "GuildCleo",
+              "Duty": 0,
+              "Department": "",
+              "Contribution": 0,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 4
+            }
+          ],
+          "Applicants": [],
+          "Departments": [],
+          "DepartmentRequests": [],
+          "Relations": {}
+        }
+      ]
+    },
+    "fee": 0
+  },
+  {
+    "context": {
+      "Profile": {
+        "Name": "GuildDora",
+        "Photo": 3101001,
+        "Title": "",
+        "Country": "Greece",
+        "Skills": 14
+      },
+      "Founding": false,
+      "Money": 100000,
+      "HighestSkill": 11,
+      "TeamLeader": false,
+      "Supporters": [],
+      "Online": {
+        "GuildAlice": {
+          "Name": "GuildAlice",
+          "Photo": 3101001,
+          "Title": "",
+          "Country": "Greece",
+          "Skills": 14
+        },
+        "GuildBob": {
+          "Name": "GuildBob",
+          "Photo": 3101001,
+          "Title": "",
+          "Country": "Greece",
+          "Skills": 4
+        },
+        "GuildCleo": {
+          "Name": "GuildCleo",
+          "Photo": 3101001,
+          "Title": "",
+          "Country": "Greece",
+          "Skills": 4
+        },
+        "GuildDora": {
+          "Name": "GuildDora",
+          "Photo": 3101001,
+          "Title": "",
+          "Country": "Greece",
+          "Skills": 14
+        }
+      }
+    },
+    "words": [
+      "JoinCons",
+      "Marineros"
+    ],
+    "rules": {
+      "FounderSkillLevel": 11,
+      "CreationFee": 100000,
+      "Supporters": 4,
+      "RequireSupporters": false,
+      "MemberLimit": 20
+    },
+    "before": {
+      "Guilds": [
+        {
+          "Name": "Marineros",
+          "Flag": 31,
+          "Tenet": "Navegar juntos",
+          "Fund": 100000,
+          "Level": 1,
+          "Commerce": 0,
+          "Industry": 0,
+          "Headquarters": "",
+          "ApplyClosed": true,
+          "Members": [
+            {
+              "Name": "GuildAlice",
+              "Duty": 4,
+              "Department": "",
+              "Contribution": 75,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 14
+            },
+            {
+              "Name": "GuildBob",
+              "Duty": 3,
+              "Department": "",
+              "Contribution": 25,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 4
+            },
+            {
+              "Name": "GuildCleo",
+              "Duty": 0,
+              "Department": "",
+              "Contribution": 0,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 4
+            }
+          ],
+          "Applicants": [],
+          "Departments": [],
+          "DepartmentRequests": [],
+          "Relations": {}
+        }
+      ]
+    },
+    "after": {
+      "Guilds": [
+        {
+          "Name": "Marineros",
+          "Flag": 31,
+          "Tenet": "Navegar juntos",
+          "Fund": 100000,
+          "Level": 1,
+          "Commerce": 0,
+          "Industry": 0,
+          "Headquarters": "",
+          "ApplyClosed": true,
+          "Members": [
+            {
+              "Name": "GuildAlice",
+              "Duty": 4,
+              "Department": "",
+              "Contribution": 75,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 14
+            },
+            {
+              "Name": "GuildBob",
+              "Duty": 3,
+              "Department": "",
+              "Contribution": 25,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 4
+            },
+            {
+              "Name": "GuildCleo",
+              "Duty": 0,
+              "Department": "",
+              "Contribution": 0,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 4
+            }
+          ],
+          "Applicants": [],
+          "Departments": [],
+          "DepartmentRequests": [],
+          "Relations": {}
+        }
+      ]
+    },
+    "fee": 0
+  },
+  {
+    "context": {
+      "Profile": {
+        "Name": "GuildBob",
+        "Photo": 3101001,
+        "Title": "",
+        "Country": "Greece",
+        "Skills": 4
+      },
+      "Founding": false,
+      "Money": 1000,
+      "HighestSkill": 1,
+      "TeamLeader": false,
+      "Supporters": [],
+      "Online": {
+        "GuildAlice": {
+          "Name": "GuildAlice",
+          "Photo": 3101001,
+          "Title": "",
+          "Country": "Greece",
+          "Skills": 14
+        },
+        "GuildBob": {
+          "Name": "GuildBob",
+          "Photo": 3101001,
+          "Title": "",
+          "Country": "Greece",
+          "Skills": 4
+        },
+        "GuildCleo": {
+          "Name": "GuildCleo",
+          "Photo": 3101001,
+          "Title": "",
+          "Country": "Greece",
+          "Skills": 4
+        },
+        "GuildDora": {
+          "Name": "GuildDora",
+          "Photo": 3101001,
+          "Title": "",
+          "Country": "Greece",
+          "Skills": 14
+        }
+      }
+    },
+    "words": [
+      "CloseConsApply",
+      "0"
+    ],
+    "rules": {
+      "FounderSkillLevel": 11,
+      "CreationFee": 100000,
+      "Supporters": 4,
+      "RequireSupporters": false,
+      "MemberLimit": 20
+    },
+    "before": {
+      "Guilds": [
+        {
+          "Name": "Marineros",
+          "Flag": 31,
+          "Tenet": "Navegar juntos",
+          "Fund": 100000,
+          "Level": 1,
+          "Commerce": 0,
+          "Industry": 0,
+          "Headquarters": "",
+          "ApplyClosed": true,
+          "Members": [
+            {
+              "Name": "GuildAlice",
+              "Duty": 4,
+              "Department": "",
+              "Contribution": 75,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 14
+            },
+            {
+              "Name": "GuildBob",
+              "Duty": 3,
+              "Department": "",
+              "Contribution": 25,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 4
+            },
+            {
+              "Name": "GuildCleo",
+              "Duty": 0,
+              "Department": "",
+              "Contribution": 0,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 4
+            }
+          ],
+          "Applicants": [],
+          "Departments": [],
+          "DepartmentRequests": [],
+          "Relations": {}
+        }
+      ]
+    },
+    "after": {
+      "Guilds": [
+        {
+          "Name": "Marineros",
+          "Flag": 31,
+          "Tenet": "Navegar juntos",
+          "Fund": 100000,
+          "Level": 1,
+          "Commerce": 0,
+          "Industry": 0,
+          "Headquarters": "",
+          "ApplyClosed": false,
+          "Members": [
+            {
+              "Name": "GuildAlice",
+              "Duty": 4,
+              "Department": "",
+              "Contribution": 75,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 14
+            },
+            {
+              "Name": "GuildBob",
+              "Duty": 3,
+              "Department": "",
+              "Contribution": 25,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 4
+            },
+            {
+              "Name": "GuildCleo",
+              "Duty": 0,
+              "Department": "",
+              "Contribution": 0,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 4
+            }
+          ],
+          "Applicants": [],
+          "Departments": [],
+          "DepartmentRequests": [],
+          "Relations": {}
+        }
+      ]
+    },
+    "fee": 0
+  },
+  {
+    "context": {
+      "Profile": {
+        "Name": "GuildCleo",
+        "Photo": 3101001,
+        "Title": "",
+        "Country": "Greece",
+        "Skills": 4
+      },
+      "Founding": false,
+      "Money": 1000,
+      "HighestSkill": 1,
+      "TeamLeader": false,
+      "Supporters": [],
+      "Online": {
+        "GuildAlice": {
+          "Name": "GuildAlice",
+          "Photo": 3101001,
+          "Title": "",
+          "Country": "Greece",
+          "Skills": 14
+        },
+        "GuildBob": {
+          "Name": "GuildBob",
+          "Photo": 3101001,
+          "Title": "",
+          "Country": "Greece",
+          "Skills": 4
+        },
+        "GuildCleo": {
+          "Name": "GuildCleo",
+          "Photo": 3101001,
+          "Title": "",
+          "Country": "Greece",
+          "Skills": 4
+        },
+        "GuildDora": {
+          "Name": "GuildDora",
+          "Photo": 3101001,
+          "Title": "",
+          "Country": "Greece",
+          "Skills": 14
+        }
+      }
+    },
+    "words": [
+      "ApplyConsDept",
+      "Nautica",
+      "Primera",
+      "flota"
+    ],
+    "rules": {
+      "FounderSkillLevel": 11,
+      "CreationFee": 100000,
+      "Supporters": 4,
+      "RequireSupporters": false,
+      "MemberLimit": 20
+    },
+    "before": {
+      "Guilds": [
+        {
+          "Name": "Marineros",
+          "Flag": 31,
+          "Tenet": "Navegar juntos",
+          "Fund": 100000,
+          "Level": 1,
+          "Commerce": 0,
+          "Industry": 0,
+          "Headquarters": "",
+          "ApplyClosed": false,
+          "Members": [
+            {
+              "Name": "GuildAlice",
+              "Duty": 4,
+              "Department": "",
+              "Contribution": 75,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 14
+            },
+            {
+              "Name": "GuildBob",
+              "Duty": 3,
+              "Department": "",
+              "Contribution": 25,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 4
+            },
+            {
+              "Name": "GuildCleo",
+              "Duty": 0,
+              "Department": "",
+              "Contribution": 0,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 4
+            }
+          ],
+          "Applicants": [],
+          "Departments": [],
+          "DepartmentRequests": [],
+          "Relations": {}
+        }
+      ]
+    },
+    "after": {
+      "Guilds": [
+        {
+          "Name": "Marineros",
+          "Flag": 31,
+          "Tenet": "Navegar juntos",
+          "Fund": 100000,
+          "Level": 1,
+          "Commerce": 0,
+          "Industry": 0,
+          "Headquarters": "",
+          "ApplyClosed": false,
+          "Members": [
+            {
+              "Name": "GuildAlice",
+              "Duty": 4,
+              "Department": "",
+              "Contribution": 75,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 14
+            },
+            {
+              "Name": "GuildBob",
+              "Duty": 3,
+              "Department": "",
+              "Contribution": 25,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 4
+            },
+            {
+              "Name": "GuildCleo",
+              "Duty": 0,
+              "Department": "",
+              "Contribution": 0,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 4
+            }
+          ],
+          "Applicants": [],
+          "Departments": [],
+          "DepartmentRequests": [
+            {
+              "Name": "Nautica",
+              "Applicant": "GuildCleo",
+              "Explanation": "Primera flota"
+            }
+          ],
+          "Relations": {}
+        }
+      ]
+    },
+    "fee": 0
+  },
+  {
+    "context": {
+      "Profile": {
+        "Name": "GuildAlice",
+        "Photo": 3101001,
+        "Title": "",
+        "Country": "Greece",
+        "Skills": 14
+      },
+      "Founding": false,
+      "Money": 0,
+      "HighestSkill": 11,
+      "TeamLeader": false,
+      "Supporters": [],
+      "Online": {
+        "GuildAlice": {
+          "Name": "GuildAlice",
+          "Photo": 3101001,
+          "Title": "",
+          "Country": "Greece",
+          "Skills": 14
+        },
+        "GuildBob": {
+          "Name": "GuildBob",
+          "Photo": 3101001,
+          "Title": "",
+          "Country": "Greece",
+          "Skills": 4
+        },
+        "GuildCleo": {
+          "Name": "GuildCleo",
+          "Photo": 3101001,
+          "Title": "",
+          "Country": "Greece",
+          "Skills": 4
+        },
+        "GuildDora": {
+          "Name": "GuildDora",
+          "Photo": 3101001,
+          "Title": "",
+          "Country": "Greece",
+          "Skills": 14
+        }
+      }
+    },
+    "words": [
+      "CreateConsDept",
+      "Nautica",
+      "GuildCleo",
+      "1"
+    ],
+    "rules": {
+      "FounderSkillLevel": 11,
+      "CreationFee": 100000,
+      "Supporters": 4,
+      "RequireSupporters": false,
+      "MemberLimit": 20
+    },
+    "before": {
+      "Guilds": [
+        {
+          "Name": "Marineros",
+          "Flag": 31,
+          "Tenet": "Navegar juntos",
+          "Fund": 100000,
+          "Level": 1,
+          "Commerce": 0,
+          "Industry": 0,
+          "Headquarters": "",
+          "ApplyClosed": false,
+          "Members": [
+            {
+              "Name": "GuildAlice",
+              "Duty": 4,
+              "Department": "",
+              "Contribution": 75,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 14
+            },
+            {
+              "Name": "GuildBob",
+              "Duty": 3,
+              "Department": "",
+              "Contribution": 25,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 4
+            },
+            {
+              "Name": "GuildCleo",
+              "Duty": 0,
+              "Department": "",
+              "Contribution": 0,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 4
+            }
+          ],
+          "Applicants": [],
+          "Departments": [],
+          "DepartmentRequests": [
+            {
+              "Name": "Nautica",
+              "Applicant": "GuildCleo",
+              "Explanation": "Primera flota"
+            }
+          ],
+          "Relations": {}
+        }
+      ]
+    },
+    "after": {
+      "Guilds": [
+        {
+          "Name": "Marineros",
+          "Flag": 31,
+          "Tenet": "Navegar juntos",
+          "Fund": 100000,
+          "Level": 1,
+          "Commerce": 0,
+          "Industry": 0,
+          "Headquarters": "",
+          "ApplyClosed": false,
+          "Members": [
+            {
+              "Name": "GuildAlice",
+              "Duty": 4,
+              "Department": "",
+              "Contribution": 75,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 14
+            },
+            {
+              "Name": "GuildBob",
+              "Duty": 3,
+              "Department": "",
+              "Contribution": 25,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 4
+            },
+            {
+              "Name": "GuildCleo",
+              "Duty": 2,
+              "Department": "Nautica",
+              "Contribution": 0,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 4
+            }
+          ],
+          "Applicants": [],
+          "Departments": [
+            "Nautica"
+          ],
+          "DepartmentRequests": [],
+          "Relations": {}
+        }
+      ]
+    },
+    "fee": 0
+  },
+  {
+    "context": {
+      "Profile": {
+        "Name": "GuildBob",
+        "Photo": 3101001,
+        "Title": "",
+        "Country": "Greece",
+        "Skills": 4
+      },
+      "Founding": false,
+      "Money": 1000,
+      "HighestSkill": 1,
+      "TeamLeader": false,
+      "Supporters": [],
+      "Online": {
+        "GuildAlice": {
+          "Name": "GuildAlice",
+          "Photo": 3101001,
+          "Title": "",
+          "Country": "Greece",
+          "Skills": 14
+        },
+        "GuildBob": {
+          "Name": "GuildBob",
+          "Photo": 3101001,
+          "Title": "",
+          "Country": "Greece",
+          "Skills": 4
+        },
+        "GuildCleo": {
+          "Name": "GuildCleo",
+          "Photo": 3101001,
+          "Title": "",
+          "Country": "Greece",
+          "Skills": 4
+        },
+        "GuildDora": {
+          "Name": "GuildDora",
+          "Photo": 3101001,
+          "Title": "",
+          "Country": "Greece",
+          "Skills": 14
+        }
+      }
+    },
+    "words": [
+      "SetConsDept",
+      "GuildAlice",
+      "Nautica"
+    ],
+    "rules": {
+      "FounderSkillLevel": 11,
+      "CreationFee": 100000,
+      "Supporters": 4,
+      "RequireSupporters": false,
+      "MemberLimit": 20
+    },
+    "before": {
+      "Guilds": [
+        {
+          "Name": "Marineros",
+          "Flag": 31,
+          "Tenet": "Navegar juntos",
+          "Fund": 100000,
+          "Level": 1,
+          "Commerce": 0,
+          "Industry": 0,
+          "Headquarters": "",
+          "ApplyClosed": false,
+          "Members": [
+            {
+              "Name": "GuildAlice",
+              "Duty": 4,
+              "Department": "",
+              "Contribution": 75,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 14
+            },
+            {
+              "Name": "GuildBob",
+              "Duty": 3,
+              "Department": "",
+              "Contribution": 25,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 4
+            },
+            {
+              "Name": "GuildCleo",
+              "Duty": 2,
+              "Department": "Nautica",
+              "Contribution": 0,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 4
+            }
+          ],
+          "Applicants": [],
+          "Departments": [
+            "Nautica"
+          ],
+          "DepartmentRequests": [],
+          "Relations": {}
+        }
+      ]
+    },
+    "after": {
+      "Guilds": [
+        {
+          "Name": "Marineros",
+          "Flag": 31,
+          "Tenet": "Navegar juntos",
+          "Fund": 100000,
+          "Level": 1,
+          "Commerce": 0,
+          "Industry": 0,
+          "Headquarters": "",
+          "ApplyClosed": false,
+          "Members": [
+            {
+              "Name": "GuildAlice",
+              "Duty": 4,
+              "Department": "",
+              "Contribution": 75,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 14
+            },
+            {
+              "Name": "GuildBob",
+              "Duty": 3,
+              "Department": "",
+              "Contribution": 25,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 4
+            },
+            {
+              "Name": "GuildCleo",
+              "Duty": 2,
+              "Department": "Nautica",
+              "Contribution": 0,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 4
+            }
+          ],
+          "Applicants": [],
+          "Departments": [
+            "Nautica"
+          ],
+          "DepartmentRequests": [],
+          "Relations": {}
+        }
+      ]
+    },
+    "fee": 0
+  },
+  {
+    "context": {
+      "Profile": {
+        "Name": "GuildAlice",
+        "Photo": 3101001,
+        "Title": "",
+        "Country": "Greece",
+        "Skills": 14
+      },
+      "Founding": false,
+      "Money": 0,
+      "HighestSkill": 11,
+      "TeamLeader": false,
+      "Supporters": [],
+      "Online": {
+        "GuildAlice": {
+          "Name": "GuildAlice",
+          "Photo": 3101001,
+          "Title": "",
+          "Country": "Greece",
+          "Skills": 14
+        },
+        "GuildBob": {
+          "Name": "GuildBob",
+          "Photo": 3101001,
+          "Title": "",
+          "Country": "Greece",
+          "Skills": 4
+        },
+        "GuildCleo": {
+          "Name": "GuildCleo",
+          "Photo": 3101001,
+          "Title": "",
+          "Country": "Greece",
+          "Skills": 4
+        },
+        "GuildDora": {
+          "Name": "GuildDora",
+          "Photo": 3101001,
+          "Title": "",
+          "Country": "Greece",
+          "Skills": 14
+        }
+      }
+    },
+    "words": [
+      "SetConsDept",
+      "GuildBob",
+      "Nautica"
+    ],
+    "rules": {
+      "FounderSkillLevel": 11,
+      "CreationFee": 100000,
+      "Supporters": 4,
+      "RequireSupporters": false,
+      "MemberLimit": 20
+    },
+    "before": {
+      "Guilds": [
+        {
+          "Name": "Marineros",
+          "Flag": 31,
+          "Tenet": "Navegar juntos",
+          "Fund": 100000,
+          "Level": 1,
+          "Commerce": 0,
+          "Industry": 0,
+          "Headquarters": "",
+          "ApplyClosed": false,
+          "Members": [
+            {
+              "Name": "GuildAlice",
+              "Duty": 4,
+              "Department": "",
+              "Contribution": 75,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 14
+            },
+            {
+              "Name": "GuildBob",
+              "Duty": 3,
+              "Department": "",
+              "Contribution": 25,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 4
+            },
+            {
+              "Name": "GuildCleo",
+              "Duty": 2,
+              "Department": "Nautica",
+              "Contribution": 0,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 4
+            }
+          ],
+          "Applicants": [],
+          "Departments": [
+            "Nautica"
+          ],
+          "DepartmentRequests": [],
+          "Relations": {}
+        }
+      ]
+    },
+    "after": {
+      "Guilds": [
+        {
+          "Name": "Marineros",
+          "Flag": 31,
+          "Tenet": "Navegar juntos",
+          "Fund": 100000,
+          "Level": 1,
+          "Commerce": 0,
+          "Industry": 0,
+          "Headquarters": "",
+          "ApplyClosed": false,
+          "Members": [
+            {
+              "Name": "GuildAlice",
+              "Duty": 4,
+              "Department": "",
+              "Contribution": 75,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 14
+            },
+            {
+              "Name": "GuildBob",
+              "Duty": 3,
+              "Department": "Nautica",
+              "Contribution": 25,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 4
+            },
+            {
+              "Name": "GuildCleo",
+              "Duty": 2,
+              "Department": "Nautica",
+              "Contribution": 0,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 4
+            }
+          ],
+          "Applicants": [],
+          "Departments": [
+            "Nautica"
+          ],
+          "DepartmentRequests": [],
+          "Relations": {}
+        }
+      ]
+    },
+    "fee": 0
+  },
+  {
+    "context": {
+      "Profile": {
+        "Name": "GuildCleo",
+        "Photo": 3101001,
+        "Title": "",
+        "Country": "Greece",
+        "Skills": 4
+      },
+      "Founding": false,
+      "Money": 1000,
+      "HighestSkill": 1,
+      "TeamLeader": false,
+      "Supporters": [],
+      "Online": {
+        "GuildAlice": {
+          "Name": "GuildAlice",
+          "Photo": 3101001,
+          "Title": "",
+          "Country": "Greece",
+          "Skills": 14
+        },
+        "GuildBob": {
+          "Name": "GuildBob",
+          "Photo": 3101001,
+          "Title": "",
+          "Country": "Greece",
+          "Skills": 4
+        },
+        "GuildCleo": {
+          "Name": "GuildCleo",
+          "Photo": 3101001,
+          "Title": "",
+          "Country": "Greece",
+          "Skills": 4
+        },
+        "GuildDora": {
+          "Name": "GuildDora",
+          "Photo": 3101001,
+          "Title": "",
+          "Country": "Greece",
+          "Skills": 14
+        }
+      }
+    },
+    "words": [
+      "SetConsDept",
+      "GuildBob",
+      "-"
+    ],
+    "rules": {
+      "FounderSkillLevel": 11,
+      "CreationFee": 100000,
+      "Supporters": 4,
+      "RequireSupporters": false,
+      "MemberLimit": 20
+    },
+    "before": {
+      "Guilds": [
+        {
+          "Name": "Marineros",
+          "Flag": 31,
+          "Tenet": "Navegar juntos",
+          "Fund": 100000,
+          "Level": 1,
+          "Commerce": 0,
+          "Industry": 0,
+          "Headquarters": "",
+          "ApplyClosed": false,
+          "Members": [
+            {
+              "Name": "GuildAlice",
+              "Duty": 4,
+              "Department": "",
+              "Contribution": 75,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 14
+            },
+            {
+              "Name": "GuildBob",
+              "Duty": 3,
+              "Department": "Nautica",
+              "Contribution": 25,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 4
+            },
+            {
+              "Name": "GuildCleo",
+              "Duty": 2,
+              "Department": "Nautica",
+              "Contribution": 0,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 4
+            }
+          ],
+          "Applicants": [],
+          "Departments": [
+            "Nautica"
+          ],
+          "DepartmentRequests": [],
+          "Relations": {}
+        }
+      ]
+    },
+    "after": {
+      "Guilds": [
+        {
+          "Name": "Marineros",
+          "Flag": 31,
+          "Tenet": "Navegar juntos",
+          "Fund": 100000,
+          "Level": 1,
+          "Commerce": 0,
+          "Industry": 0,
+          "Headquarters": "",
+          "ApplyClosed": false,
+          "Members": [
+            {
+              "Name": "GuildAlice",
+              "Duty": 4,
+              "Department": "",
+              "Contribution": 75,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 14
+            },
+            {
+              "Name": "GuildBob",
+              "Duty": 3,
+              "Department": "Nautica",
+              "Contribution": 25,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 4
+            },
+            {
+              "Name": "GuildCleo",
+              "Duty": 2,
+              "Department": "Nautica",
+              "Contribution": 0,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 4
+            }
+          ],
+          "Applicants": [],
+          "Departments": [
+            "Nautica"
+          ],
+          "DepartmentRequests": [],
+          "Relations": {}
+        }
+      ]
+    },
+    "fee": 0
+  },
+  {
+    "context": {
+      "Profile": {
+        "Name": "GuildCleo",
+        "Photo": 3101001,
+        "Title": "",
+        "Country": "Greece",
+        "Skills": 4
+      },
+      "Founding": false,
+      "Money": 1000,
+      "HighestSkill": 1,
+      "TeamLeader": false,
+      "Supporters": [],
+      "Online": {
+        "GuildAlice": {
+          "Name": "GuildAlice",
+          "Photo": 3101001,
+          "Title": "",
+          "Country": "Greece",
+          "Skills": 14
+        },
+        "GuildBob": {
+          "Name": "GuildBob",
+          "Photo": 3101001,
+          "Title": "",
+          "Country": "Greece",
+          "Skills": 4
+        },
+        "GuildCleo": {
+          "Name": "GuildCleo",
+          "Photo": 3101001,
+          "Title": "",
+          "Country": "Greece",
+          "Skills": 4
+        },
+        "GuildDora": {
+          "Name": "GuildDora",
+          "Photo": 3101001,
+          "Title": "",
+          "Country": "Greece",
+          "Skills": 14
+        }
+      }
+    },
+    "words": [
+      "CloseConsDept",
+      "Nautica"
+    ],
+    "rules": {
+      "FounderSkillLevel": 11,
+      "CreationFee": 100000,
+      "Supporters": 4,
+      "RequireSupporters": false,
+      "MemberLimit": 20
+    },
+    "before": {
+      "Guilds": [
+        {
+          "Name": "Marineros",
+          "Flag": 31,
+          "Tenet": "Navegar juntos",
+          "Fund": 100000,
+          "Level": 1,
+          "Commerce": 0,
+          "Industry": 0,
+          "Headquarters": "",
+          "ApplyClosed": false,
+          "Members": [
+            {
+              "Name": "GuildAlice",
+              "Duty": 4,
+              "Department": "",
+              "Contribution": 75,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 14
+            },
+            {
+              "Name": "GuildBob",
+              "Duty": 3,
+              "Department": "Nautica",
+              "Contribution": 25,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 4
+            },
+            {
+              "Name": "GuildCleo",
+              "Duty": 2,
+              "Department": "Nautica",
+              "Contribution": 0,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 4
+            }
+          ],
+          "Applicants": [],
+          "Departments": [
+            "Nautica"
+          ],
+          "DepartmentRequests": [],
+          "Relations": {}
+        }
+      ]
+    },
+    "after": {
+      "Guilds": [
+        {
+          "Name": "Marineros",
+          "Flag": 31,
+          "Tenet": "Navegar juntos",
+          "Fund": 100000,
+          "Level": 1,
+          "Commerce": 0,
+          "Industry": 0,
+          "Headquarters": "",
+          "ApplyClosed": false,
+          "Members": [
+            {
+              "Name": "GuildAlice",
+              "Duty": 4,
+              "Department": "",
+              "Contribution": 75,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 14
+            },
+            {
+              "Name": "GuildBob",
+              "Duty": 3,
+              "Department": "",
+              "Contribution": 25,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 4
+            },
+            {
+              "Name": "GuildCleo",
+              "Duty": 0,
+              "Department": "",
+              "Contribution": 0,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 4
+            }
+          ],
+          "Applicants": [],
+          "Departments": [],
+          "DepartmentRequests": [],
+          "Relations": {}
+        }
+      ]
+    },
+    "fee": 0
+  },
+  {
+    "context": {
+      "Profile": {
+        "Name": "GuildDora",
+        "Photo": 3101001,
+        "Title": "",
+        "Country": "Greece",
+        "Skills": 14
+      },
+      "Founding": true,
+      "Money": 100000,
+      "HighestSkill": 11,
+      "TeamLeader": false,
+      "Supporters": [],
+      "Online": {
+        "GuildAlice": {
+          "Name": "GuildAlice",
+          "Photo": 3101001,
+          "Title": "",
+          "Country": "Greece",
+          "Skills": 14
+        },
+        "GuildBob": {
+          "Name": "GuildBob",
+          "Photo": 3101001,
+          "Title": "",
+          "Country": "Greece",
+          "Skills": 4
+        },
+        "GuildCleo": {
+          "Name": "GuildCleo",
+          "Photo": 3101001,
+          "Title": "",
+          "Country": "Greece",
+          "Skills": 4
+        },
+        "GuildDora": {
+          "Name": "GuildDora",
+          "Photo": 3101001,
+          "Title": "",
+          "Country": "Greece",
+          "Skills": 14
+        }
+      }
+    },
+    "words": [
+      "CreateCons",
+      "Oceano",
+      "-1",
+      "Flota",
+      "azul"
+    ],
+    "rules": {
+      "FounderSkillLevel": 11,
+      "CreationFee": 100000,
+      "Supporters": 4,
+      "RequireSupporters": false,
+      "MemberLimit": 20
+    },
+    "before": {
+      "Guilds": [
+        {
+          "Name": "Marineros",
+          "Flag": 31,
+          "Tenet": "Navegar juntos",
+          "Fund": 100000,
+          "Level": 1,
+          "Commerce": 0,
+          "Industry": 0,
+          "Headquarters": "",
+          "ApplyClosed": false,
+          "Members": [
+            {
+              "Name": "GuildAlice",
+              "Duty": 4,
+              "Department": "",
+              "Contribution": 75,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 14
+            },
+            {
+              "Name": "GuildBob",
+              "Duty": 3,
+              "Department": "",
+              "Contribution": 25,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 4
+            },
+            {
+              "Name": "GuildCleo",
+              "Duty": 0,
+              "Department": "",
+              "Contribution": 0,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 4
+            }
+          ],
+          "Applicants": [],
+          "Departments": [],
+          "DepartmentRequests": [],
+          "Relations": {}
+        }
+      ]
+    },
+    "after": {
+      "Guilds": [
+        {
+          "Name": "Marineros",
+          "Flag": 31,
+          "Tenet": "Navegar juntos",
+          "Fund": 100000,
+          "Level": 1,
+          "Commerce": 0,
+          "Industry": 0,
+          "Headquarters": "",
+          "ApplyClosed": false,
+          "Members": [
+            {
+              "Name": "GuildAlice",
+              "Duty": 4,
+              "Department": "",
+              "Contribution": 75,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 14
+            },
+            {
+              "Name": "GuildBob",
+              "Duty": 3,
+              "Department": "",
+              "Contribution": 25,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 4
+            },
+            {
+              "Name": "GuildCleo",
+              "Duty": 0,
+              "Department": "",
+              "Contribution": 0,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 4
+            }
+          ],
+          "Applicants": [],
+          "Departments": [],
+          "DepartmentRequests": [],
+          "Relations": {}
+        },
+        {
+          "Name": "Oceano",
+          "Flag": 0,
+          "Tenet": "Flota azul",
+          "Fund": 100000,
+          "Level": 1,
+          "Commerce": 0,
+          "Industry": 0,
+          "Headquarters": "",
+          "ApplyClosed": false,
+          "Members": [
+            {
+              "Name": "GuildDora",
+              "Duty": 4,
+              "Department": "",
+              "Contribution": 100,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 14
+            }
+          ],
+          "Applicants": [],
+          "Departments": [],
+          "DepartmentRequests": [],
+          "Relations": {}
+        }
+      ]
+    },
+    "fee": 100000
+  },
+  {
+    "context": {
+      "Profile": {
+        "Name": "GuildAlice",
+        "Photo": 3101001,
+        "Title": "",
+        "Country": "Greece",
+        "Skills": 14
+      },
+      "Founding": false,
+      "Money": 0,
+      "HighestSkill": 11,
+      "TeamLeader": false,
+      "Supporters": [],
+      "Online": {
+        "GuildAlice": {
+          "Name": "GuildAlice",
+          "Photo": 3101001,
+          "Title": "",
+          "Country": "Greece",
+          "Skills": 14
+        },
+        "GuildBob": {
+          "Name": "GuildBob",
+          "Photo": 3101001,
+          "Title": "",
+          "Country": "Greece",
+          "Skills": 4
+        },
+        "GuildCleo": {
+          "Name": "GuildCleo",
+          "Photo": 3101001,
+          "Title": "",
+          "Country": "Greece",
+          "Skills": 4
+        },
+        "GuildDora": {
+          "Name": "GuildDora",
+          "Photo": 3101001,
+          "Title": "",
+          "Country": "Greece",
+          "Skills": 14
+        }
+      }
+    },
+    "words": [
+      "ConsRelationCmd",
+      "0",
+      "Oceano"
+    ],
+    "rules": {
+      "FounderSkillLevel": 11,
+      "CreationFee": 100000,
+      "Supporters": 4,
+      "RequireSupporters": false,
+      "MemberLimit": 20
+    },
+    "before": {
+      "Guilds": [
+        {
+          "Name": "Marineros",
+          "Flag": 31,
+          "Tenet": "Navegar juntos",
+          "Fund": 100000,
+          "Level": 1,
+          "Commerce": 0,
+          "Industry": 0,
+          "Headquarters": "",
+          "ApplyClosed": false,
+          "Members": [
+            {
+              "Name": "GuildAlice",
+              "Duty": 4,
+              "Department": "",
+              "Contribution": 75,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 14
+            },
+            {
+              "Name": "GuildBob",
+              "Duty": 3,
+              "Department": "",
+              "Contribution": 25,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 4
+            },
+            {
+              "Name": "GuildCleo",
+              "Duty": 0,
+              "Department": "",
+              "Contribution": 0,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 4
+            }
+          ],
+          "Applicants": [],
+          "Departments": [],
+          "DepartmentRequests": [],
+          "Relations": {}
+        },
+        {
+          "Name": "Oceano",
+          "Flag": 0,
+          "Tenet": "Flota azul",
+          "Fund": 100000,
+          "Level": 1,
+          "Commerce": 0,
+          "Industry": 0,
+          "Headquarters": "",
+          "ApplyClosed": false,
+          "Members": [
+            {
+              "Name": "GuildDora",
+              "Duty": 4,
+              "Department": "",
+              "Contribution": 100,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 14
+            }
+          ],
+          "Applicants": [],
+          "Departments": [],
+          "DepartmentRequests": [],
+          "Relations": {}
+        }
+      ]
+    },
+    "after": {
+      "Guilds": [
+        {
+          "Name": "Marineros",
+          "Flag": 31,
+          "Tenet": "Navegar juntos",
+          "Fund": 100000,
+          "Level": 1,
+          "Commerce": 0,
+          "Industry": 0,
+          "Headquarters": "",
+          "ApplyClosed": false,
+          "Members": [
+            {
+              "Name": "GuildAlice",
+              "Duty": 4,
+              "Department": "",
+              "Contribution": 75,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 14
+            },
+            {
+              "Name": "GuildBob",
+              "Duty": 3,
+              "Department": "",
+              "Contribution": 25,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 4
+            },
+            {
+              "Name": "GuildCleo",
+              "Duty": 0,
+              "Department": "",
+              "Contribution": 0,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 4
+            }
+          ],
+          "Applicants": [],
+          "Departments": [],
+          "DepartmentRequests": [],
+          "Relations": {
+            "Oceano": 6
+          }
+        },
+        {
+          "Name": "Oceano",
+          "Flag": 0,
+          "Tenet": "Flota azul",
+          "Fund": 100000,
+          "Level": 1,
+          "Commerce": 0,
+          "Industry": 0,
+          "Headquarters": "",
+          "ApplyClosed": false,
+          "Members": [
+            {
+              "Name": "GuildDora",
+              "Duty": 4,
+              "Department": "",
+              "Contribution": 100,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 14
+            }
+          ],
+          "Applicants": [],
+          "Departments": [],
+          "DepartmentRequests": [],
+          "Relations": {
+            "Marineros": 7
+          }
+        }
+      ]
+    },
+    "fee": 0
+  },
+  {
+    "context": {
+      "Profile": {
+        "Name": "GuildDora",
+        "Photo": 3101001,
+        "Title": "",
+        "Country": "Greece",
+        "Skills": 14
+      },
+      "Founding": false,
+      "Money": 0,
+      "HighestSkill": 11,
+      "TeamLeader": false,
+      "Supporters": [],
+      "Online": {
+        "GuildAlice": {
+          "Name": "GuildAlice",
+          "Photo": 3101001,
+          "Title": "",
+          "Country": "Greece",
+          "Skills": 14
+        },
+        "GuildBob": {
+          "Name": "GuildBob",
+          "Photo": 3101001,
+          "Title": "",
+          "Country": "Greece",
+          "Skills": 4
+        },
+        "GuildCleo": {
+          "Name": "GuildCleo",
+          "Photo": 3101001,
+          "Title": "",
+          "Country": "Greece",
+          "Skills": 4
+        },
+        "GuildDora": {
+          "Name": "GuildDora",
+          "Photo": 3101001,
+          "Title": "",
+          "Country": "Greece",
+          "Skills": 14
+        }
+      }
+    },
+    "words": [
+      "ConsRelationCmd",
+      "0",
+      "Marineros"
+    ],
+    "rules": {
+      "FounderSkillLevel": 11,
+      "CreationFee": 100000,
+      "Supporters": 4,
+      "RequireSupporters": false,
+      "MemberLimit": 20
+    },
+    "before": {
+      "Guilds": [
+        {
+          "Name": "Marineros",
+          "Flag": 31,
+          "Tenet": "Navegar juntos",
+          "Fund": 100000,
+          "Level": 1,
+          "Commerce": 0,
+          "Industry": 0,
+          "Headquarters": "",
+          "ApplyClosed": false,
+          "Members": [
+            {
+              "Name": "GuildAlice",
+              "Duty": 4,
+              "Department": "",
+              "Contribution": 75,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 14
+            },
+            {
+              "Name": "GuildBob",
+              "Duty": 3,
+              "Department": "",
+              "Contribution": 25,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 4
+            },
+            {
+              "Name": "GuildCleo",
+              "Duty": 0,
+              "Department": "",
+              "Contribution": 0,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 4
+            }
+          ],
+          "Applicants": [],
+          "Departments": [],
+          "DepartmentRequests": [],
+          "Relations": {
+            "Oceano": 6
+          }
+        },
+        {
+          "Name": "Oceano",
+          "Flag": 0,
+          "Tenet": "Flota azul",
+          "Fund": 100000,
+          "Level": 1,
+          "Commerce": 0,
+          "Industry": 0,
+          "Headquarters": "",
+          "ApplyClosed": false,
+          "Members": [
+            {
+              "Name": "GuildDora",
+              "Duty": 4,
+              "Department": "",
+              "Contribution": 100,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 14
+            }
+          ],
+          "Applicants": [],
+          "Departments": [],
+          "DepartmentRequests": [],
+          "Relations": {
+            "Marineros": 7
+          }
+        }
+      ]
+    },
+    "after": {
+      "Guilds": [
+        {
+          "Name": "Marineros",
+          "Flag": 31,
+          "Tenet": "Navegar juntos",
+          "Fund": 100000,
+          "Level": 1,
+          "Commerce": 0,
+          "Industry": 0,
+          "Headquarters": "",
+          "ApplyClosed": false,
+          "Members": [
+            {
+              "Name": "GuildAlice",
+              "Duty": 4,
+              "Department": "",
+              "Contribution": 75,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 14
+            },
+            {
+              "Name": "GuildBob",
+              "Duty": 3,
+              "Department": "",
+              "Contribution": 25,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 4
+            },
+            {
+              "Name": "GuildCleo",
+              "Duty": 0,
+              "Department": "",
+              "Contribution": 0,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 4
+            }
+          ],
+          "Applicants": [],
+          "Departments": [],
+          "DepartmentRequests": [],
+          "Relations": {
+            "Oceano": 2
+          }
+        },
+        {
+          "Name": "Oceano",
+          "Flag": 0,
+          "Tenet": "Flota azul",
+          "Fund": 100000,
+          "Level": 1,
+          "Commerce": 0,
+          "Industry": 0,
+          "Headquarters": "",
+          "ApplyClosed": false,
+          "Members": [
+            {
+              "Name": "GuildDora",
+              "Duty": 4,
+              "Department": "",
+              "Contribution": 100,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 14
+            }
+          ],
+          "Applicants": [],
+          "Departments": [],
+          "DepartmentRequests": [],
+          "Relations": {
+            "Marineros": 2
+          }
+        }
+      ]
+    },
+    "fee": 0
+  },
+  {
+    "context": {
+      "Profile": {
+        "Name": "GuildAlice",
+        "Photo": 3101001,
+        "Title": "",
+        "Country": "Greece",
+        "Skills": 14
+      },
+      "Founding": false,
+      "Money": 0,
+      "HighestSkill": 11,
+      "TeamLeader": false,
+      "Supporters": [],
+      "Online": {
+        "GuildAlice": {
+          "Name": "GuildAlice",
+          "Photo": 3101001,
+          "Title": "",
+          "Country": "Greece",
+          "Skills": 14
+        },
+        "GuildBob": {
+          "Name": "GuildBob",
+          "Photo": 3101001,
+          "Title": "",
+          "Country": "Greece",
+          "Skills": 4
+        },
+        "GuildCleo": {
+          "Name": "GuildCleo",
+          "Photo": 3101001,
+          "Title": "",
+          "Country": "Greece",
+          "Skills": 4
+        },
+        "GuildDora": {
+          "Name": "GuildDora",
+          "Photo": 3101001,
+          "Title": "",
+          "Country": "Greece",
+          "Skills": 14
+        }
+      }
+    },
+    "words": [
+      "ConsRelationCmd",
+      "1",
+      "Oceano"
+    ],
+    "rules": {
+      "FounderSkillLevel": 11,
+      "CreationFee": 100000,
+      "Supporters": 4,
+      "RequireSupporters": false,
+      "MemberLimit": 20
+    },
+    "before": {
+      "Guilds": [
+        {
+          "Name": "Marineros",
+          "Flag": 31,
+          "Tenet": "Navegar juntos",
+          "Fund": 100000,
+          "Level": 1,
+          "Commerce": 0,
+          "Industry": 0,
+          "Headquarters": "",
+          "ApplyClosed": false,
+          "Members": [
+            {
+              "Name": "GuildAlice",
+              "Duty": 4,
+              "Department": "",
+              "Contribution": 75,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 14
+            },
+            {
+              "Name": "GuildBob",
+              "Duty": 3,
+              "Department": "",
+              "Contribution": 25,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 4
+            },
+            {
+              "Name": "GuildCleo",
+              "Duty": 0,
+              "Department": "",
+              "Contribution": 0,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 4
+            }
+          ],
+          "Applicants": [],
+          "Departments": [],
+          "DepartmentRequests": [],
+          "Relations": {
+            "Oceano": 2
+          }
+        },
+        {
+          "Name": "Oceano",
+          "Flag": 0,
+          "Tenet": "Flota azul",
+          "Fund": 100000,
+          "Level": 1,
+          "Commerce": 0,
+          "Industry": 0,
+          "Headquarters": "",
+          "ApplyClosed": false,
+          "Members": [
+            {
+              "Name": "GuildDora",
+              "Duty": 4,
+              "Department": "",
+              "Contribution": 100,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 14
+            }
+          ],
+          "Applicants": [],
+          "Departments": [],
+          "DepartmentRequests": [],
+          "Relations": {
+            "Marineros": 2
+          }
+        }
+      ]
+    },
+    "after": {
+      "Guilds": [
+        {
+          "Name": "Marineros",
+          "Flag": 31,
+          "Tenet": "Navegar juntos",
+          "Fund": 100000,
+          "Level": 1,
+          "Commerce": 0,
+          "Industry": 0,
+          "Headquarters": "",
+          "ApplyClosed": false,
+          "Members": [
+            {
+              "Name": "GuildAlice",
+              "Duty": 4,
+              "Department": "",
+              "Contribution": 75,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 14
+            },
+            {
+              "Name": "GuildBob",
+              "Duty": 3,
+              "Department": "",
+              "Contribution": 25,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 4
+            },
+            {
+              "Name": "GuildCleo",
+              "Duty": 0,
+              "Department": "",
+              "Contribution": 0,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 4
+            }
+          ],
+          "Applicants": [],
+          "Departments": [],
+          "DepartmentRequests": [],
+          "Relations": {}
+        },
+        {
+          "Name": "Oceano",
+          "Flag": 0,
+          "Tenet": "Flota azul",
+          "Fund": 100000,
+          "Level": 1,
+          "Commerce": 0,
+          "Industry": 0,
+          "Headquarters": "",
+          "ApplyClosed": false,
+          "Members": [
+            {
+              "Name": "GuildDora",
+              "Duty": 4,
+              "Department": "",
+              "Contribution": 100,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 14
+            }
+          ],
+          "Applicants": [],
+          "Departments": [],
+          "DepartmentRequests": [],
+          "Relations": {}
+        }
+      ]
+    },
+    "fee": 0
+  },
+  {
+    "context": {
+      "Profile": {
+        "Name": "GuildAlice",
+        "Photo": 3101001,
+        "Title": "",
+        "Country": "Greece",
+        "Skills": 14
+      },
+      "Founding": false,
+      "Money": 0,
+      "HighestSkill": 11,
+      "TeamLeader": false,
+      "Supporters": [],
+      "Online": {
+        "GuildAlice": {
+          "Name": "GuildAlice",
+          "Photo": 3101001,
+          "Title": "",
+          "Country": "Greece",
+          "Skills": 14
+        },
+        "GuildBob": {
+          "Name": "GuildBob",
+          "Photo": 3101001,
+          "Title": "",
+          "Country": "Greece",
+          "Skills": 4
+        },
+        "GuildCleo": {
+          "Name": "GuildCleo",
+          "Photo": 3101001,
+          "Title": "",
+          "Country": "Greece",
+          "Skills": 4
+        },
+        "GuildDora": {
+          "Name": "GuildDora",
+          "Photo": 3101001,
+          "Title": "",
+          "Country": "Greece",
+          "Skills": 14
+        }
+      }
+    },
+    "words": [
+      "ConsRelationCmd",
+      "2",
+      "Oceano"
+    ],
+    "rules": {
+      "FounderSkillLevel": 11,
+      "CreationFee": 100000,
+      "Supporters": 4,
+      "RequireSupporters": false,
+      "MemberLimit": 20
+    },
+    "before": {
+      "Guilds": [
+        {
+          "Name": "Marineros",
+          "Flag": 31,
+          "Tenet": "Navegar juntos",
+          "Fund": 100000,
+          "Level": 1,
+          "Commerce": 0,
+          "Industry": 0,
+          "Headquarters": "",
+          "ApplyClosed": false,
+          "Members": [
+            {
+              "Name": "GuildAlice",
+              "Duty": 4,
+              "Department": "",
+              "Contribution": 75,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 14
+            },
+            {
+              "Name": "GuildBob",
+              "Duty": 3,
+              "Department": "",
+              "Contribution": 25,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 4
+            },
+            {
+              "Name": "GuildCleo",
+              "Duty": 0,
+              "Department": "",
+              "Contribution": 0,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 4
+            }
+          ],
+          "Applicants": [],
+          "Departments": [],
+          "DepartmentRequests": [],
+          "Relations": {}
+        },
+        {
+          "Name": "Oceano",
+          "Flag": 0,
+          "Tenet": "Flota azul",
+          "Fund": 100000,
+          "Level": 1,
+          "Commerce": 0,
+          "Industry": 0,
+          "Headquarters": "",
+          "ApplyClosed": false,
+          "Members": [
+            {
+              "Name": "GuildDora",
+              "Duty": 4,
+              "Department": "",
+              "Contribution": 100,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 14
+            }
+          ],
+          "Applicants": [],
+          "Departments": [],
+          "DepartmentRequests": [],
+          "Relations": {}
+        }
+      ]
+    },
+    "after": {
+      "Guilds": [
+        {
+          "Name": "Marineros",
+          "Flag": 31,
+          "Tenet": "Navegar juntos",
+          "Fund": 100000,
+          "Level": 1,
+          "Commerce": 0,
+          "Industry": 0,
+          "Headquarters": "",
+          "ApplyClosed": false,
+          "Members": [
+            {
+              "Name": "GuildAlice",
+              "Duty": 4,
+              "Department": "",
+              "Contribution": 75,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 14
+            },
+            {
+              "Name": "GuildBob",
+              "Duty": 3,
+              "Department": "",
+              "Contribution": 25,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 4
+            },
+            {
+              "Name": "GuildCleo",
+              "Duty": 0,
+              "Department": "",
+              "Contribution": 0,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 4
+            }
+          ],
+          "Applicants": [],
+          "Departments": [],
+          "DepartmentRequests": [],
+          "Relations": {
+            "Oceano": 5
+          }
+        },
+        {
+          "Name": "Oceano",
+          "Flag": 0,
+          "Tenet": "Flota azul",
+          "Fund": 100000,
+          "Level": 1,
+          "Commerce": 0,
+          "Industry": 0,
+          "Headquarters": "",
+          "ApplyClosed": false,
+          "Members": [
+            {
+              "Name": "GuildDora",
+              "Duty": 4,
+              "Department": "",
+              "Contribution": 100,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 14
+            }
+          ],
+          "Applicants": [],
+          "Departments": [],
+          "DepartmentRequests": [],
+          "Relations": {
+            "Marineros": 5
+          }
+        }
+      ]
+    },
+    "fee": 0
+  },
+  {
+    "context": {
+      "Profile": {
+        "Name": "GuildAlice",
+        "Photo": 3101001,
+        "Title": "",
+        "Country": "Greece",
+        "Skills": 14
+      },
+      "Founding": false,
+      "Money": 0,
+      "HighestSkill": 11,
+      "TeamLeader": false,
+      "Supporters": [],
+      "Online": {
+        "GuildAlice": {
+          "Name": "GuildAlice",
+          "Photo": 3101001,
+          "Title": "",
+          "Country": "Greece",
+          "Skills": 14
+        },
+        "GuildBob": {
+          "Name": "GuildBob",
+          "Photo": 3101001,
+          "Title": "",
+          "Country": "Greece",
+          "Skills": 4
+        },
+        "GuildCleo": {
+          "Name": "GuildCleo",
+          "Photo": 3101001,
+          "Title": "",
+          "Country": "Greece",
+          "Skills": 4
+        },
+        "GuildDora": {
+          "Name": "GuildDora",
+          "Photo": 3101001,
+          "Title": "",
+          "Country": "Greece",
+          "Skills": 14
+        }
+      }
+    },
+    "words": [
+      "ConsRelationCmd",
+      "0",
+      "Oceano"
+    ],
+    "rules": {
+      "FounderSkillLevel": 11,
+      "CreationFee": 100000,
+      "Supporters": 4,
+      "RequireSupporters": false,
+      "MemberLimit": 20
+    },
+    "before": {
+      "Guilds": [
+        {
+          "Name": "Marineros",
+          "Flag": 31,
+          "Tenet": "Navegar juntos",
+          "Fund": 100000,
+          "Level": 1,
+          "Commerce": 0,
+          "Industry": 0,
+          "Headquarters": "",
+          "ApplyClosed": false,
+          "Members": [
+            {
+              "Name": "GuildAlice",
+              "Duty": 4,
+              "Department": "",
+              "Contribution": 75,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 14
+            },
+            {
+              "Name": "GuildBob",
+              "Duty": 3,
+              "Department": "",
+              "Contribution": 25,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 4
+            },
+            {
+              "Name": "GuildCleo",
+              "Duty": 0,
+              "Department": "",
+              "Contribution": 0,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 4
+            }
+          ],
+          "Applicants": [],
+          "Departments": [],
+          "DepartmentRequests": [],
+          "Relations": {
+            "Oceano": 5
+          }
+        },
+        {
+          "Name": "Oceano",
+          "Flag": 0,
+          "Tenet": "Flota azul",
+          "Fund": 100000,
+          "Level": 1,
+          "Commerce": 0,
+          "Industry": 0,
+          "Headquarters": "",
+          "ApplyClosed": false,
+          "Members": [
+            {
+              "Name": "GuildDora",
+              "Duty": 4,
+              "Department": "",
+              "Contribution": 100,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 14
+            }
+          ],
+          "Applicants": [],
+          "Departments": [],
+          "DepartmentRequests": [],
+          "Relations": {
+            "Marineros": 5
+          }
+        }
+      ]
+    },
+    "after": {
+      "Guilds": [
+        {
+          "Name": "Marineros",
+          "Flag": 31,
+          "Tenet": "Navegar juntos",
+          "Fund": 100000,
+          "Level": 1,
+          "Commerce": 0,
+          "Industry": 0,
+          "Headquarters": "",
+          "ApplyClosed": false,
+          "Members": [
+            {
+              "Name": "GuildAlice",
+              "Duty": 4,
+              "Department": "",
+              "Contribution": 75,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 14
+            },
+            {
+              "Name": "GuildBob",
+              "Duty": 3,
+              "Department": "",
+              "Contribution": 25,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 4
+            },
+            {
+              "Name": "GuildCleo",
+              "Duty": 0,
+              "Department": "",
+              "Contribution": 0,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 4
+            }
+          ],
+          "Applicants": [],
+          "Departments": [],
+          "DepartmentRequests": [],
+          "Relations": {
+            "Oceano": 3
+          }
+        },
+        {
+          "Name": "Oceano",
+          "Flag": 0,
+          "Tenet": "Flota azul",
+          "Fund": 100000,
+          "Level": 1,
+          "Commerce": 0,
+          "Industry": 0,
+          "Headquarters": "",
+          "ApplyClosed": false,
+          "Members": [
+            {
+              "Name": "GuildDora",
+              "Duty": 4,
+              "Department": "",
+              "Contribution": 100,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 14
+            }
+          ],
+          "Applicants": [],
+          "Departments": [],
+          "DepartmentRequests": [],
+          "Relations": {
+            "Marineros": 4
+          }
+        }
+      ]
+    },
+    "fee": 0
+  },
+  {
+    "context": {
+      "Profile": {
+        "Name": "GuildDora",
+        "Photo": 3101001,
+        "Title": "",
+        "Country": "Greece",
+        "Skills": 14
+      },
+      "Founding": false,
+      "Money": 0,
+      "HighestSkill": 11,
+      "TeamLeader": false,
+      "Supporters": [],
+      "Online": {
+        "GuildAlice": {
+          "Name": "GuildAlice",
+          "Photo": 3101001,
+          "Title": "",
+          "Country": "Greece",
+          "Skills": 14
+        },
+        "GuildBob": {
+          "Name": "GuildBob",
+          "Photo": 3101001,
+          "Title": "",
+          "Country": "Greece",
+          "Skills": 4
+        },
+        "GuildCleo": {
+          "Name": "GuildCleo",
+          "Photo": 3101001,
+          "Title": "",
+          "Country": "Greece",
+          "Skills": 4
+        },
+        "GuildDora": {
+          "Name": "GuildDora",
+          "Photo": 3101001,
+          "Title": "",
+          "Country": "Greece",
+          "Skills": 14
+        }
+      }
+    },
+    "words": [
+      "ConsRelationCmd",
+      "1",
+      "Marineros"
+    ],
+    "rules": {
+      "FounderSkillLevel": 11,
+      "CreationFee": 100000,
+      "Supporters": 4,
+      "RequireSupporters": false,
+      "MemberLimit": 20
+    },
+    "before": {
+      "Guilds": [
+        {
+          "Name": "Marineros",
+          "Flag": 31,
+          "Tenet": "Navegar juntos",
+          "Fund": 100000,
+          "Level": 1,
+          "Commerce": 0,
+          "Industry": 0,
+          "Headquarters": "",
+          "ApplyClosed": false,
+          "Members": [
+            {
+              "Name": "GuildAlice",
+              "Duty": 4,
+              "Department": "",
+              "Contribution": 75,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 14
+            },
+            {
+              "Name": "GuildBob",
+              "Duty": 3,
+              "Department": "",
+              "Contribution": 25,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 4
+            },
+            {
+              "Name": "GuildCleo",
+              "Duty": 0,
+              "Department": "",
+              "Contribution": 0,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 4
+            }
+          ],
+          "Applicants": [],
+          "Departments": [],
+          "DepartmentRequests": [],
+          "Relations": {
+            "Oceano": 3
+          }
+        },
+        {
+          "Name": "Oceano",
+          "Flag": 0,
+          "Tenet": "Flota azul",
+          "Fund": 100000,
+          "Level": 1,
+          "Commerce": 0,
+          "Industry": 0,
+          "Headquarters": "",
+          "ApplyClosed": false,
+          "Members": [
+            {
+              "Name": "GuildDora",
+              "Duty": 4,
+              "Department": "",
+              "Contribution": 100,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 14
+            }
+          ],
+          "Applicants": [],
+          "Departments": [],
+          "DepartmentRequests": [],
+          "Relations": {
+            "Marineros": 4
+          }
+        }
+      ]
+    },
+    "after": {
+      "Guilds": [
+        {
+          "Name": "Marineros",
+          "Flag": 31,
+          "Tenet": "Navegar juntos",
+          "Fund": 100000,
+          "Level": 1,
+          "Commerce": 0,
+          "Industry": 0,
+          "Headquarters": "",
+          "ApplyClosed": false,
+          "Members": [
+            {
+              "Name": "GuildAlice",
+              "Duty": 4,
+              "Department": "",
+              "Contribution": 75,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 14
+            },
+            {
+              "Name": "GuildBob",
+              "Duty": 3,
+              "Department": "",
+              "Contribution": 25,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 4
+            },
+            {
+              "Name": "GuildCleo",
+              "Duty": 0,
+              "Department": "",
+              "Contribution": 0,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 4
+            }
+          ],
+          "Applicants": [],
+          "Departments": [],
+          "DepartmentRequests": [],
+          "Relations": {
+            "Oceano": 5
+          }
+        },
+        {
+          "Name": "Oceano",
+          "Flag": 0,
+          "Tenet": "Flota azul",
+          "Fund": 100000,
+          "Level": 1,
+          "Commerce": 0,
+          "Industry": 0,
+          "Headquarters": "",
+          "ApplyClosed": false,
+          "Members": [
+            {
+              "Name": "GuildDora",
+              "Duty": 4,
+              "Department": "",
+              "Contribution": 100,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 14
+            }
+          ],
+          "Applicants": [],
+          "Departments": [],
+          "DepartmentRequests": [],
+          "Relations": {
+            "Marineros": 5
+          }
+        }
+      ]
+    },
+    "fee": 0
+  },
+  {
+    "context": {
+      "Profile": {
+        "Name": "GuildAlice",
+        "Photo": 3101001,
+        "Title": "",
+        "Country": "Greece",
+        "Skills": 14
+      },
+      "Founding": false,
+      "Money": 0,
+      "HighestSkill": 11,
+      "TeamLeader": false,
+      "Supporters": [],
+      "Online": {
+        "GuildAlice": {
+          "Name": "GuildAlice",
+          "Photo": 3101001,
+          "Title": "",
+          "Country": "Greece",
+          "Skills": 14
+        },
+        "GuildBob": {
+          "Name": "GuildBob",
+          "Photo": 3101001,
+          "Title": "",
+          "Country": "Greece",
+          "Skills": 4
+        },
+        "GuildCleo": {
+          "Name": "GuildCleo",
+          "Photo": 3101001,
+          "Title": "",
+          "Country": "Greece",
+          "Skills": 4
+        },
+        "GuildDora": {
+          "Name": "GuildDora",
+          "Photo": 3101001,
+          "Title": "",
+          "Country": "Greece",
+          "Skills": 14
+        }
+      }
+    },
+    "words": [
+      "ConsRelationCmd",
+      "3",
+      "Oceano"
+    ],
+    "rules": {
+      "FounderSkillLevel": 11,
+      "CreationFee": 100000,
+      "Supporters": 4,
+      "RequireSupporters": false,
+      "MemberLimit": 20
+    },
+    "before": {
+      "Guilds": [
+        {
+          "Name": "Marineros",
+          "Flag": 31,
+          "Tenet": "Navegar juntos",
+          "Fund": 100000,
+          "Level": 1,
+          "Commerce": 0,
+          "Industry": 0,
+          "Headquarters": "",
+          "ApplyClosed": false,
+          "Members": [
+            {
+              "Name": "GuildAlice",
+              "Duty": 4,
+              "Department": "",
+              "Contribution": 75,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 14
+            },
+            {
+              "Name": "GuildBob",
+              "Duty": 3,
+              "Department": "",
+              "Contribution": 25,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 4
+            },
+            {
+              "Name": "GuildCleo",
+              "Duty": 0,
+              "Department": "",
+              "Contribution": 0,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 4
+            }
+          ],
+          "Applicants": [],
+          "Departments": [],
+          "DepartmentRequests": [],
+          "Relations": {
+            "Oceano": 5
+          }
+        },
+        {
+          "Name": "Oceano",
+          "Flag": 0,
+          "Tenet": "Flota azul",
+          "Fund": 100000,
+          "Level": 1,
+          "Commerce": 0,
+          "Industry": 0,
+          "Headquarters": "",
+          "ApplyClosed": false,
+          "Members": [
+            {
+              "Name": "GuildDora",
+              "Duty": 4,
+              "Department": "",
+              "Contribution": 100,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 14
+            }
+          ],
+          "Applicants": [],
+          "Departments": [],
+          "DepartmentRequests": [],
+          "Relations": {
+            "Marineros": 5
+          }
+        }
+      ]
+    },
+    "after": {
+      "Guilds": [
+        {
+          "Name": "Marineros",
+          "Flag": 31,
+          "Tenet": "Navegar juntos",
+          "Fund": 100000,
+          "Level": 1,
+          "Commerce": 0,
+          "Industry": 0,
+          "Headquarters": "",
+          "ApplyClosed": false,
+          "Members": [
+            {
+              "Name": "GuildAlice",
+              "Duty": 4,
+              "Department": "",
+              "Contribution": 75,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 14
+            },
+            {
+              "Name": "GuildBob",
+              "Duty": 3,
+              "Department": "",
+              "Contribution": 25,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 4
+            },
+            {
+              "Name": "GuildCleo",
+              "Duty": 0,
+              "Department": "",
+              "Contribution": 0,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 4
+            }
+          ],
+          "Applicants": [],
+          "Departments": [],
+          "DepartmentRequests": [],
+          "Relations": {
+            "Oceano": 1
+          }
+        },
+        {
+          "Name": "Oceano",
+          "Flag": 0,
+          "Tenet": "Flota azul",
+          "Fund": 100000,
+          "Level": 1,
+          "Commerce": 0,
+          "Industry": 0,
+          "Headquarters": "",
+          "ApplyClosed": false,
+          "Members": [
+            {
+              "Name": "GuildDora",
+              "Duty": 4,
+              "Department": "",
+              "Contribution": 100,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 14
+            }
+          ],
+          "Applicants": [],
+          "Departments": [],
+          "DepartmentRequests": [],
+          "Relations": {
+            "Marineros": 1
+          }
+        }
+      ]
+    },
+    "fee": 0
+  },
+  {
+    "context": {
+      "Profile": {
+        "Name": "GuildDora",
+        "Photo": 3101001,
+        "Title": "",
+        "Country": "Greece",
+        "Skills": 14
+      },
+      "Founding": false,
+      "Money": 0,
+      "HighestSkill": 11,
+      "TeamLeader": false,
+      "Supporters": [],
+      "Online": {
+        "GuildAlice": {
+          "Name": "GuildAlice",
+          "Photo": 3101001,
+          "Title": "",
+          "Country": "Greece",
+          "Skills": 14
+        },
+        "GuildBob": {
+          "Name": "GuildBob",
+          "Photo": 3101001,
+          "Title": "",
+          "Country": "Greece",
+          "Skills": 4
+        },
+        "GuildCleo": {
+          "Name": "GuildCleo",
+          "Photo": 3101001,
+          "Title": "",
+          "Country": "Greece",
+          "Skills": 4
+        },
+        "GuildDora": {
+          "Name": "GuildDora",
+          "Photo": 3101001,
+          "Title": "",
+          "Country": "Greece",
+          "Skills": 14
+        }
+      }
+    },
+    "words": [
+      "ConsRelationCmd",
+      "0",
+      "Marineros"
+    ],
+    "rules": {
+      "FounderSkillLevel": 11,
+      "CreationFee": 100000,
+      "Supporters": 4,
+      "RequireSupporters": false,
+      "MemberLimit": 20
+    },
+    "before": {
+      "Guilds": [
+        {
+          "Name": "Marineros",
+          "Flag": 31,
+          "Tenet": "Navegar juntos",
+          "Fund": 100000,
+          "Level": 1,
+          "Commerce": 0,
+          "Industry": 0,
+          "Headquarters": "",
+          "ApplyClosed": false,
+          "Members": [
+            {
+              "Name": "GuildAlice",
+              "Duty": 4,
+              "Department": "",
+              "Contribution": 75,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 14
+            },
+            {
+              "Name": "GuildBob",
+              "Duty": 3,
+              "Department": "",
+              "Contribution": 25,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 4
+            },
+            {
+              "Name": "GuildCleo",
+              "Duty": 0,
+              "Department": "",
+              "Contribution": 0,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 4
+            }
+          ],
+          "Applicants": [],
+          "Departments": [],
+          "DepartmentRequests": [],
+          "Relations": {
+            "Oceano": 1
+          }
+        },
+        {
+          "Name": "Oceano",
+          "Flag": 0,
+          "Tenet": "Flota azul",
+          "Fund": 100000,
+          "Level": 1,
+          "Commerce": 0,
+          "Industry": 0,
+          "Headquarters": "",
+          "ApplyClosed": false,
+          "Members": [
+            {
+              "Name": "GuildDora",
+              "Duty": 4,
+              "Department": "",
+              "Contribution": 100,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 14
+            }
+          ],
+          "Applicants": [],
+          "Departments": [],
+          "DepartmentRequests": [],
+          "Relations": {
+            "Marineros": 1
+          }
+        }
+      ]
+    },
+    "after": {
+      "Guilds": [
+        {
+          "Name": "Marineros",
+          "Flag": 31,
+          "Tenet": "Navegar juntos",
+          "Fund": 100000,
+          "Level": 1,
+          "Commerce": 0,
+          "Industry": 0,
+          "Headquarters": "",
+          "ApplyClosed": false,
+          "Members": [
+            {
+              "Name": "GuildAlice",
+              "Duty": 4,
+              "Department": "",
+              "Contribution": 75,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 14
+            },
+            {
+              "Name": "GuildBob",
+              "Duty": 3,
+              "Department": "",
+              "Contribution": 25,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 4
+            },
+            {
+              "Name": "GuildCleo",
+              "Duty": 0,
+              "Department": "",
+              "Contribution": 0,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 4
+            }
+          ],
+          "Applicants": [],
+          "Departments": [],
+          "DepartmentRequests": [],
+          "Relations": {
+            "Oceano": 4
+          }
+        },
+        {
+          "Name": "Oceano",
+          "Flag": 0,
+          "Tenet": "Flota azul",
+          "Fund": 100000,
+          "Level": 1,
+          "Commerce": 0,
+          "Industry": 0,
+          "Headquarters": "",
+          "ApplyClosed": false,
+          "Members": [
+            {
+              "Name": "GuildDora",
+              "Duty": 4,
+              "Department": "",
+              "Contribution": 100,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 14
+            }
+          ],
+          "Applicants": [],
+          "Departments": [],
+          "DepartmentRequests": [],
+          "Relations": {
+            "Marineros": 3
+          }
+        }
+      ]
+    },
+    "fee": 0
+  },
+  {
+    "context": {
+      "Profile": {
+        "Name": "GuildAlice",
+        "Photo": 3101001,
+        "Title": "",
+        "Country": "Greece",
+        "Skills": 14
+      },
+      "Founding": false,
+      "Money": 0,
+      "HighestSkill": 11,
+      "TeamLeader": false,
+      "Supporters": [],
+      "Online": {
+        "GuildAlice": {
+          "Name": "GuildAlice",
+          "Photo": 3101001,
+          "Title": "",
+          "Country": "Greece",
+          "Skills": 14
+        },
+        "GuildBob": {
+          "Name": "GuildBob",
+          "Photo": 3101001,
+          "Title": "",
+          "Country": "Greece",
+          "Skills": 4
+        },
+        "GuildCleo": {
+          "Name": "GuildCleo",
+          "Photo": 3101001,
+          "Title": "",
+          "Country": "Greece",
+          "Skills": 4
+        },
+        "GuildDora": {
+          "Name": "GuildDora",
+          "Photo": 3101001,
+          "Title": "",
+          "Country": "Greece",
+          "Skills": 14
+        }
+      }
+    },
+    "words": [
+      "ConsRelationCmd",
+      "0",
+      "Oceano"
+    ],
+    "rules": {
+      "FounderSkillLevel": 11,
+      "CreationFee": 100000,
+      "Supporters": 4,
+      "RequireSupporters": false,
+      "MemberLimit": 20
+    },
+    "before": {
+      "Guilds": [
+        {
+          "Name": "Marineros",
+          "Flag": 31,
+          "Tenet": "Navegar juntos",
+          "Fund": 100000,
+          "Level": 1,
+          "Commerce": 0,
+          "Industry": 0,
+          "Headquarters": "",
+          "ApplyClosed": false,
+          "Members": [
+            {
+              "Name": "GuildAlice",
+              "Duty": 4,
+              "Department": "",
+              "Contribution": 75,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 14
+            },
+            {
+              "Name": "GuildBob",
+              "Duty": 3,
+              "Department": "",
+              "Contribution": 25,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 4
+            },
+            {
+              "Name": "GuildCleo",
+              "Duty": 0,
+              "Department": "",
+              "Contribution": 0,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 4
+            }
+          ],
+          "Applicants": [],
+          "Departments": [],
+          "DepartmentRequests": [],
+          "Relations": {
+            "Oceano": 4
+          }
+        },
+        {
+          "Name": "Oceano",
+          "Flag": 0,
+          "Tenet": "Flota azul",
+          "Fund": 100000,
+          "Level": 1,
+          "Commerce": 0,
+          "Industry": 0,
+          "Headquarters": "",
+          "ApplyClosed": false,
+          "Members": [
+            {
+              "Name": "GuildDora",
+              "Duty": 4,
+              "Department": "",
+              "Contribution": 100,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 14
+            }
+          ],
+          "Applicants": [],
+          "Departments": [],
+          "DepartmentRequests": [],
+          "Relations": {
+            "Marineros": 3
+          }
+        }
+      ]
+    },
+    "after": {
+      "Guilds": [
+        {
+          "Name": "Marineros",
+          "Flag": 31,
+          "Tenet": "Navegar juntos",
+          "Fund": 100000,
+          "Level": 1,
+          "Commerce": 0,
+          "Industry": 0,
+          "Headquarters": "",
+          "ApplyClosed": false,
+          "Members": [
+            {
+              "Name": "GuildAlice",
+              "Duty": 4,
+              "Department": "",
+              "Contribution": 75,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 14
+            },
+            {
+              "Name": "GuildBob",
+              "Duty": 3,
+              "Department": "",
+              "Contribution": 25,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 4
+            },
+            {
+              "Name": "GuildCleo",
+              "Duty": 0,
+              "Department": "",
+              "Contribution": 0,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 4
+            }
+          ],
+          "Applicants": [],
+          "Departments": [],
+          "DepartmentRequests": [],
+          "Relations": {
+            "Oceano": 2
+          }
+        },
+        {
+          "Name": "Oceano",
+          "Flag": 0,
+          "Tenet": "Flota azul",
+          "Fund": 100000,
+          "Level": 1,
+          "Commerce": 0,
+          "Industry": 0,
+          "Headquarters": "",
+          "ApplyClosed": false,
+          "Members": [
+            {
+              "Name": "GuildDora",
+              "Duty": 4,
+              "Department": "",
+              "Contribution": 100,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 14
+            }
+          ],
+          "Applicants": [],
+          "Departments": [],
+          "DepartmentRequests": [],
+          "Relations": {
+            "Marineros": 2
+          }
+        }
+      ]
+    },
+    "fee": 0
+  },
+  {
+    "context": {
+      "Profile": {
+        "Name": "GuildBob",
+        "Photo": 3101001,
+        "Title": "",
+        "Country": "Greece",
+        "Skills": 4
+      },
+      "Founding": false,
+      "Money": 1000,
+      "HighestSkill": 1,
+      "TeamLeader": false,
+      "Supporters": [],
+      "Online": {
+        "GuildAlice": {
+          "Name": "GuildAlice",
+          "Photo": 3101001,
+          "Title": "",
+          "Country": "Greece",
+          "Skills": 14
+        },
+        "GuildBob": {
+          "Name": "GuildBob",
+          "Photo": 3101001,
+          "Title": "",
+          "Country": "Greece",
+          "Skills": 4
+        },
+        "GuildCleo": {
+          "Name": "GuildCleo",
+          "Photo": 3101001,
+          "Title": "",
+          "Country": "Greece",
+          "Skills": 4
+        },
+        "GuildDora": {
+          "Name": "GuildDora",
+          "Photo": 3101001,
+          "Title": "",
+          "Country": "Greece",
+          "Skills": 14
+        }
+      }
+    },
+    "words": [
+      "ConsFireOut",
+      "GuildAlice"
+    ],
+    "rules": {
+      "FounderSkillLevel": 11,
+      "CreationFee": 100000,
+      "Supporters": 4,
+      "RequireSupporters": false,
+      "MemberLimit": 20
+    },
+    "before": {
+      "Guilds": [
+        {
+          "Name": "Marineros",
+          "Flag": 31,
+          "Tenet": "Navegar juntos",
+          "Fund": 100000,
+          "Level": 1,
+          "Commerce": 0,
+          "Industry": 0,
+          "Headquarters": "",
+          "ApplyClosed": false,
+          "Members": [
+            {
+              "Name": "GuildAlice",
+              "Duty": 4,
+              "Department": "",
+              "Contribution": 75,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 14
+            },
+            {
+              "Name": "GuildBob",
+              "Duty": 3,
+              "Department": "",
+              "Contribution": 25,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 4
+            },
+            {
+              "Name": "GuildCleo",
+              "Duty": 0,
+              "Department": "",
+              "Contribution": 0,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 4
+            }
+          ],
+          "Applicants": [],
+          "Departments": [],
+          "DepartmentRequests": [],
+          "Relations": {
+            "Oceano": 2
+          }
+        },
+        {
+          "Name": "Oceano",
+          "Flag": 0,
+          "Tenet": "Flota azul",
+          "Fund": 100000,
+          "Level": 1,
+          "Commerce": 0,
+          "Industry": 0,
+          "Headquarters": "",
+          "ApplyClosed": false,
+          "Members": [
+            {
+              "Name": "GuildDora",
+              "Duty": 4,
+              "Department": "",
+              "Contribution": 100,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 14
+            }
+          ],
+          "Applicants": [],
+          "Departments": [],
+          "DepartmentRequests": [],
+          "Relations": {
+            "Marineros": 2
+          }
+        }
+      ]
+    },
+    "after": {
+      "Guilds": [
+        {
+          "Name": "Marineros",
+          "Flag": 31,
+          "Tenet": "Navegar juntos",
+          "Fund": 100000,
+          "Level": 1,
+          "Commerce": 0,
+          "Industry": 0,
+          "Headquarters": "",
+          "ApplyClosed": false,
+          "Members": [
+            {
+              "Name": "GuildAlice",
+              "Duty": 4,
+              "Department": "",
+              "Contribution": 75,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 14
+            },
+            {
+              "Name": "GuildBob",
+              "Duty": 3,
+              "Department": "",
+              "Contribution": 25,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 4
+            },
+            {
+              "Name": "GuildCleo",
+              "Duty": 0,
+              "Department": "",
+              "Contribution": 0,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 4
+            }
+          ],
+          "Applicants": [],
+          "Departments": [],
+          "DepartmentRequests": [],
+          "Relations": {
+            "Oceano": 2
+          }
+        },
+        {
+          "Name": "Oceano",
+          "Flag": 0,
+          "Tenet": "Flota azul",
+          "Fund": 100000,
+          "Level": 1,
+          "Commerce": 0,
+          "Industry": 0,
+          "Headquarters": "",
+          "ApplyClosed": false,
+          "Members": [
+            {
+              "Name": "GuildDora",
+              "Duty": 4,
+              "Department": "",
+              "Contribution": 100,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 14
+            }
+          ],
+          "Applicants": [],
+          "Departments": [],
+          "DepartmentRequests": [],
+          "Relations": {
+            "Marineros": 2
+          }
+        }
+      ]
+    },
+    "fee": 0
+  },
+  {
+    "context": {
+      "Profile": {
+        "Name": "GuildBob",
+        "Photo": 3101001,
+        "Title": "",
+        "Country": "Greece",
+        "Skills": 4
+      },
+      "Founding": false,
+      "Money": 1000,
+      "HighestSkill": 1,
+      "TeamLeader": false,
+      "Supporters": [],
+      "Online": {
+        "GuildAlice": {
+          "Name": "GuildAlice",
+          "Photo": 3101001,
+          "Title": "",
+          "Country": "Greece",
+          "Skills": 14
+        },
+        "GuildBob": {
+          "Name": "GuildBob",
+          "Photo": 3101001,
+          "Title": "",
+          "Country": "Greece",
+          "Skills": 4
+        },
+        "GuildCleo": {
+          "Name": "GuildCleo",
+          "Photo": 3101001,
+          "Title": "",
+          "Country": "Greece",
+          "Skills": 4
+        },
+        "GuildDora": {
+          "Name": "GuildDora",
+          "Photo": 3101001,
+          "Title": "",
+          "Country": "Greece",
+          "Skills": 14
+        }
+      }
+    },
+    "words": [
+      "ConsFireOut",
+      "GuildCleo"
+    ],
+    "rules": {
+      "FounderSkillLevel": 11,
+      "CreationFee": 100000,
+      "Supporters": 4,
+      "RequireSupporters": false,
+      "MemberLimit": 20
+    },
+    "before": {
+      "Guilds": [
+        {
+          "Name": "Marineros",
+          "Flag": 31,
+          "Tenet": "Navegar juntos",
+          "Fund": 100000,
+          "Level": 1,
+          "Commerce": 0,
+          "Industry": 0,
+          "Headquarters": "",
+          "ApplyClosed": false,
+          "Members": [
+            {
+              "Name": "GuildAlice",
+              "Duty": 4,
+              "Department": "",
+              "Contribution": 75,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 14
+            },
+            {
+              "Name": "GuildBob",
+              "Duty": 3,
+              "Department": "",
+              "Contribution": 25,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 4
+            },
+            {
+              "Name": "GuildCleo",
+              "Duty": 0,
+              "Department": "",
+              "Contribution": 0,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 4
+            }
+          ],
+          "Applicants": [],
+          "Departments": [],
+          "DepartmentRequests": [],
+          "Relations": {
+            "Oceano": 2
+          }
+        },
+        {
+          "Name": "Oceano",
+          "Flag": 0,
+          "Tenet": "Flota azul",
+          "Fund": 100000,
+          "Level": 1,
+          "Commerce": 0,
+          "Industry": 0,
+          "Headquarters": "",
+          "ApplyClosed": false,
+          "Members": [
+            {
+              "Name": "GuildDora",
+              "Duty": 4,
+              "Department": "",
+              "Contribution": 100,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 14
+            }
+          ],
+          "Applicants": [],
+          "Departments": [],
+          "DepartmentRequests": [],
+          "Relations": {
+            "Marineros": 2
+          }
+        }
+      ]
+    },
+    "after": {
+      "Guilds": [
+        {
+          "Name": "Marineros",
+          "Flag": 31,
+          "Tenet": "Navegar juntos",
+          "Fund": 100000,
+          "Level": 1,
+          "Commerce": 0,
+          "Industry": 0,
+          "Headquarters": "",
+          "ApplyClosed": false,
+          "Members": [
+            {
+              "Name": "GuildAlice",
+              "Duty": 4,
+              "Department": "",
+              "Contribution": 75,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 14
+            },
+            {
+              "Name": "GuildBob",
+              "Duty": 3,
+              "Department": "",
+              "Contribution": 25,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 4
+            }
+          ],
+          "Applicants": [],
+          "Departments": [],
+          "DepartmentRequests": [],
+          "Relations": {
+            "Oceano": 2
+          }
+        },
+        {
+          "Name": "Oceano",
+          "Flag": 0,
+          "Tenet": "Flota azul",
+          "Fund": 100000,
+          "Level": 1,
+          "Commerce": 0,
+          "Industry": 0,
+          "Headquarters": "",
+          "ApplyClosed": false,
+          "Members": [
+            {
+              "Name": "GuildDora",
+              "Duty": 4,
+              "Department": "",
+              "Contribution": 100,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 14
+            }
+          ],
+          "Applicants": [],
+          "Departments": [],
+          "DepartmentRequests": [],
+          "Relations": {
+            "Marineros": 2
+          }
+        }
+      ]
+    },
+    "fee": 0
+  },
+  {
+    "context": {
+      "Profile": {
+        "Name": "GuildAlice",
+        "Photo": 3101001,
+        "Title": "",
+        "Country": "Greece",
+        "Skills": 14
+      },
+      "Founding": false,
+      "Money": 0,
+      "HighestSkill": 11,
+      "TeamLeader": false,
+      "Supporters": [],
+      "Online": {
+        "GuildAlice": {
+          "Name": "GuildAlice",
+          "Photo": 3101001,
+          "Title": "",
+          "Country": "Greece",
+          "Skills": 14
+        },
+        "GuildBob": {
+          "Name": "GuildBob",
+          "Photo": 3101001,
+          "Title": "",
+          "Country": "Greece",
+          "Skills": 4
+        },
+        "GuildCleo": {
+          "Name": "GuildCleo",
+          "Photo": 3101001,
+          "Title": "",
+          "Country": "Greece",
+          "Skills": 4
+        },
+        "GuildDora": {
+          "Name": "GuildDora",
+          "Photo": 3101001,
+          "Title": "",
+          "Country": "Greece",
+          "Skills": 14
+        }
+      }
+    },
+    "words": [
+      "ConsQuit"
+    ],
+    "rules": {
+      "FounderSkillLevel": 11,
+      "CreationFee": 100000,
+      "Supporters": 4,
+      "RequireSupporters": false,
+      "MemberLimit": 20
+    },
+    "before": {
+      "Guilds": [
+        {
+          "Name": "Marineros",
+          "Flag": 31,
+          "Tenet": "Navegar juntos",
+          "Fund": 100000,
+          "Level": 1,
+          "Commerce": 0,
+          "Industry": 0,
+          "Headquarters": "",
+          "ApplyClosed": false,
+          "Members": [
+            {
+              "Name": "GuildAlice",
+              "Duty": 4,
+              "Department": "",
+              "Contribution": 75,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 14
+            },
+            {
+              "Name": "GuildBob",
+              "Duty": 3,
+              "Department": "",
+              "Contribution": 25,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 4
+            }
+          ],
+          "Applicants": [],
+          "Departments": [],
+          "DepartmentRequests": [],
+          "Relations": {
+            "Oceano": 2
+          }
+        },
+        {
+          "Name": "Oceano",
+          "Flag": 0,
+          "Tenet": "Flota azul",
+          "Fund": 100000,
+          "Level": 1,
+          "Commerce": 0,
+          "Industry": 0,
+          "Headquarters": "",
+          "ApplyClosed": false,
+          "Members": [
+            {
+              "Name": "GuildDora",
+              "Duty": 4,
+              "Department": "",
+              "Contribution": 100,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 14
+            }
+          ],
+          "Applicants": [],
+          "Departments": [],
+          "DepartmentRequests": [],
+          "Relations": {
+            "Marineros": 2
+          }
+        }
+      ]
+    },
+    "after": {
+      "Guilds": [
+        {
+          "Name": "Marineros",
+          "Flag": 31,
+          "Tenet": "Navegar juntos",
+          "Fund": 100000,
+          "Level": 1,
+          "Commerce": 0,
+          "Industry": 0,
+          "Headquarters": "",
+          "ApplyClosed": false,
+          "Members": [
+            {
+              "Name": "GuildAlice",
+              "Duty": 4,
+              "Department": "",
+              "Contribution": 75,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 14
+            },
+            {
+              "Name": "GuildBob",
+              "Duty": 3,
+              "Department": "",
+              "Contribution": 25,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 4
+            }
+          ],
+          "Applicants": [],
+          "Departments": [],
+          "DepartmentRequests": [],
+          "Relations": {
+            "Oceano": 2
+          }
+        },
+        {
+          "Name": "Oceano",
+          "Flag": 0,
+          "Tenet": "Flota azul",
+          "Fund": 100000,
+          "Level": 1,
+          "Commerce": 0,
+          "Industry": 0,
+          "Headquarters": "",
+          "ApplyClosed": false,
+          "Members": [
+            {
+              "Name": "GuildDora",
+              "Duty": 4,
+              "Department": "",
+              "Contribution": 100,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 14
+            }
+          ],
+          "Applicants": [],
+          "Departments": [],
+          "DepartmentRequests": [],
+          "Relations": {
+            "Marineros": 2
+          }
+        }
+      ]
+    },
+    "fee": 0
+  },
+  {
+    "context": {
+      "Profile": {
+        "Name": "GuildBob",
+        "Photo": 3101001,
+        "Title": "",
+        "Country": "Greece",
+        "Skills": 4
+      },
+      "Founding": false,
+      "Money": 1000,
+      "HighestSkill": 1,
+      "TeamLeader": false,
+      "Supporters": [],
+      "Online": {
+        "GuildAlice": {
+          "Name": "GuildAlice",
+          "Photo": 3101001,
+          "Title": "",
+          "Country": "Greece",
+          "Skills": 14
+        },
+        "GuildBob": {
+          "Name": "GuildBob",
+          "Photo": 3101001,
+          "Title": "",
+          "Country": "Greece",
+          "Skills": 4
+        },
+        "GuildCleo": {
+          "Name": "GuildCleo",
+          "Photo": 3101001,
+          "Title": "",
+          "Country": "Greece",
+          "Skills": 4
+        },
+        "GuildDora": {
+          "Name": "GuildDora",
+          "Photo": 3101001,
+          "Title": "",
+          "Country": "Greece",
+          "Skills": 14
+        }
+      }
+    },
+    "words": [
+      "ConsQuit"
+    ],
+    "rules": {
+      "FounderSkillLevel": 11,
+      "CreationFee": 100000,
+      "Supporters": 4,
+      "RequireSupporters": false,
+      "MemberLimit": 20
+    },
+    "before": {
+      "Guilds": [
+        {
+          "Name": "Marineros",
+          "Flag": 31,
+          "Tenet": "Navegar juntos",
+          "Fund": 100000,
+          "Level": 1,
+          "Commerce": 0,
+          "Industry": 0,
+          "Headquarters": "",
+          "ApplyClosed": false,
+          "Members": [
+            {
+              "Name": "GuildAlice",
+              "Duty": 4,
+              "Department": "",
+              "Contribution": 75,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 14
+            },
+            {
+              "Name": "GuildBob",
+              "Duty": 3,
+              "Department": "",
+              "Contribution": 25,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 4
+            }
+          ],
+          "Applicants": [],
+          "Departments": [],
+          "DepartmentRequests": [],
+          "Relations": {
+            "Oceano": 2
+          }
+        },
+        {
+          "Name": "Oceano",
+          "Flag": 0,
+          "Tenet": "Flota azul",
+          "Fund": 100000,
+          "Level": 1,
+          "Commerce": 0,
+          "Industry": 0,
+          "Headquarters": "",
+          "ApplyClosed": false,
+          "Members": [
+            {
+              "Name": "GuildDora",
+              "Duty": 4,
+              "Department": "",
+              "Contribution": 100,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 14
+            }
+          ],
+          "Applicants": [],
+          "Departments": [],
+          "DepartmentRequests": [],
+          "Relations": {
+            "Marineros": 2
+          }
+        }
+      ]
+    },
+    "after": {
+      "Guilds": [
+        {
+          "Name": "Marineros",
+          "Flag": 31,
+          "Tenet": "Navegar juntos",
+          "Fund": 100000,
+          "Level": 1,
+          "Commerce": 0,
+          "Industry": 0,
+          "Headquarters": "",
+          "ApplyClosed": false,
+          "Members": [
+            {
+              "Name": "GuildAlice",
+              "Duty": 4,
+              "Department": "",
+              "Contribution": 75,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 14
+            }
+          ],
+          "Applicants": [],
+          "Departments": [],
+          "DepartmentRequests": [],
+          "Relations": {
+            "Oceano": 2
+          }
+        },
+        {
+          "Name": "Oceano",
+          "Flag": 0,
+          "Tenet": "Flota azul",
+          "Fund": 100000,
+          "Level": 1,
+          "Commerce": 0,
+          "Industry": 0,
+          "Headquarters": "",
+          "ApplyClosed": false,
+          "Members": [
+            {
+              "Name": "GuildDora",
+              "Duty": 4,
+              "Department": "",
+              "Contribution": 100,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 14
+            }
+          ],
+          "Applicants": [],
+          "Departments": [],
+          "DepartmentRequests": [],
+          "Relations": {
+            "Marineros": 2
+          }
+        }
+      ]
+    },
+    "fee": 0
+  },
+  {
+    "context": {
+      "Profile": {
+        "Name": "GuildAlice",
+        "Photo": 3101001,
+        "Title": "",
+        "Country": "Greece",
+        "Skills": 14
+      },
+      "Founding": false,
+      "Money": 0,
+      "HighestSkill": 11,
+      "TeamLeader": false,
+      "Supporters": [],
+      "Online": {
+        "GuildAlice": {
+          "Name": "GuildAlice",
+          "Photo": 3101001,
+          "Title": "",
+          "Country": "Greece",
+          "Skills": 14
+        },
+        "GuildBob": {
+          "Name": "GuildBob",
+          "Photo": 3101001,
+          "Title": "",
+          "Country": "Greece",
+          "Skills": 4
+        },
+        "GuildCleo": {
+          "Name": "GuildCleo",
+          "Photo": 3101001,
+          "Title": "",
+          "Country": "Greece",
+          "Skills": 4
+        },
+        "GuildDora": {
+          "Name": "GuildDora",
+          "Photo": 3101001,
+          "Title": "",
+          "Country": "Greece",
+          "Skills": 14
+        }
+      }
+    },
+    "words": [
+      "ConsQuit"
+    ],
+    "rules": {
+      "FounderSkillLevel": 11,
+      "CreationFee": 100000,
+      "Supporters": 4,
+      "RequireSupporters": false,
+      "MemberLimit": 20
+    },
+    "before": {
+      "Guilds": [
+        {
+          "Name": "Marineros",
+          "Flag": 31,
+          "Tenet": "Navegar juntos",
+          "Fund": 100000,
+          "Level": 1,
+          "Commerce": 0,
+          "Industry": 0,
+          "Headquarters": "",
+          "ApplyClosed": false,
+          "Members": [
+            {
+              "Name": "GuildAlice",
+              "Duty": 4,
+              "Department": "",
+              "Contribution": 75,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 14
+            }
+          ],
+          "Applicants": [],
+          "Departments": [],
+          "DepartmentRequests": [],
+          "Relations": {
+            "Oceano": 2
+          }
+        },
+        {
+          "Name": "Oceano",
+          "Flag": 0,
+          "Tenet": "Flota azul",
+          "Fund": 100000,
+          "Level": 1,
+          "Commerce": 0,
+          "Industry": 0,
+          "Headquarters": "",
+          "ApplyClosed": false,
+          "Members": [
+            {
+              "Name": "GuildDora",
+              "Duty": 4,
+              "Department": "",
+              "Contribution": 100,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 14
+            }
+          ],
+          "Applicants": [],
+          "Departments": [],
+          "DepartmentRequests": [],
+          "Relations": {
+            "Marineros": 2
+          }
+        }
+      ]
+    },
+    "after": {
+      "Guilds": [
+        {
+          "Name": "Oceano",
+          "Flag": 0,
+          "Tenet": "Flota azul",
+          "Fund": 100000,
+          "Level": 1,
+          "Commerce": 0,
+          "Industry": 0,
+          "Headquarters": "",
+          "ApplyClosed": false,
+          "Members": [
+            {
+              "Name": "GuildDora",
+              "Duty": 4,
+              "Department": "",
+              "Contribution": 100,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 14
+            }
+          ],
+          "Applicants": [],
+          "Departments": [],
+          "DepartmentRequests": [],
+          "Relations": {}
+        }
+      ]
+    },
+    "fee": 0
+  },
+  {
+    "context": {
+      "Profile": {
+        "Name": "GuildDora",
+        "Photo": 3101001,
+        "Title": "",
+        "Country": "Greece",
+        "Skills": 14
+      },
+      "Founding": false,
+      "Money": 0,
+      "HighestSkill": 11,
+      "TeamLeader": false,
+      "Supporters": [],
+      "Online": {
+        "GuildAlice": {
+          "Name": "GuildAlice",
+          "Photo": 3101001,
+          "Title": "",
+          "Country": "Greece",
+          "Skills": 14
+        },
+        "GuildBob": {
+          "Name": "GuildBob",
+          "Photo": 3101001,
+          "Title": "",
+          "Country": "Greece",
+          "Skills": 4
+        },
+        "GuildCleo": {
+          "Name": "GuildCleo",
+          "Photo": 3101001,
+          "Title": "",
+          "Country": "Greece",
+          "Skills": 4
+        },
+        "GuildDora": {
+          "Name": "GuildDora",
+          "Photo": 3101001,
+          "Title": "",
+          "Country": "Greece",
+          "Skills": 14
+        }
+      }
+    },
+    "words": [
+      "ConsDismiss"
+    ],
+    "rules": {
+      "FounderSkillLevel": 11,
+      "CreationFee": 100000,
+      "Supporters": 4,
+      "RequireSupporters": false,
+      "MemberLimit": 20
+    },
+    "before": {
+      "Guilds": [
+        {
+          "Name": "Oceano",
+          "Flag": 0,
+          "Tenet": "Flota azul",
+          "Fund": 100000,
+          "Level": 1,
+          "Commerce": 0,
+          "Industry": 0,
+          "Headquarters": "",
+          "ApplyClosed": false,
+          "Members": [
+            {
+              "Name": "GuildDora",
+              "Duty": 4,
+              "Department": "",
+              "Contribution": 100,
+              "Photo": 3101001,
+              "Nationality": "Greece",
+              "Title": "",
+              "SkillLevel": 14
+            }
+          ],
+          "Applicants": [],
+          "Departments": [],
+          "DepartmentRequests": [],
+          "Relations": {}
+        }
+      ]
+    },
+    "after": {
+      "Guilds": []
+    },
+    "fee": 0
+  }
+]

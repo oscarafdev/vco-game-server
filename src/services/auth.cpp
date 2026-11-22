@@ -1,0 +1,310 @@
+#include "vco/protocol/packets.hpp"
+#include "vco/services/services.hpp"
+namespace vco::services {
+namespace {
+struct Login {
+    std::string account;
+    Json document = {{"Characters", Json::array()}};
+    std::int64_t revision = 0;
+    bool entered = false;
+};
+Json packets(std::vector<Bytes> list) {
+    Json result = {{"ok", true}, {"packets", Json::array()}};
+    for (auto &body : list)
+        result["packets"].push_back(Json::binary(body));
+    return result;
+}
+struct Auth : Service {
+    runtime::RpcServer server;
+    asio::steady_timer timer;
+    std::shared_ptr<runtime::RpcClient> storage;
+    Json config, creation, catalog, prologue;
+    std::unordered_map<std::string, std::shared_ptr<Login>> sessions;
+    std::unordered_map<std::string, std::weak_ptr<runtime::Peer>> owners;
+    ~Auth() override {
+        timer.cancel();
+        server.handler = {};
+        server.close();
+    }
+    Auth(asio::io_context &io, const Json &settings)
+        : server(io, settings["Endpoints"]["auth"][1]), timer(io),
+          storage(runtime::connect_service(io, settings, "storage")), config(settings),
+          creation(read_json("data/game/creation.json")), catalog(read_json("data/game/itemprops.json")),
+          prologue(read_json("data/contracts/prologue.json")) {
+        server.handler = [this](Json request, runtime::Reply reply, std::shared_ptr<runtime::Peer> peer) {
+            if (!peer->disconnected)
+                peer->disconnected = [this, weak = std::weak_ptr<runtime::Peer>(peer)] {
+                    auto gone = weak.lock();
+                    for (auto it = owners.begin(); it != owners.end();) {
+                        if (it->second.lock() != gone) {
+                            ++it;
+                            continue;
+                        }
+                        auto found = sessions.find(it->first);
+                        if (found != sessions.end()) {
+                            if (!found->second->account.empty())
+                                release(it->first, found->second->account);
+                            sessions.erase(found);
+                        }
+                        it = owners.erase(it);
+                    }
+                };
+            std::string sid = request.at("session");
+            auto found = owners.find(sid);
+            if (found != owners.end() && found->second.lock() != peer) {
+                reply({{"ok", false}, {"error", "Login session belongs to another gateway transport"}});
+                return;
+            }
+            if (request.at("op") == "packet")
+                owners[sid] = peer;
+            handle(std::move(request), std::move(reply));
+        };
+        renew();
+    }
+    bool current(const std::string &sid, const std::shared_ptr<Login> &login) const {
+        auto found = sessions.find(sid);
+        return found != sessions.end() && found->second == login;
+    }
+    void release(const std::string &sid, const std::string &account) {
+        storage->request({{"op", "release"}, {"account", account}, {"owner", sid}}, [](Json) {});
+    }
+    void renew() {
+        timer.expires_after(std::chrono::seconds(15));
+        timer.async_wait([this](std::error_code error) {
+            if (error)
+                return;
+            for (auto &[sid, login] : sessions)
+                if (!login->account.empty() && !login->entered)
+                    storage->request({{"op", "renew"}, {"account", login->account}, {"owner", sid}},
+                                     [this, sid, login](Json result) {
+                                         if (!result.value("ok", false) && current(sid, login)) {
+                                             login->account.clear();
+                                             login->document = {{"Characters", Json::array()}};
+                                         }
+                                     });
+            renew();
+        });
+    }
+    void shutdown(std::function<void()> complete) override {
+        timer.cancel();
+        auto remaining = std::make_shared<std::size_t>(1);
+        auto done = [remaining, complete](Json) {
+            if (--*remaining == 0)
+                complete();
+        };
+        for (auto &[sid, login] : sessions)
+            if (!login->account.empty()) {
+                ++*remaining;
+                storage->request({{"op", "release"}, {"account", login->account}, {"owner", sid}}, done);
+            }
+        sessions.clear();
+        owners.clear();
+        done(Json::object());
+    }
+    void commit(std::string sid, std::shared_ptr<Login> login, std::string kind, runtime::Reply reply) {
+        storage->request({{"op", "commit"},
+                          {"account", login->account},
+                          {"owner", sid},
+                          {"revision", login->revision},
+                          {"document", login->document},
+                          {"kind", kind},
+                          {"commandId", sid + ":" + std::to_string(login->revision + 1)}},
+                         [this, sid, login, reply = std::move(reply)](Json result) {
+                             if (!result.value("ok", false)) {
+                                 // Re-read the durable snapshot before allowing another character operation.
+                                 auto error = result.value("error", std::string{});
+                                 int code = error.find("names.name") != std::string::npos ? 3 : 18;
+                                 storage->request({{"op", "load"}, {"account", login->account}},
+                                                  [this, sid, login, reply, code](Json loaded) {
+                                                      if (current(sid, login) && loaded.value("ok", false)) {
+                                                          login->document = loaded["document"];
+                                                          login->revision = loaded["revision"];
+                                                          reply(packets({protocol::Writer(0).u8(code).data}));
+                                                      } else
+                                                          reply({{"ok", false}});
+                                                  });
+                                 return;
+                             }
+                             login->revision = result["revision"];
+                             reply(
+                                 packets({protocol::character_list(login->document["Characters"], catalog)}));
+                         });
+    }
+    void handle(Json request, runtime::Reply reply) {
+        std::string sid = request.at("session"), op = request.at("op");
+        if (op == "close") {
+            auto found = sessions.find(sid);
+            if (found != sessions.end()) {
+                auto login = found->second;
+                if (!login->account.empty())
+                    storage->request({{"op", "release"}, {"account", login->account}, {"owner", sid}},
+                                     [](Json) {});
+                sessions.erase(found);
+            }
+            owners.erase(sid);
+            reply({{"ok", true}});
+            return;
+        }
+        auto &slot = sessions[sid];
+        if (!slot)
+            slot = std::make_shared<Login>();
+        auto login = slot;
+        auto packet = bytes(request.at("body"));
+        protocol::Reader reader(packet);
+        auto id = reader.u16();
+        // The beta sends Hello and other control packets before any credentials.
+        // They are silent in the reference router and must not become login refusals.
+        if (id == 6 || id == 0x0a || id == 0x13 || id == 1) {
+            reply(packets({}));
+            return;
+        }
+        if (id == 7) {
+            reply(packets({protocol::verify_picture()}));
+            return;
+        }
+        if (id == 0) {
+            if (!login->account.empty()) {
+                reply(packets({protocol::character_list(login->document["Characters"], catalog)}));
+                return;
+            }
+            auto name = protocol::decode_identity(packet);
+            if (name.empty()) {
+                reply(packets({protocol::Writer(0).u8(1).data}));
+                return;
+            }
+            auto account = "login:" + name;
+            storage->request({{"op", "claim"}, {"account", account}, {"owner", sid}},
+                             [this, sid, login, account, reply = std::move(reply)](Json claimed) {
+                                 if (!claimed.value("ok", false)) {
+                                     reply(packets({protocol::Writer(0).u8(8).data}));
+                                     return;
+                                 }
+                                 if (!current(sid, login)) {
+                                     release(sid, account);
+                                     reply({{"ok", false}});
+                                     return;
+                                 }
+                                 login->account = account;
+                                 storage->request(
+                                     {{"op", "resolveLogin"},
+                                      {"account", account},
+                                      {"name", account.substr(6)},
+                                      {"owner", sid},
+                                      {"aliases", config.value("LegacyAccountAliases", Json::object())},
+                                      {"characterLimit", 2},
+                                      {"commandId", sid + ":legacy-login"}},
+                                     [this, sid, login, account, reply](Json result) {
+                                         if (!current(sid, login) || !result.value("ok", false)) {
+                                             release(sid, account);
+                                             login->account.clear();
+                                             reply(packets({protocol::Writer(0).u8(18).data}));
+                                             return;
+                                         }
+                                         login->account = account;
+                                         login->document = result["document"];
+                                         login->revision = result["revision"];
+                                         reply(packets({protocol::character_list(
+                                             login->document["Characters"], catalog)}));
+                                     });
+                             });
+            return;
+        }
+        if (id == 5) {
+            reply(packets({protocol::create_info(creation)}));
+            return;
+        }
+        if (login->account.empty()) {
+            reply(packets({protocol::Writer(0).u8(1).data}));
+            return;
+        }
+        if (id == 2) {
+            int index = reader.seek(0x32).u8();
+            if (index >= int(login->document["Characters"].size())) {
+                reply(packets({protocol::Writer(0).u8(18).data}));
+                return;
+            }
+            login->entered = true;
+            reply({{"ok", true},
+                   {"enter",
+                    {{"account", login->account},
+                     {"slot", index},
+                     {"scene", login->document["Characters"][index].value("Scene", 0)}}}});
+            return;
+        }
+        if (id == 3 && !login->entered) {
+            auto name = reader.seek(2).fixed(32);
+            auto choices = reader.take(6);
+            int count = reader.u8();
+            Json skills = Json::array();
+            for (int i = 0; i < count; ++i) {
+                int skill = reader.u8(), level = reader.u8();
+                skills.push_back({{"Id", skill}, {"Level", level}});
+            }
+            bool valid = !name.empty() && name.size() <= 16 &&
+                         std::all_of(name.begin(), name.end(), [](unsigned char c) {
+                             return (std::isalnum(c) && c < 128) || c == '_';
+                         });
+            if (!valid || login->document["Characters"].size() >= 2) {
+                reply(packets({protocol::Writer(0).u8(valid ? 18 : 9).data}));
+                return;
+            }
+            auto pick = [&](const char *table, int index) -> Json {
+                return creation[table][index < int(creation[table].size()) ? index : 0];
+            };
+            auto role = pick("Roles", choices[1]);
+            auto face = pick("Faces", choices[2]);
+            auto body = creation["Bodies"][0];
+            for (auto &candidate : creation["Bodies"])
+                if (candidate["Sex"] == role["Sex"]) {
+                    body = candidate;
+                    break;
+                }
+            Json character = {
+                {"Name", name},
+                {"Role", role["Id"]},
+                {"Face", face["Id"]},
+                {"Body", body["Id"]},
+                {"Hair", choices[3]},
+                {"HairColor", choices[4]},
+                {"City", creation["Cities"][choices[5] < creation["Cities"].size() ? choices[5] : 0]},
+                {"Skills", skills},
+                {"Money", -1},
+                {"Sailors", 10}};
+            if (prologue.value("Enabled", false)) {
+                character["Prologue"] = {{"Step", "Captain"},
+                                         {"ShipReceived", false},
+                                         {"CannonsReceived", false},
+                                         {"AmmunitionPurchased", false}};
+                character["Scene"] = prologue["DeckScene"];
+                character["Position"] = prologue["DeckSpawn"];
+                character["Money"] = 0;
+                character["Sailors"] = 0;
+                character["CannonsLeft"] = 0;
+                character["CannonsRight"] = 0;
+                character["Ammunition"] = Json::object();
+            }
+            login->document["Characters"].push_back(character);
+            commit(sid, login, "character-created", std::move(reply));
+            return;
+        }
+        if (id == 4 && !login->entered) {
+            auto name = reader.seek(2).fixed(32);
+            auto &characters = login->document["Characters"];
+            auto it = std::find_if(characters.begin(), characters.end(),
+                                   [&](auto &c) { return c["Name"] == name; });
+            if (it == characters.end()) {
+                reply(packets({protocol::Writer(0).u8(18).data}));
+                return;
+            }
+            characters.erase(it);
+            commit(sid, login, "character-deleted", std::move(reply));
+            return;
+        }
+        reply(packets({}));
+    }
+};
+} // namespace
+ServiceLifetime auth(asio::io_context &io, const Json &config) {
+    return std::make_shared<Auth>(io, config);
+}
+} // namespace vco::services

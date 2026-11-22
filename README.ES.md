@@ -1,0 +1,246 @@
+# Servidor de VCOnline
+
+[English](README.md)
+
+Emulador de servidor en C++20 para el cliente original de **Voyage Century Online beta 1.21**. Se ejecuta en seis procesos: gateway, autenticación, dos zonas del mundo, servicios sociales y almacenamiento persistente. No requiere .NET.
+
+**Estado:** servidor de desarrollo jugable, con progresión persistente y zonas distribuidas. Su arquitectura permite escalar hacia miles de usuarios concurrentes; una prueba local validó **1.000 conexiones simultáneas**, movimiento y persistencia tras una desconexión simultánea. Todavía no reproduce todo el juego comercial ni está listo para un servicio público de producción.
+
+## Requisitos del cliente
+
+- Cliente para Windows: [Voyage Century Online — Game Client (beta)](https://www.moddb.com/games/voyage-century-online/downloads/game-client-beta).
+- Instalador: `voyagecenturyonline1.21.exe`, publicado el 9 de abril de 2007; 1.227.797.048 bytes. La página indica MD5 `f7a4a68811a62b315ea43f1f9eda8fb9`.
+- El servidor necesita la carpeta `resource` completa del cliente instalado: geometría, navegación PATH y definiciones INI. Los ejecutables y recursos originales **no están incluidos**.
+- La compatibilidad corresponde al protocolo de esta beta. Los clientes actuales de VCO y los de Bounty Bay Online no son intercambiables.
+- Los indicadores de misiones, textos del diario y otras funciones visuales también dependen de los INI del cliente. Este repositorio no instala parches, traducciones, cambios de resolución ni adaptadores gráficos del cliente.
+
+Estructura recomendada:
+
+```text
+workspace/
+├── vco-game-server/          # Este repositorio
+└── Client/
+    └── voyage/
+        ├── Core.exe
+        ├── login.ini
+        └── resource/
+```
+
+Configurar `login.ini` del cliente para la lista de servidores local:
+
+```ini
+[0]
+ip=127.0.0.1
+ip0=127.0.0.1
+port=17300
+desc=VCOnline
+```
+
+En Windows, `./scripts/Play.ps1` abre el cliente de esa estructura, configura temporalmente esta dirección y restaura `login.ini` al salir. Iniciar primero el servidor. También se puede ejecutar `Core.exe` con el argumento literal `$` desde su carpeta de instalación.
+
+El login actual es **exclusivamente de desarrollo local**: resuelve automáticamente los nombres de cuenta válidos, no verifica contraseñas y utiliza una imagen/código de identificación de prueba (se puede ingresar `0000`). No utilizar credenciales reales.
+
+## Ejecutar con Docker
+
+Requiere Git, Docker Engine/Desktop con contenedores Linux y Compose v2. Instalar o extraer el cliente por separado antes de iniciar las zonas.
+
+```sh
+git clone --branch master https://github.com/oscarafdev/vco-game-server.git
+cd vco-game-server
+cp config/server.example.json config/server.json
+docker compose up -d --build --wait
+docker compose ps
+docker compose logs --tail 50 zone zone-east
+```
+
+En PowerShell se puede reemplazar `cp` por `Copy-Item`. La imagen compila el ejecutable y ejecuta las pruebas independientes de recursos originales. Para agregar las pruebas sobre geometría original del cliente:
+
+```powershell
+./scripts/Build.ps1
+```
+
+El montaje de recursos predeterminado es `../Client/voyage/resource`. Para otra instalación, crear un archivo `.env` ignorado por Git antes de iniciar Compose:
+
+```dotenv
+VCO_RESOURCE_PATH=D:/Games/VoyageCentury/resource
+VCO_LIST_PORT=17300
+VCO_GAME_PORT=17301
+VCO_PUBLIC_ADDRESS=127.0.0.1
+```
+
+Usar una ruta accesible desde el host de Docker. Para `Build.ps1`, establecer la misma ruta en las variables de entorno de la terminal si difiere de la predeterminada. Mantener `ResourcePath` de la configuración del contenedor en `/client/resource`.
+
+| Servicio | Valor predeterminado |
+| --- | --- |
+| Lista de servidores | `127.0.0.1:17300` |
+| Conexión del juego | `127.0.0.1:17301` |
+| Servicios internos | Red privada de Compose, sin puertos publicados |
+| Base de datos | `/state/vconline.sqlite` en el volumen `vconline-cpp_state` |
+
+Los puertos públicos se enlazan a loopback por defecto. `VCO_PUBLIC_ADDRESS` cambia la IPv4 anunciada al cliente, no la dirección de escucha del host. Publicar en Internet requiere configurar la red y completar la seguridad indicada más abajo.
+
+Para actualizar desde Windows, compilar y cerrar ordenadamente todas las zonas antes de reemplazar almacenamiento:
+
+```powershell
+./scripts/Deploy.ps1
+# Opcional: volver a desplegar al cambiar las fuentes
+./scripts/Deploy.ps1 -Watch
+```
+
+Actualización manual equivalente:
+
+```sh
+docker compose build
+docker compose stop gateway
+docker compose stop zone zone-east
+docker compose stop auth social
+docker compose up -d --no-build --wait
+```
+
+Apagar conservando las cuentas:
+
+```sh
+docker compose stop gateway
+docker compose stop zone zone-east
+docker compose stop auth social
+docker compose down
+```
+
+No agregar `--volumes` a `down` salvo que se quiera eliminar la base de datos. Respaldar el volumen persistente antes de actualizar.
+
+## Ejecutar sin Docker
+
+Compilar en Linux/WSL2 con Debian 12 o una distribución Ubuntu compatible y soporte de C++20. La compilación nativa con MSVC todavía no está verificada. El cliente Windows puede conectarse al servidor Linux/WSL.
+
+```sh
+sudo apt-get update
+sudo apt-get install -y build-essential cmake ninja-build libasio-dev \
+  nlohmann-json3-dev libssl-dev libsqlite3-dev
+```
+
+Requiere CMake 3.25+, nlohmann-json 3.11+, Asio independiente, OpenSSL 3 con su proveedor legacy disponible y SQLite3. Desde la raíz del repositorio:
+
+```sh
+cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+cmake --build build --parallel 4
+# Reemplazar por la ruta de recursos del cliente instalado
+VCO_RESOURCE_PATH="$(realpath ../Client/voyage/resource)" \
+  ctest --test-dir build --output-on-failure
+cp config/server.local.example.json config/server.local.json
+mkdir -p runtime
+```
+
+Editar `config/server.local.json`: indicar los recursos en `ResourcePath`, una ubicación escribible en `DatabasePath` y la IPv4 accesible para el cliente en `PublicAddress`. La plantilla local utiliza puertos distintos para ambas zonas en una misma máquina. La variable de entorno anterior configura las pruebas; los servicios leen `ResourcePath` del JSON.
+
+Ejecutar los siguientes comandos en **seis terminales separadas**, en este orden y desde la raíz del repositorio. Esperar el mensaje `ready` de cada servicio antes de iniciar sus dependientes:
+
+```sh
+# 1. Almacenamiento
+./build/vco-service --role storage --config config/server.local.json
+# 2. Autenticación
+./build/vco-service --role auth --config config/server.local.json
+# 3. Social
+./build/vco-service --role social --config config/server.local.json
+# 4. Zona principal
+./build/vco-service --role zone --config config/server.local.json
+# 5. Zona de Alejandría
+./build/vco-service --role zone --zone zone-east --config config/server.local.json
+# 6. Gateway
+./build/vco-service --role gateway --config config/server.local.json
+```
+
+Los puertos del cliente son `17300` y `17301`; los internos, `7401`–`7405`. Mantener privados los puertos internos. Los endpoints configuran destinos, no reglas de firewall ni autenticación RPC. Para distribuir entre máquinas, configurar direcciones accesibles y asignar escenas mediante `ZoneRouting`.
+
+Detener con Ctrl+C/SIGTERM en este orden: gateway, ambas zonas, autenticación/social y almacenamiento al final. Esperar el cierre ordenado de cada proceso. Las cuentas nativas quedan en `runtime/vconline.sqlite`, separadas del volumen de Docker.
+
+## Checklist implementado
+
+Los puntos marcados describen el alcance y contenido disponibles; no representan todo el catálogo comercial.
+
+### Ejecución, persistencia y escalabilidad
+
+- [x] Servicios C++20 de gateway, autenticación, zonas, social y almacenamiento.
+- [x] Despliegue Docker con seis servicios, comprobaciones de salud, volumen persistente y cierre ordenado.
+- [x] TCP asíncrono, encuadre e identidad beta, paquetes fragmentados, colas limitadas y escrituras agrupadas.
+- [x] Estado de jugador/cuenta con propietario actor, buzones de comandos y tick autoritativo de 50 ms (20 Hz).
+- [x] Distribución configurable por escenas; Alejandría separada de Atenas, océano y prólogo.
+- [x] Transferencia entre zonas manteniendo la conexión, salud, recargas, entradas pendientes, estado social y destino guardado.
+- [x] Propiedad exclusiva de cuentas, tokens que invalidan al propietario anterior, revisiones y recuperación de transferencias interrumpidas.
+- [x] SQLite WAL, trabajador asíncrono, guardados durables agrupados, transferencias atómicas entre cuentas y deduplicación durable de comandos.
+- [x] Reintentos seguros de solicitudes rechazadas explícitamente antes de aplicarse; sin repetir ciegamente escrituras inciertas.
+- [x] Índice de escenas y búsqueda espacial para candidatos de IA terrestre, conservando visibilidad y alcances existentes.
+- [x] Métricas de tick, colas y almacenamiento.
+- [x] Prueba local: 1.000 conexiones, dos zonas, cuatro escenas, 60 segundos, 250 personajes con movimiento confirmado, cero desconexiones inesperadas, 1.000 cuentas guardadas y ninguna sesión retenida tras el cierre simultáneo.
+- [x] Pruebas automatizadas de protocolo, juego, concurrencia, persistencia y recuperación, incluidas 35 familias de regresión del juego. Los casos de recursos originales necesitan los archivos del cliente.
+
+La separación de zonas permite escalar hacia miles de usuarios. La prueba local no garantiza capacidad para varios miles de jugadores combatiendo. La visibilidad de jugadores todavía abarca toda la escena; faltan el filtrado espacial de replicación, la distribución dinámica, el almacenamiento replicado y la recuperación automática de servicios.
+
+### Personajes, mundo y progresión
+
+- [x] Login de desarrollo, selección/creación de personajes, estado inicial y reconexión.
+- [x] Habilidades iniciales, hotbar predeterminada, equipo, propiedades y paquetes de estado nativos.
+- [x] Superficies GM originales, obstáculos PATH, pendientes, pisos superpuestos y áreas restringidas.
+- [x] Movimiento/paradas autoritativas, aproximación para interactuar, cancelación y coordenadas guardadas.
+- [x] Transiciones entre ciudad, puerto, costa y océano en Atenas/Alejandría; indicadores y puertas nativos.
+- [x] Diálogos/servicios de NPC, notificaciones legibles y orden de ventanas del Skill Tutor.
+- [x] Aprendizaje pago, experiencia/niveles, habilidades activas, recargas, efectos y paquetes de animación por arma.
+- [x] Misiones disponibles: requisitos, ofertas, diario, indicadores, progreso, entrega de objetos y recompensas únicas.
+- [x] Guías introductorias terrestres/navales persistentes y prólogo implementado con diálogos nativos, incluida su omisión.
+- [x] Visualización básica de mascotas, nombre, órdenes de seguir/esperar y persistencia.
+- [x] Soporte de localización de textos del servidor y mensajes parciales en español.
+
+### Combate, recursos, inventario y economía
+
+- [x] Selección de objetivos, aproximación/alcance, ataques continuos, daño/salud y animaciones terrestres.
+- [x] Agresividad de monstruos, persecución, huida/regreso por rutas, muerte, reaparición, botín y experiencia.
+- [x] Identidad de cada pieza de equipo, desgaste, estadísticas/modelos, intercambio y reparación paga seleccionada.
+- [x] Bolsas, bodega, almacenes, uso dirigido de objetos y validación de capacidad.
+- [x] Nodos de recursos, requisitos de habilidad/herramienta, recolección temporizada, agotamiento, visibilidad compartida, cancelación y reaparición.
+- [x] Recolección, minería/fundición, tala/procesamiento, forja, fabricación y uso/equipamiento de los resultados de las recetas disponibles.
+- [x] Recuperación de materiales/botín y ciclo de recolección/fabricación conservado al reconectar.
+- [x] Comercios NPC, compra/venta, banco, límites de plata y requisitos/costes de nobleza.
+- [x] Intercambio consentido entre jugadores con transferencia atómica de objetos/dinero, capacidad y cancelación.
+- [x] Puestos de venta/reparación conservando identidad y desgaste del equipo.
+- [x] Cartas/paquetes, destinatarios conectados/desconectados, personajes alternativos, retiro en almacén y transferencias atómicas entre zonas.
+
+### Barcos y servicios sociales
+
+- [x] Barco inicial, compra/cambio, reconstrucción, pintura, reparación y servicios de tripulación.
+- [x] Provisiones compradas en bodega, requisitos de salida, visualización y consumo durante el viaje.
+- [x] Navegación, viajes puerto/costa/océano, desembarco y progresión naval guardada.
+- [x] Arcos/alcances de baterías, munición, proyectiles diferidos, daño, recompensas únicas y estado de recuperación del barco.
+- [x] Mapa de alta mar normal, posición del barco, zoom, niebla/exploración y descubrimiento guardado.
+- [x] Presencia, chat local/privado/canales, amigos, bloqueos, grupos y transferencia social entre zonas.
+- [x] Creación de gremios, solicitudes, cargos, contribuciones, departamentos, diplomacia y permisos de chat en el servidor.
+- [x] Costes/membresía de gremios guardados atómicamente y recuperación de operaciones interrumpidas.
+
+## Checklist pendiente para un servidor completo
+
+### Contenido y compatibilidad con el cliente original
+
+- [ ] Poblar/validar todos los puertos, interiores, instancias, enlaces, NPC, monstruos, recursos, botines y servicios.
+- [ ] Completar la introducción y el tutorial original por misiones. Las guías añadidas no reconstruyen todo el tutorial histórico.
+- [ ] Completar cadenas de misiones, profesiones, habilidades, recetas, niveles de equipo, barcos y balance. Los contratos actuales contienen 8 misiones, 10 recetas y 2 definiciones de recursos.
+- [ ] IA autónoma de NPC navales y separación/colisiones entre barcos verificadas con evidencia original.
+- [ ] Sistemas navales adicionales al flujo de cañones disponible, incluidos equipo de ariete/gancho y sus acciones.
+- [ ] Habilidades, combate y progresión de mascotas más allá de las órdenes básicas.
+- [ ] Completar selección original de profesión y auditar indicadores/paneles de objetivo faltantes según la versión del cliente.
+- [ ] Resolver las limitaciones del panel beta de administración de gremios y validar cada acción desde la interfaz.
+- [ ] Corregir el fondo negro del mapa de alta mar del prólogo; el mapa del océano normal está disponible.
+- [ ] Completar validación visual del hundimiento/recuperación y de las interfaces migradas pendientes.
+- [ ] Completar localización de cliente/servidor: misiones, objetos, NPC, habilidades e interfaz.
+- [ ] Implementar/validar sistemas comerciales faltantes: recompensas de exploración adicionales a la niebla del mapa, economía de rutas, reglas completas PvP/PK, asedios, eventos, subastas y contenido avanzado.
+- [ ] Publicar un paquete reproducible de configuración/parches para los INI beta necesarios y la compatibilidad con Windows moderno.
+
+### Servicio público y operación a gran escala
+
+- [ ] Registro real, verificación de contraseñas, recuperación de cuentas y protección del login contra abuso.
+- [ ] Permisos para comandos de desarrollo/GM; comandos como `/money` y `/tp` funcionan actualmente en sesiones de desarrollo.
+- [ ] Conexiones internas autenticadas/cifradas, control de acceso de producción y protección de red.
+- [ ] Ampliar validaciones contra trampas, límites de abuso/frecuencia y revisión de entradas malformadas/seguridad.
+- [ ] Pruebas prolongadas entre varias máquinas con varios miles de usuarios, escenas densas, combate masivo terrestre/naval, comercio y fallos de almacenamiento.
+- [ ] Filtrado de replicación por interés con comportamiento beta verificado; balanceo/instancias según la carga medida.
+- [ ] Escalar más allá del escritor único SQLite, replicación/alta disponibilidad y restauración/recuperación de desastres probadas.
+- [ ] Monitoreo/alertas, paneles operativos, procedimientos de actualización/rollback y automatización de versiones.
+
+Referencia de emulador relacionada: [Mikael/vco-server-emulator](https://github.com/Mikael/vco-server-emulator). Este repositorio contiene código y definiciones de datos del servidor, no la instalación propietaria del juego.

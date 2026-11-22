@@ -1,0 +1,592 @@
+[
+  {
+    "Key": "US_SWORD1",
+    "Skill": "SKILL_SWORD",
+    "Scenes": 1,
+    "FightSkill": "SKILL_SWORD",
+    "Equipment": 0,
+    "CooldownSeconds": 30,
+    "SpCost": 30,
+    "Active": true
+  },
+  {
+    "Key": "US_SWORD3",
+    "Skill": "SKILL_SWORD",
+    "Scenes": 1,
+    "FightSkill": "SKILL_SWORD",
+    "Equipment": 0,
+    "CooldownSeconds": 30,
+    "SpCost": 30,
+    "Active": true
+  },
+  {
+    "Key": "US_SWORD4",
+    "Skill": "SKILL_SWORD",
+    "Scenes": 1,
+    "FightSkill": "SKILL_SWORD",
+    "Equipment": 0,
+    "CooldownSeconds": 120,
+    "SpCost": 100,
+    "Active": true
+  },
+  {
+    "Key": "US_FALCHION1",
+    "Skill": "SKILL_FALCHION",
+    "Scenes": 1,
+    "FightSkill": "SKILL_FALCHION",
+    "Equipment": 0,
+    "CooldownSeconds": 30,
+    "SpCost": 30,
+    "Active": true
+  },
+  {
+    "Key": "US_FALCHION3",
+    "Skill": "SKILL_FALCHION",
+    "Scenes": 1,
+    "FightSkill": "SKILL_FALCHION",
+    "Equipment": 0,
+    "CooldownSeconds": 30,
+    "SpCost": 30,
+    "Active": true
+  },
+  {
+    "Key": "US_FALCHION4",
+    "Skill": "SKILL_FALCHION",
+    "Scenes": 1,
+    "FightSkill": "SKILL_FALCHION",
+    "Equipment": 0,
+    "CooldownSeconds": 120,
+    "SpCost": 100,
+    "Active": true
+  },
+  {
+    "Key": "US_AXE1",
+    "Skill": "SKILL_AXE",
+    "Scenes": 1,
+    "FightSkill": "SKILL_AXE",
+    "Equipment": 0,
+    "CooldownSeconds": 30,
+    "SpCost": 30,
+    "Active": true
+  },
+  {
+    "Key": "US_AXE3",
+    "Skill": "SKILL_AXE",
+    "Scenes": 1,
+    "FightSkill": "SKILL_AXE",
+    "Equipment": 0,
+    "CooldownSeconds": 30,
+    "SpCost": 30,
+    "Active": true
+  },
+  {
+    "Key": "US_AXE4",
+    "Skill": "SKILL_AXE",
+    "Scenes": 1,
+    "FightSkill": "SKILL_AXE",
+    "Equipment": 0,
+    "CooldownSeconds": 120,
+    "SpCost": 100,
+    "Active": true
+  },
+  {
+    "Key": "US_SHOT1",
+    "Skill": "SKILL_SHOT",
+    "Scenes": 1,
+    "FightSkill": "SKILL_SHOT",
+    "Equipment": 0,
+    "CooldownSeconds": 30,
+    "SpCost": 30,
+    "Active": true
+  },
+  {
+    "Key": "US_SHOT3",
+    "Skill": "SKILL_SHOT",
+    "Scenes": 1,
+    "FightSkill": "SKILL_SHOT",
+    "Equipment": 0,
+    "CooldownSeconds": 6,
+    "SpCost": 10,
+    "Active": true
+  },
+  {
+    "Key": "US_SHOT4",
+    "Skill": "SKILL_SHOT",
+    "Scenes": 1,
+    "FightSkill": "SKILL_SHOT",
+    "Equipment": 0,
+    "CooldownSeconds": 120,
+    "SpCost": 100,
+    "Active": true
+  },
+  {
+    "Key": "US_ATTACK",
+    "Skill": "SKILL_NAVIGATE",
+    "Scenes": 2,
+    "FightSkill": "",
+    "Equipment": 0,
+    "CooldownSeconds": 120,
+    "SpCost": 30,
+    "Active": true
+  },
+  {
+    "Key": "US_CHASE",
+    "Skill": "SKILL_NAVIGATE",
+    "Scenes": 2,
+    "FightSkill": "",
+    "Equipment": 0,
+    "CooldownSeconds": 120,
+    "SpCost": 30,
+    "Active": true
+  },
+  {
+    "Key": "US_SPEEDUP",
+    "Skill": "SKILL_NAVIGATE",
+    "Scenes": 6,
+    "FightSkill": "",
+    "Equipment": 0,
+    "CooldownSeconds": 120,
+    "SpCost": 30,
+    "Active": true
+  },
+  {
+    "Key": "US_BUMP",
+    "Skill": "SKILL_SEABATTLE",
+    "Scenes": 2,
+    "FightSkill": "",
+    "Equipment": 2,
+    "CooldownSeconds": 20,
+    "SpCost": 30,
+    "Active": true
+  },
+  {
+    "Key": "US_HOOK",
+    "Skill": "SKILL_SEABATTLE",
+    "Scenes": 2,
+    "FightSkill": "",
+    "Equipment": 7,
+    "CooldownSeconds": 20,
+    "SpCost": 30,
+    "Active": true
+  },
+  {
+    "Key": "US_PLANTING3",
+    "Skill": "SKILL_PLANTING",
+    "Scenes": 1,
+    "FightSkill": "",
+    "Equipment": 0,
+    "CooldownSeconds": 10,
+    "SpCost": 10,
+    "Active": true
+  },
+  {
+    "Key": "US_SEWING3",
+    "Skill": "SKILL_SEWING",
+    "Scenes": 9,
+    "FightSkill": "",
+    "Equipment": 0,
+    "CooldownSeconds": 300,
+    "SpCost": 200,
+    "Active": true
+  },
+  {
+    "Key": "US_SEWING4",
+    "Skill": "SKILL_SEWING",
+    "Scenes": 9,
+    "FightSkill": "",
+    "Equipment": 0,
+    "CooldownSeconds": 10,
+    "SpCost": 100,
+    "Active": true
+  },
+  {
+    "Key": "US_FOUNDRY3",
+    "Skill": "SKILL_FOUNDRY",
+    "Scenes": 9,
+    "FightSkill": "",
+    "Equipment": 0,
+    "CooldownSeconds": 300,
+    "SpCost": 200,
+    "Active": true
+  },
+  {
+    "Key": "US_SHIPBUILDING3",
+    "Skill": "SKILL_SHIPBUILDING",
+    "Scenes": 2,
+    "FightSkill": "",
+    "Equipment": 0,
+    "CooldownSeconds": 300,
+    "SpCost": 100,
+    "Active": true
+  },
+  {
+    "Key": "US_SHIPBUILDING4",
+    "Skill": "SKILL_SHIPBUILDING",
+    "Scenes": 16,
+    "FightSkill": "",
+    "Equipment": 0,
+    "CooldownSeconds": 900,
+    "SpCost": 100,
+    "Active": true
+  },
+  {
+    "Key": "US_FOUNDRY4",
+    "Skill": "SKILL_FOUNDRY",
+    "Scenes": 1,
+    "FightSkill": "",
+    "Equipment": 0,
+    "CooldownSeconds": 180,
+    "SpCost": 100,
+    "Active": true
+  },
+  {
+    "Key": "US_ALCHEMY4",
+    "Skill": "SKILL_ALCHEMY",
+    "Scenes": 1,
+    "FightSkill": "",
+    "Equipment": 0,
+    "CooldownSeconds": 300,
+    "SpCost": 100,
+    "Active": true
+  },
+  {
+    "Key": "US_SWORD2",
+    "Skill": "SKILL_SWORD",
+    "Scenes": 0,
+    "FightSkill": "",
+    "Equipment": 0,
+    "CooldownSeconds": 0,
+    "SpCost": 0,
+    "Active": false
+  },
+  {
+    "Key": "US_FALCHION2",
+    "Skill": "SKILL_FALCHION",
+    "Scenes": 0,
+    "FightSkill": "",
+    "Equipment": 0,
+    "CooldownSeconds": 0,
+    "SpCost": 0,
+    "Active": false
+  },
+  {
+    "Key": "US_AXE2",
+    "Skill": "SKILL_AXE",
+    "Scenes": 0,
+    "FightSkill": "",
+    "Equipment": 0,
+    "CooldownSeconds": 0,
+    "SpCost": 0,
+    "Active": false
+  },
+  {
+    "Key": "US_SHOT2",
+    "Skill": "SKILL_SHOT",
+    "Scenes": 0,
+    "FightSkill": "",
+    "Equipment": 0,
+    "CooldownSeconds": 0,
+    "SpCost": 0,
+    "Active": false
+  },
+  {
+    "Key": "US_CANNON",
+    "Skill": "SKILL_SEABATTLE",
+    "Scenes": 0,
+    "FightSkill": "",
+    "Equipment": 0,
+    "CooldownSeconds": 0,
+    "SpCost": 0,
+    "Active": false
+  },
+  {
+    "Key": "US_TRADE",
+    "Skill": "SKILL_SPEECHCRAFT",
+    "Scenes": 0,
+    "FightSkill": "",
+    "Equipment": 0,
+    "CooldownSeconds": 0,
+    "SpCost": 0,
+    "Active": false
+  },
+  {
+    "Key": "US_NEGOTIATE",
+    "Skill": "SKILL_SPEECHCRAFT",
+    "Scenes": 0,
+    "FightSkill": "",
+    "Equipment": 0,
+    "CooldownSeconds": 0,
+    "SpCost": 0,
+    "Active": false
+  },
+  {
+    "Key": "US_STALL",
+    "Skill": "SKILL_SPEECHCRAFT",
+    "Scenes": 0,
+    "FightSkill": "",
+    "Equipment": 0,
+    "CooldownSeconds": 0,
+    "SpCost": 0,
+    "Active": false
+  },
+  {
+    "Key": "US_HAND1",
+    "Skill": "SKILL_HAND",
+    "Scenes": 0,
+    "FightSkill": "",
+    "Equipment": 0,
+    "CooldownSeconds": 0,
+    "SpCost": 0,
+    "Active": false
+  },
+  {
+    "Key": "US_HAND2",
+    "Skill": "SKILL_HAND",
+    "Scenes": 0,
+    "FightSkill": "",
+    "Equipment": 0,
+    "CooldownSeconds": 0,
+    "SpCost": 0,
+    "Active": false
+  },
+  {
+    "Key": "US_HAND3",
+    "Skill": "SKILL_HAND",
+    "Scenes": 0,
+    "FightSkill": "",
+    "Equipment": 0,
+    "CooldownSeconds": 0,
+    "SpCost": 0,
+    "Active": false
+  },
+  {
+    "Key": "US_LUMBER1",
+    "Skill": "SKILL_LUMBER",
+    "Scenes": 0,
+    "FightSkill": "",
+    "Equipment": 0,
+    "CooldownSeconds": 0,
+    "SpCost": 0,
+    "Active": false
+  },
+  {
+    "Key": "US_LUMBER2",
+    "Skill": "SKILL_LUMBER",
+    "Scenes": 0,
+    "FightSkill": "",
+    "Equipment": 0,
+    "CooldownSeconds": 0,
+    "SpCost": 0,
+    "Active": false
+  },
+  {
+    "Key": "US_LUMBER3",
+    "Skill": "SKILL_LUMBER",
+    "Scenes": 0,
+    "FightSkill": "",
+    "Equipment": 0,
+    "CooldownSeconds": 0,
+    "SpCost": 0,
+    "Active": false
+  },
+  {
+    "Key": "US_MINING1",
+    "Skill": "SKILL_MINING",
+    "Scenes": 0,
+    "FightSkill": "",
+    "Equipment": 0,
+    "CooldownSeconds": 0,
+    "SpCost": 0,
+    "Active": false
+  },
+  {
+    "Key": "US_MINING2",
+    "Skill": "SKILL_MINING",
+    "Scenes": 0,
+    "FightSkill": "",
+    "Equipment": 0,
+    "CooldownSeconds": 0,
+    "SpCost": 0,
+    "Active": false
+  },
+  {
+    "Key": "US_MINING3",
+    "Skill": "SKILL_MINING",
+    "Scenes": 0,
+    "FightSkill": "",
+    "Equipment": 0,
+    "CooldownSeconds": 0,
+    "SpCost": 0,
+    "Active": false
+  },
+  {
+    "Key": "US_PLANTING1",
+    "Skill": "SKILL_PLANTING",
+    "Scenes": 0,
+    "FightSkill": "",
+    "Equipment": 0,
+    "CooldownSeconds": 0,
+    "SpCost": 0,
+    "Active": false
+  },
+  {
+    "Key": "US_PLANTING2",
+    "Skill": "SKILL_PLANTING",
+    "Scenes": 0,
+    "FightSkill": "",
+    "Equipment": 0,
+    "CooldownSeconds": 0,
+    "SpCost": 0,
+    "Active": false
+  },
+  {
+    "Key": "US_HALIEUTICS1",
+    "Skill": "SKILL_HALIEUTICS",
+    "Scenes": 0,
+    "FightSkill": "",
+    "Equipment": 0,
+    "CooldownSeconds": 0,
+    "SpCost": 0,
+    "Active": false
+  },
+  {
+    "Key": "US_HALIEUTICS2",
+    "Skill": "SKILL_HALIEUTICS",
+    "Scenes": 0,
+    "FightSkill": "",
+    "Equipment": 0,
+    "CooldownSeconds": 0,
+    "SpCost": 0,
+    "Active": false
+  },
+  {
+    "Key": "US_HALIEUTICS3",
+    "Skill": "SKILL_HALIEUTICS",
+    "Scenes": 0,
+    "FightSkill": "",
+    "Equipment": 0,
+    "CooldownSeconds": 0,
+    "SpCost": 0,
+    "Active": false
+  },
+  {
+    "Key": "US_ALCHEMY1",
+    "Skill": "SKILL_ALCHEMY",
+    "Scenes": 0,
+    "FightSkill": "",
+    "Equipment": 0,
+    "CooldownSeconds": 0,
+    "SpCost": 0,
+    "Active": false
+  },
+  {
+    "Key": "US_ALCHEMY2",
+    "Skill": "SKILL_ALCHEMY",
+    "Scenes": 0,
+    "FightSkill": "",
+    "Equipment": 0,
+    "CooldownSeconds": 0,
+    "SpCost": 0,
+    "Active": false
+  },
+  {
+    "Key": "US_ALCHEMY3",
+    "Skill": "SKILL_ALCHEMY",
+    "Scenes": 0,
+    "FightSkill": "",
+    "Equipment": 0,
+    "CooldownSeconds": 0,
+    "SpCost": 0,
+    "Active": false
+  },
+  {
+    "Key": "US_SEWING1",
+    "Skill": "SKILL_SEWING",
+    "Scenes": 0,
+    "FightSkill": "",
+    "Equipment": 0,
+    "CooldownSeconds": 0,
+    "SpCost": 0,
+    "Active": false
+  },
+  {
+    "Key": "US_SEWING2",
+    "Skill": "SKILL_SEWING",
+    "Scenes": 0,
+    "FightSkill": "",
+    "Equipment": 0,
+    "CooldownSeconds": 0,
+    "SpCost": 0,
+    "Active": false
+  },
+  {
+    "Key": "US_FOUNDRY1",
+    "Skill": "SKILL_FOUNDRY",
+    "Scenes": 0,
+    "FightSkill": "",
+    "Equipment": 0,
+    "CooldownSeconds": 0,
+    "SpCost": 0,
+    "Active": false
+  },
+  {
+    "Key": "US_FOUNDRY2",
+    "Skill": "SKILL_FOUNDRY",
+    "Scenes": 0,
+    "FightSkill": "",
+    "Equipment": 0,
+    "CooldownSeconds": 0,
+    "SpCost": 0,
+    "Active": false
+  },
+  {
+    "Key": "US_SHIPBUILDING1",
+    "Skill": "SKILL_SHIPBUILDING",
+    "Scenes": 0,
+    "FightSkill": "",
+    "Equipment": 0,
+    "CooldownSeconds": 0,
+    "SpCost": 0,
+    "Active": false
+  },
+  {
+    "Key": "US_SHIPBUILDING2",
+    "Skill": "SKILL_SHIPBUILDING",
+    "Scenes": 0,
+    "FightSkill": "",
+    "Equipment": 0,
+    "CooldownSeconds": 0,
+    "SpCost": 0,
+    "Active": false
+  },
+  {
+    "Key": "US_HEAL",
+    "Skill": "SKILL_LEECHCRAFT",
+    "Scenes": 0,
+    "FightSkill": "",
+    "Equipment": 0,
+    "CooldownSeconds": 0,
+    "SpCost": 0,
+    "Active": false
+  },
+  {
+    "Key": "US_TOXIC",
+    "Skill": "SKILL_LEECHCRAFT",
+    "Scenes": 0,
+    "FightSkill": "",
+    "Equipment": 0,
+    "CooldownSeconds": 0,
+    "SpCost": 0,
+    "Active": false
+  },
+  {
+    "Key": "US_EXCITE",
+    "Skill": "SKILL_LEECHCRAFT",
+    "Scenes": 0,
+    "FightSkill": "",
+    "Equipment": 0,
+    "CooldownSeconds": 0,
+    "SpCost": 0,
+    "Active": false
+  }
+]

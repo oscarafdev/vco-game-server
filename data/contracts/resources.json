@@ -1,0 +1,87 @@
+{
+  "Nodes": [
+    {
+      "Id": "athens-sage",
+      "Name": "Wild sage",
+      "Scene": 1024002,
+      "X": 17,
+      "Y": 0.19,
+      "Z": -15,
+      "Model": 4000550,
+      "Orient": 0,
+      "Reach": 4,
+      "Item": "IDName00000255",
+      "Amount": 2,
+      "Skill": "SKILL_PLANTING",
+      "SkillLevel": 1,
+      "Tool": "IDName00003403",
+      "Milliseconds": 3000,
+      "Charges": 5,
+      "RespawnSeconds": 60,
+      "Experience": 50
+    },
+    {
+      "Id": "athens-impure-mineral",
+      "Name": "Impure mineral deposit",
+      "Scene": 1024999,
+      "X": 302.11,
+      "Y": 3.43,
+      "Z": -63.58,
+      "Model": 4000558,
+      "Orient": 0,
+      "Reach": 4,
+      "Item": "IDName00004591",
+      "Amount": 6,
+      "Skill": "SKILL_MINING",
+      "SkillLevel": 1,
+      "Tool": "IDName00003397",
+      "Milliseconds": 3000,
+      "Charges": 10,
+      "RespawnSeconds": 60,
+      "Experience": 50
+    },
+    {
+      "Id": "athens-level-one-log",
+      "Name": "Timber stand",
+      "Scene": 1024999,
+      "X": 289.2,
+      "Y": 3.4,
+      "Z": -113,
+      "Model": 4999001,
+      "Orient": 0,
+      "Reach": 4,
+      "Item": "IDName00004602",
+      "Amount": 3,
+      "Skill": "SKILL_LUMBER",
+      "SkillLevel": 1,
+      "Tool": "IDName00003400",
+      "Milliseconds": 3000,
+      "Charges": 10,
+      "RespawnSeconds": 60,
+      "Experience": 50
+    }
+  ],
+  "LootTables": {
+    "reindeer": [
+      {
+        "Item": "IDName00003480",
+        "Amount": 1,
+        "ChancePercent": 100
+      }
+    ],
+    "crab": [
+      {
+        "Item": "IDName00004658",
+        "Amount": 1,
+        "ChancePercent": 100
+      }
+    ],
+    "red-fox": [
+      {
+        "Item": "IDName00004662",
+        "Amount": 1,
+        "ChancePercent": 100
+      }
+    ]
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "StatProperties": [
+    "MaxHP",
+    "MaxSP",
+    "AT",
+    "DF",
+    "HitRatio",
+    "DodgeRatio",
+    "Level"
+  ],
+  "StatStates": [
+    "IsUSSword3",
+    "IsUSFalchion3",
+    "IsUSAxe3"
+  ],
+  "PublicProperties": [
+    "Name",
+    "Model",
+    "ActionSet",
+    "CollideRadius",
+    "Face",
+    "Photo",
+    "BodyType",
+    "Hair",
+    "HairColor",
+    "TexColor",
+    "Hat",
+    "CapColor",
+    "LeftHand",
+    "RightHand",
+    "HP",
+    "MaxHP",
+    "Level",
+    "Title",
+    "RatioHP",
+    "RatioSP",
+    "SelectState",
+    "StallInfo",
+    "TeamNum",
+    "ConsName",
+    "ConsFlag",
+    "Notoriety",
+    "Credit"
+  ],
+  "PrivateShipProperties": [
+    "Money",
+    "Load",
+    "LoadMax",
+    "VisualRange"
+  ],
+  "BattleSkills": [
+    "SKILL_HAND",
+    "SKILL_SWORD",
+    "SKILL_FALCHION",
+    "SKILL_AXE",
+    "SKILL_SHOT"
+  ],
+  "LoadStunts": [
+    "US_HAND1",
+    "US_LUMBER1",
+    "US_MINING1",
+    "US_PLANTING1"
+  ],
+  "MaxSpStunts": [
+    "US_LUMBER3",
+    "US_MINING3",
+    "US_HALIEUTICS1",
+    "US_ALCHEMY1",
+    "US_SEWING1",
+    "US_FOUNDRY1",
+    "US_SHIPBUILDING1"
+  ],
+  "LateStunts": [
+    "US_ALCHEMY4",
+    "US_SEWING4",
+    "US_FOUNDRY4",
+    "US_SHIPBUILDING4"
+  ],
+  "UltimateStunts": [
+    "US_SWORD4",
+    "US_FALCHION4",
+    "US_AXE4",
+    "US_SHOT4"
+  ],
+  "OtherWorkingStunts": [
+    "US_HAND2",
+    "US_HAND3",
+    "US_HALIEUTICS2",
+    "US_ALCHEMY3",
+    "US_SEWING2",
+    "US_FOUNDRY2"
+  ],
+  "DoorProperties": [
+    "Name",
+    "X",
+    "Y",
+    "Z",
+    "Orient"
+  ]
+}

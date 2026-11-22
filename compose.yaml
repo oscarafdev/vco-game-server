@@ -1,0 +1,61 @@
+name: vconline-cpp
+x-service: &service
+  image: vconline-cpp:local
+  build: .
+  init: true
+  restart: unless-stopped
+  stop_grace_period: 30s
+  environment:
+    TZ: America/Argentina/Buenos_Aires
+    VCO_GAME_PORT: ${VCO_GAME_PORT:-17301}
+    VCO_PUBLIC_ADDRESS: ${VCO_PUBLIC_ADDRESS:-127.0.0.1}
+  volumes:
+    - ./config:/app/config:ro
+    - ./data:/app/data:ro
+  networks: [internal]
+x-zone: &zone
+  <<: *service
+  command: ["--role", "zone"]
+  depends_on: {storage: {condition: service_healthy}, social: {condition: service_healthy}}
+  healthcheck: {test: ["CMD", "vco-service", "--role", "zone", "--health"], interval: 3s, timeout: 2s, retries: 20}
+  volumes:
+    - ./config:/app/config:ro
+    - ./data:/app/data:ro
+    - ${VCO_RESOURCE_PATH:-../Client/voyage/resource}:/client/resource:ro
+services:
+  storage:
+    <<: *service
+    command: ["--role", "storage"]
+    healthcheck: {test: ["CMD", "vco-service", "--role", "storage", "--health"], interval: 3s, timeout: 2s, retries: 20}
+    volumes:
+      - ./config:/app/config:ro
+      - ./data:/app/data:ro
+      - state:/state
+  auth:
+    <<: *service
+    command: ["--role", "auth"]
+    depends_on: {storage: {condition: service_healthy}}
+    healthcheck: {test: ["CMD", "vco-service", "--role", "auth", "--health"], interval: 3s, timeout: 2s, retries: 20}
+  social:
+    <<: *service
+    command: ["--role", "social"]
+    depends_on: {storage: {condition: service_healthy}}
+    healthcheck: {test: ["CMD", "vco-service", "--role", "social", "--health"], interval: 3s, timeout: 2s, retries: 20}
+  zone:
+    <<: *zone
+  zone-east:
+    <<: *zone
+    command: ["--role", "zone", "--zone", "zone-east"]
+    healthcheck: {test: ["CMD", "vco-service", "--role", "zone", "--zone", "zone-east", "--health"], interval: 3s, timeout: 2s, retries: 20}
+  gateway:
+    <<: *service
+    command: ["--role", "gateway"]
+    depends_on: {auth: {condition: service_healthy}, zone: {condition: service_healthy}, zone-east: {condition: service_healthy}}
+    healthcheck: {test: ["CMD", "vco-service", "--role", "gateway", "--health"], interval: 3s, timeout: 2s, retries: 20}
+    ports: ["127.0.0.1:${VCO_LIST_PORT:-17300}:7300", "127.0.0.1:${VCO_GAME_PORT:-17301}:7301"]
+    networks: [internal, edge]
+networks:
+  internal: {internal: true}
+  edge: {}
+volumes:
+  state: {}

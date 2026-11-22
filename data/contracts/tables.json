@@ -1,0 +1,408 @@
+[
+  {
+    "Id": 5,
+    "Name": "ShipDye",
+    "Columns": [
+      {
+        "Name": "Name",
+        "Type": "String"
+      },
+      {
+        "Name": "Value",
+        "Type": "String"
+      },
+      {
+        "Name": "Res",
+        "Type": "String"
+      }
+    ]
+  },
+  {
+    "Id": 6,
+    "Name": "SailDye",
+    "Columns": [
+      {
+        "Name": "Name",
+        "Type": "String"
+      },
+      {
+        "Name": "Value",
+        "Type": "String"
+      },
+      {
+        "Name": "Res",
+        "Type": "String"
+      }
+    ]
+  },
+  {
+    "Id": 13,
+    "Name": "ShortMessage",
+    "Columns": [
+      {
+        "Name": "Id",
+        "Type": "U32"
+      },
+      {
+        "Name": "Saved",
+        "Type": "U32"
+      },
+      {
+        "Name": "Sender",
+        "Type": "String"
+      },
+      {
+        "Name": "PaperType",
+        "Type": "U32"
+      },
+      {
+        "Name": "Date",
+        "Type": "String"
+      },
+      {
+        "Name": "Content",
+        "Type": "String"
+      }
+    ]
+  },
+  {
+    "Id": 14,
+    "Name": "RecvItem",
+    "Columns": [
+      {
+        "Name": "Mailer",
+        "Type": "String"
+      },
+      {
+        "Name": "Time",
+        "Type": "String"
+      },
+      {
+        "Name": "LeaveWord",
+        "Type": "String"
+      },
+      {
+        "Name": "Index",
+        "Type": "U32"
+      }
+    ]
+  },
+  {
+    "Id": 15,
+    "Name": "MakingItem",
+    "Columns": [
+      {
+        "Name": "Name",
+        "Type": "String"
+      },
+      {
+        "Name": "Kind",
+        "Type": "String"
+      }
+    ]
+  },
+  {
+    "Id": 17,
+    "Name": "SkillAdv",
+    "Columns": [
+      {
+        "Name": "Name",
+        "Type": "String"
+      },
+      {
+        "Name": "Level",
+        "Type": "U32"
+      }
+    ]
+  },
+  {
+    "Id": 18,
+    "Name": "UniqueSkill",
+    "Columns": [
+      {
+        "Name": "Name",
+        "Type": "String"
+      },
+      {
+        "Name": "Level",
+        "Type": "U32"
+      },
+      {
+        "Name": "Value",
+        "Type": "U32"
+      },
+      {
+        "Name": "Skill",
+        "Type": "String"
+      }
+    ]
+  },
+  {
+    "Id": 19,
+    "Name": "Task_Accepted",
+    "Columns": [
+      {
+        "Name": "Id",
+        "Type": "U32"
+      },
+      {
+        "Name": "State",
+        "Type": "U32"
+      },
+      {
+        "Name": "Date",
+        "Type": "String"
+      }
+    ]
+  },
+  {
+    "Id": 20,
+    "Name": "Task_Completed",
+    "Columns": [
+      {
+        "Name": "Id",
+        "Type": "U32"
+      },
+      {
+        "Name": "Date",
+        "Type": "String"
+      }
+    ]
+  },
+  {
+    "Id": 21,
+    "Name": "Task_Record",
+    "Columns": [
+      {
+        "Name": "Id",
+        "Type": "U32"
+      },
+      {
+        "Name": "Type",
+        "Type": "U32"
+      },
+      {
+        "Name": "Reserved1",
+        "Type": "U32"
+      },
+      {
+        "Name": "Reserved2",
+        "Type": "U32"
+      },
+      {
+        "Name": "Total",
+        "Type": "U32"
+      },
+      {
+        "Name": "Amount",
+        "Type": "U32"
+      },
+      {
+        "Name": "Reserved3",
+        "Type": "U32"
+      },
+      {
+        "Name": "Target",
+        "Type": "String"
+      }
+    ]
+  },
+  {
+    "Id": 22,
+    "Name": "RW_LIST",
+    "Columns": [
+      {
+        "Name": "Id",
+        "Type": "U32"
+      },
+      {
+        "Name": "Text",
+        "Type": "U32"
+      },
+      {
+        "Name": "State",
+        "Type": "U32"
+      },
+      {
+        "Name": "Year",
+        "Type": "U32"
+      },
+      {
+        "Name": "Month",
+        "Type": "U32"
+      },
+      {
+        "Name": "Day",
+        "Type": "U32"
+      },
+      {
+        "Name": "Flag",
+        "Type": "U32"
+      }
+    ]
+  },
+  {
+    "Id": 23,
+    "Name": "Memory",
+    "Columns": [
+      {
+        "Name": "Id",
+        "Type": "U32"
+      },
+      {
+        "Name": "Text",
+        "Type": "U32"
+      },
+      {
+        "Name": "State",
+        "Type": "U32"
+      },
+      {
+        "Name": "Year",
+        "Type": "U32"
+      },
+      {
+        "Name": "Month",
+        "Type": "U32"
+      },
+      {
+        "Name": "Day",
+        "Type": "U32"
+      },
+      {
+        "Name": "Flag",
+        "Type": "U32"
+      }
+    ]
+  },
+  {
+    "Id": 24,
+    "Name": "task_finding",
+    "Columns": [
+      {
+        "Name": "Name",
+        "Type": "String"
+      }
+    ]
+  },
+  {
+    "Id": 25,
+    "Name": "TitleList",
+    "Columns": [
+      {
+        "Name": "Name",
+        "Type": "String"
+      }
+    ]
+  },
+  {
+    "Id": 26,
+    "Name": "Team",
+    "Columns": [
+      {
+        "Name": "Name",
+        "Type": "String"
+      },
+      {
+        "Name": "Photo",
+        "Type": "U32"
+      },
+      {
+        "Name": "Id",
+        "Type": "String"
+      }
+    ]
+  },
+  {
+    "Id": 27,
+    "Name": "Skill",
+    "Columns": [
+      {
+        "Name": "Name",
+        "Type": "String"
+      },
+      {
+        "Name": "Level",
+        "Type": "U32"
+      },
+      {
+        "Name": "Exp",
+        "Type": "U32"
+      },
+      {
+        "Name": "ExpMax",
+        "Type": "U32"
+      },
+      {
+        "Name": "Point",
+        "Type": "U32"
+      }
+    ]
+  },
+  {
+    "Id": 28,
+    "Name": "Shortcut",
+    "Columns": [
+      {
+        "Name": "Index",
+        "Type": "U16"
+      },
+      {
+        "Name": "Kind",
+        "Type": "U32"
+      },
+      {
+        "Name": "Name",
+        "Type": "String"
+      }
+    ]
+  },
+  {
+    "Id": 29,
+    "Name": "Friends",
+    "Columns": [
+      {
+        "Name": "Name",
+        "Type": "String"
+      },
+      {
+        "Name": "State",
+        "Type": "U32"
+      }
+    ]
+  },
+  {
+    "Id": 30,
+    "Name": "Blacklist",
+    "Columns": [
+      {
+        "Name": "Name",
+        "Type": "String"
+      }
+    ]
+  },
+  {
+    "Id": 31,
+    "Name": "ints",
+    "Columns": [
+      {
+        "Name": "Id",
+        "Type": "U32"
+      }
+    ]
+  },
+  {
+    "Id": 100,
+    "Name": "VisitedOcean",
+    "Columns": [
+      {
+        "Name": "Low",
+        "Type": "U32"
+      },
+      {
+        "Name": "High",
+        "Type": "U32"
+      }
+    ]
+  }
+]

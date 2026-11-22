@@ -1,0 +1,35 @@
+{
+  "ParcelView": 29,
+  "ParcelSlots": 3,
+  "MostLetters": 30,
+  "MostParcels": 12,
+  "MostRecipients": 10,
+  "ParcelMessageLength": 40,
+  "Paper": {
+    "Name": "IDName00004391",
+    "Kind": 23,
+    "PaperType": 0,
+    "MaxLength": 70
+  },
+  "Letter": {
+    "Id": 0,
+    "Sender": "",
+    "PaperType": 0,
+    "Date": "",
+    "Content": "",
+    "Saved": false,
+    "Delivered": false
+  },
+  "Parcel": {
+    "Sender": "",
+    "Date": "",
+    "Message": "",
+    "View": 3,
+    "Item": {
+      "Name": "",
+      "Photo": 0,
+      "Amount": 1,
+      "Cost": 0
+    }
+  }
+}

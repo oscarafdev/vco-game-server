@@ -1,0 +1,47 @@
+{
+  "Rules": {
+    "FounderSkillLevel": 11,
+    "CreationFee": 100000,
+    "Supporters": 4,
+    "RequireSupporters": true,
+    "MemberLimit": 20
+  },
+  "Defaults": {
+    "Name": "",
+    "Flag": 0,
+    "Tenet": "",
+    "Fund": 0,
+    "Level": 1,
+    "Commerce": 0,
+    "Industry": 0,
+    "Headquarters": "",
+    "ApplyClosed": false,
+    "Members": [],
+    "Applicants": [],
+    "Departments": [],
+    "DepartmentRequests": [],
+    "Relations": {}
+  },
+  "Member": {
+    "Name": "",
+    "Duty": 0,
+    "Department": "",
+    "Contribution": 0,
+    "Photo": 0,
+    "Nationality": "",
+    "Title": "",
+    "SkillLevel": 0
+  },
+  "DepartmentRequest": {
+    "Name": "",
+    "Applicant": "",
+    "Explanation": ""
+  },
+  "ApplicantLimit": 30,
+  "DepartmentLimit": 5,
+  "NameLength": 16,
+  "TenetLength": 400,
+  "LastFlag": 31,
+  "FounderContribution": 100,
+  "RowsPerMessage": 8
+}

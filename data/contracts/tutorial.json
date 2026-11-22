@@ -1,0 +1,23 @@
+{
+  "PortScene": 1024002,
+  "DockerId": 120,
+  "ReportQuestId": 44,
+  "RequiredKills": 2,
+  "MovementDistance": 8,
+  "StepCount": 6,
+  "ShipwrightId": 121,
+  "NavalDistance": 50,
+  "NavalStepCount": 5,
+  "Progress": {
+    "Step": "Movement",
+    "Kills": 0,
+    "Naval": null
+  },
+  "NavalProgress": {
+    "Step": "Shipwright",
+    "ShipwrightVisited": false,
+    "Distance": 0
+  },
+  "TutorialOption": 92,
+  "ProvisionsOption": 93
+}

@@ -1,0 +1,38 @@
+{
+  "ServerName": "VCOnline",
+  "PublicAddress": "127.0.0.1",
+  "GamePort": 17301,
+  "GatewayListen": {"List": 17300, "Game": 17301},
+  "ResourcePath": "../Client/voyage/resource",
+  "DatabasePath": "runtime/vconline.sqlite",
+  "TickMilliseconds": 50,
+  "World": {
+    "StartScene": 1024002,
+    "StartX": 45.4,
+    "StartY": 5.09,
+    "StartZ": -16.2,
+    "RunSpeed": 4.0,
+    "ShipSpeed": 14.0,
+    "ShipModel": 2011001,
+    "StartMoney": 1000,
+    "RespawnSeconds": 30,
+    "Hour": 12,
+    "Weather": 3
+  },
+  "Endpoints": {
+    "storage": ["127.0.0.1", 7404],
+    "auth": ["127.0.0.1", 7401],
+    "social": ["127.0.0.1", 7403],
+    "zone": ["127.0.0.1", 7402],
+    "zone-east": ["127.0.0.1", 7405]
+  },
+  "ZoneRouting": {
+    "Default": "zone",
+    "Scenes": {
+      "1032001": "zone-east",
+      "1032002": "zone-east",
+      "1032003": "zone-east"
+    }
+  },
+  "LegacyAccountAliases": {}
+}

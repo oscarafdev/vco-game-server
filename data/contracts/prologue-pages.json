@@ -1,0 +1,622 @@
+{
+  "11": {
+    "Key": 11,
+    "Choices": [
+      {
+        "Key": "-12",
+        "Effect": "Page",
+        "Next": 12
+      },
+      {
+        "Key": "-16",
+        "Effect": "Page",
+        "Next": 16
+      },
+      {
+        "Key": "-45099",
+        "Effect": "Close",
+        "Next": 0
+      }
+    ]
+  },
+  "12": {
+    "Key": 12,
+    "Choices": [
+      {
+        "Key": "-13",
+        "Effect": "Page",
+        "Next": 13
+      },
+      {
+        "Key": "-45099",
+        "Effect": "Close",
+        "Next": 0
+      }
+    ]
+  },
+  "13": {
+    "Key": 13,
+    "Choices": [
+      {
+        "Key": "-14",
+        "Effect": "Page",
+        "Next": 14
+      },
+      {
+        "Key": "-45099",
+        "Effect": "Close",
+        "Next": 0
+      }
+    ]
+  },
+  "14": {
+    "Key": 14,
+    "Choices": [
+      {
+        "Key": "-15",
+        "Effect": "Accept",
+        "Next": 15
+      },
+      {
+        "Key": "-45099",
+        "Effect": "Close",
+        "Next": 0
+      }
+    ]
+  },
+  "15": {
+    "Key": 15,
+    "Choices": [
+      {
+        "Key": "-24",
+        "Effect": "Close",
+        "Next": 0
+      }
+    ]
+  },
+  "16": {
+    "Key": 16,
+    "Choices": [
+      {
+        "Key": "-17",
+        "Effect": "Page",
+        "Next": 11
+      },
+      {
+        "Key": "-18",
+        "Effect": "Skip",
+        "Next": 0
+      },
+      {
+        "Key": "-45099",
+        "Effect": "Close",
+        "Next": 0
+      }
+    ]
+  },
+  "21": {
+    "Key": 21,
+    "Choices": [
+      {
+        "Key": "-45099",
+        "Effect": "Close",
+        "Next": 0
+      }
+    ]
+  },
+  "23": {
+    "Key": 23,
+    "Choices": [
+      {
+        "Key": "-45099",
+        "Effect": "Close",
+        "Next": 0
+      }
+    ]
+  },
+  "32": {
+    "Key": 32,
+    "Choices": [
+      {
+        "Key": "-45099",
+        "Effect": "Close",
+        "Next": 0
+      }
+    ]
+  },
+  "34": {
+    "Key": 34,
+    "Choices": [
+      {
+        "Key": "-45099",
+        "Effect": "Close",
+        "Next": 0
+      }
+    ]
+  },
+  "25": {
+    "Key": 25,
+    "Choices": [
+      {
+        "Key": "-26",
+        "Effect": "Page",
+        "Next": 26
+      },
+      {
+        "Key": "-45099",
+        "Effect": "Close",
+        "Next": 0
+      }
+    ]
+  },
+  "26": {
+    "Key": 26,
+    "Choices": [
+      {
+        "Key": "-27",
+        "Effect": "Ship",
+        "Next": 30
+      },
+      {
+        "Key": "-45099",
+        "Effect": "Close",
+        "Next": 0
+      }
+    ]
+  },
+  "30": {
+    "Key": 30,
+    "Choices": [
+      {
+        "Key": "-37",
+        "Effect": "Page",
+        "Next": 36
+      },
+      {
+        "Key": "-45099",
+        "Effect": "Close",
+        "Next": 0
+      }
+    ]
+  },
+  "36": {
+    "Key": 36,
+    "Choices": [
+      {
+        "Key": "-37",
+        "Effect": "Page",
+        "Next": 37
+      },
+      {
+        "Key": "-45099",
+        "Effect": "Close",
+        "Next": 0
+      }
+    ]
+  },
+  "37": {
+    "Key": 37,
+    "Choices": [
+      {
+        "Key": "-38",
+        "Effect": "Page",
+        "Next": 38
+      },
+      {
+        "Key": "-45099",
+        "Effect": "Close",
+        "Next": 0
+      }
+    ]
+  },
+  "38": {
+    "Key": 38,
+    "Choices": [
+      {
+        "Key": "-40005",
+        "Effect": "Hire",
+        "Next": 0
+      },
+      {
+        "Key": "-39",
+        "Effect": "Crew",
+        "Next": 43
+      },
+      {
+        "Key": "-45099",
+        "Effect": "Close",
+        "Next": 0
+      }
+    ]
+  },
+  "43": {
+    "Key": 43,
+    "Choices": [
+      {
+        "Key": "-44",
+        "Effect": "Page",
+        "Next": 44
+      },
+      {
+        "Key": "-45099",
+        "Effect": "Close",
+        "Next": 0
+      }
+    ]
+  },
+  "44": {
+    "Key": 44,
+    "Choices": [
+      {
+        "Key": "-45",
+        "Effect": "Page",
+        "Next": 45
+      },
+      {
+        "Key": "-45099",
+        "Effect": "Close",
+        "Next": 0
+      }
+    ]
+  },
+  "45": {
+    "Key": 45,
+    "Choices": [
+      {
+        "Key": "-46",
+        "Effect": "Page",
+        "Next": 46
+      },
+      {
+        "Key": "-45099",
+        "Effect": "Close",
+        "Next": 0
+      }
+    ]
+  },
+  "46": {
+    "Key": 46,
+    "Choices": [
+      {
+        "Key": "-40002",
+        "Effect": "Provisions",
+        "Next": 0
+      },
+      {
+        "Key": "-48",
+        "Effect": "Page",
+        "Next": 47
+      },
+      {
+        "Key": "-45099",
+        "Effect": "Close",
+        "Next": 0
+      }
+    ]
+  },
+  "47": {
+    "Key": 47,
+    "Choices": [
+      {
+        "Key": "-40002",
+        "Effect": "Provisions",
+        "Next": 0
+      },
+      {
+        "Key": "-45099",
+        "Effect": "Close",
+        "Next": 0
+      }
+    ]
+  },
+  "49": {
+    "Key": 49,
+    "Choices": [
+      {
+        "Key": "-40002",
+        "Effect": "Provisions",
+        "Next": 0
+      },
+      {
+        "Key": "-40005",
+        "Effect": "Hire",
+        "Next": 0
+      },
+      {
+        "Key": "-45099",
+        "Effect": "Close",
+        "Next": 0
+      }
+    ]
+  },
+  "50": {
+    "Key": 50,
+    "Choices": [
+      {
+        "Key": "-40002",
+        "Effect": "Provisions",
+        "Next": 0
+      },
+      {
+        "Key": "-40005",
+        "Effect": "Hire",
+        "Next": 0
+      },
+      {
+        "Key": "-45099",
+        "Effect": "Close",
+        "Next": 0
+      }
+    ]
+  },
+  "54": {
+    "Key": 54,
+    "Choices": [
+      {
+        "Key": "-45099",
+        "Effect": "Close",
+        "Next": 0
+      }
+    ]
+  },
+  "56": {
+    "Key": 56,
+    "Choices": [
+      {
+        "Key": "-57",
+        "Effect": "Funding",
+        "Next": 57
+      },
+      {
+        "Key": "-45099",
+        "Effect": "Close",
+        "Next": 0
+      }
+    ]
+  },
+  "57": {
+    "Key": 57,
+    "Choices": [
+      {
+        "Key": "-45099",
+        "Effect": "Close",
+        "Next": 0
+      }
+    ]
+  },
+  "58": {
+    "Key": 58,
+    "Choices": [
+      {
+        "Key": "-45099",
+        "Effect": "Close",
+        "Next": 0
+      }
+    ]
+  },
+  "59": {
+    "Key": 59,
+    "Choices": [
+      {
+        "Key": "-60",
+        "Effect": "Cannons",
+        "Next": 60
+      },
+      {
+        "Key": "-45099",
+        "Effect": "Close",
+        "Next": 0
+      }
+    ]
+  },
+  "60": {
+    "Key": 60,
+    "Choices": [
+      {
+        "Key": "-61",
+        "Effect": "Page",
+        "Next": 61
+      },
+      {
+        "Key": "-45099",
+        "Effect": "Close",
+        "Next": 0
+      }
+    ]
+  },
+  "61": {
+    "Key": 61,
+    "Choices": [
+      {
+        "Key": "-62",
+        "Effect": "Page",
+        "Next": 62
+      },
+      {
+        "Key": "-45099",
+        "Effect": "Close",
+        "Next": 0
+      }
+    ]
+  },
+  "62": {
+    "Key": 62,
+    "Choices": [
+      {
+        "Key": "-63",
+        "Effect": "Page",
+        "Next": 63
+      },
+      {
+        "Key": "-45099",
+        "Effect": "Close",
+        "Next": 0
+      }
+    ]
+  },
+  "63": {
+    "Key": 63,
+    "Choices": [
+      {
+        "Key": "-40011",
+        "Effect": "Trade",
+        "Next": 0
+      },
+      {
+        "Key": "-65",
+        "Effect": "Page",
+        "Next": 64
+      },
+      {
+        "Key": "-45099",
+        "Effect": "Close",
+        "Next": 0
+      }
+    ]
+  },
+  "64": {
+    "Key": 64,
+    "Choices": [
+      {
+        "Key": "-40011",
+        "Effect": "Trade",
+        "Next": 0
+      },
+      {
+        "Key": "-45099",
+        "Effect": "Close",
+        "Next": 0
+      }
+    ]
+  },
+  "68": {
+    "Key": 68,
+    "Choices": [
+      {
+        "Key": "-69",
+        "Effect": "Page",
+        "Next": 69
+      },
+      {
+        "Key": "-45099",
+        "Effect": "Close",
+        "Next": 0
+      }
+    ]
+  },
+  "69": {
+    "Key": 69,
+    "Choices": [
+      {
+        "Key": "-85",
+        "Effect": "Page",
+        "Next": 84
+      },
+      {
+        "Key": "-80",
+        "Effect": "Page",
+        "Next": 80
+      },
+      {
+        "Key": "-45099",
+        "Effect": "Close",
+        "Next": 0
+      }
+    ]
+  },
+  "80": {
+    "Key": 80,
+    "Choices": [
+      {
+        "Key": "-81",
+        "Effect": "Page",
+        "Next": 81
+      },
+      {
+        "Key": "-45099",
+        "Effect": "Close",
+        "Next": 0
+      }
+    ]
+  },
+  "81": {
+    "Key": 81,
+    "Choices": [
+      {
+        "Key": "-82",
+        "Effect": "Page",
+        "Next": 69
+      },
+      {
+        "Key": "-45099",
+        "Effect": "Close",
+        "Next": 0
+      }
+    ]
+  },
+  "84": {
+    "Key": 84,
+    "Choices": [
+      {
+        "Key": "-85",
+        "Effect": "Page",
+        "Next": 85
+      },
+      {
+        "Key": "-45099",
+        "Effect": "Close",
+        "Next": 0
+      }
+    ]
+  },
+  "85": {
+    "Key": 85,
+    "Choices": [
+      {
+        "Key": "-86",
+        "Effect": "Letter",
+        "Next": 82
+      },
+      {
+        "Key": "-45099",
+        "Effect": "Close",
+        "Next": 0
+      }
+    ]
+  },
+  "82": {
+    "Key": 82,
+    "Choices": [
+      {
+        "Key": "-45099",
+        "Effect": "Close",
+        "Next": 0
+      }
+    ]
+  },
+  "76": {
+    "Key": 76,
+    "Choices": [
+      {
+        "Key": "-40004",
+        "Effect": "Sail",
+        "Next": 0
+      },
+      {
+        "Key": "-40002",
+        "Effect": "Provisions",
+        "Next": 0
+      },
+      {
+        "Key": "-40005",
+        "Effect": "Hire",
+        "Next": 0
+      },
+      {
+        "Key": "-45099",
+        "Effect": "Close",
+        "Next": 0
+      }
+    ]
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "SKILL_NAVIGATE": "Navigator",
+  "SKILL_SPEECHCRAFT": "Negotiator",
+  "SKILL_SEABATTLE": "Gunner",
+  "SKILL_HAND": "Brawler",
+  "SKILL_FALCHION": "Corsair",
+  "SKILL_AXE": "Axeman",
+  "SKILL_SHOT": "Marksman",
+  "SKILL_SWORD": "Swordsman",
+  "SKILL_LEECHCRAFT": "Surgeon",
+  "SKILL_MINING": "Miner",
+  "SKILL_LUMBER": "Woodcutter",
+  "SKILL_HALIEUTICS": "Fisherman",
+  "SKILL_PLANTING": "Planter",
+  "SKILL_FOUNDRY": "Blacksmith",
+  "SKILL_ALCHEMY": "Alchemist",
+  "SKILL_SEWING": "Tailor",
+  "SKILL_SHIPBUILDING": "Shipbuilder"
+}

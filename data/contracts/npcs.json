@@ -1,0 +1,639 @@
+[
+  {
+    "Id": 100,
+    "Scene": 1024001,
+    "Model": 3201074,
+    "Name": "Skill Tutor",
+    "X": 8,
+    "Y": 23.16,
+    "Z": 16,
+    "Greeting": "Every skill starts with a limit of level 31. Come to me to learn new skills, to open the second phase and to learn special skills up to level 3.",
+    "ChatSet": "",
+    "GreetingResourceKey": "",
+    "Options": [
+      {
+        "Action": "SkillTutor",
+        "Text": "Learn skills",
+        "ResourceKey": ""
+      },
+      {
+        "Action": "Bye",
+        "Text": "Goodbye",
+        "ResourceKey": ""
+      }
+    ],
+    "Shop": null,
+    "StuntCap": 3
+  },
+  {
+    "Id": 101,
+    "Scene": 1024001,
+    "Model": 3201005,
+    "Name": "Bank Clerk",
+    "X": 21,
+    "Y": 24.42,
+    "Z": -13,
+    "Greeting": "Welcome to the Bank of Athens. Your silver is safe with us.",
+    "ChatSet": "",
+    "GreetingResourceKey": "",
+    "Options": [
+      {
+        "Action": "Bank",
+        "Text": "My account",
+        "ResourceKey": ""
+      },
+      {
+        "Action": "Bye",
+        "Text": "Goodbye",
+        "ResourceKey": ""
+      }
+    ],
+    "Shop": null,
+    "StuntCap": 10
+  },
+  {
+    "Id": 102,
+    "Scene": 1024001,
+    "Model": 3201032,
+    "Name": "Warehouse Manager",
+    "X": 32,
+    "Y": 24.24,
+    "Z": -38,
+    "Greeting": "Your goods are safe in this warehouse, and parcels and letters for every port pass through it.",
+    "ChatSet": "",
+    "GreetingResourceKey": "",
+    "Options": [
+      {
+        "Action": "Warehouse",
+        "Text": "Open my warehouse",
+        "ResourceKey": ""
+      },
+      {
+        "Action": "Mail",
+        "Text": "Send a parcel",
+        "ResourceKey": ""
+      },
+      {
+        "Action": "Collect",
+        "Text": "Collect my mail",
+        "ResourceKey": ""
+      },
+      {
+        "Action": "Bye",
+        "Text": "Goodbye",
+        "ResourceKey": ""
+      }
+    ],
+    "Shop": null,
+    "StuntCap": 10
+  },
+  {
+    "Id": 103,
+    "Scene": 1024001,
+    "Model": 3201012,
+    "Name": "Guild Manager",
+    "X": 48,
+    "Y": 23.95,
+    "Z": -53,
+    "Greeting": "If you have good Reputation, you can organize a guild.",
+    "ChatSet": "",
+    "GreetingResourceKey": "",
+    "Options": [
+      {
+        "Action": "Guild",
+        "Text": "Guild affairs",
+        "ResourceKey": ""
+      },
+      {
+        "Action": "Bye",
+        "Text": "Goodbye",
+        "ResourceKey": ""
+      }
+    ],
+    "Shop": null,
+    "StuntCap": 10
+  },
+  {
+    "Id": 104,
+    "Scene": 1024001,
+    "Model": 3201063,
+    "Name": "Blacksmith",
+    "X": 50,
+    "Y": 23.16,
+    "Z": -70,
+    "Greeting": "Weapons and tools, forged in Athens.",
+    "ChatSet": "",
+    "GreetingResourceKey": "",
+    "Options": [
+      {
+        "Action": "Trade",
+        "Text": "Buy weapons and tools",
+        "ResourceKey": ""
+      },
+      {
+        "Action": "Bye",
+        "Text": "Goodbye",
+        "ResourceKey": ""
+      }
+    ],
+    "Shop": {
+      "17": [],
+      "23": [
+        "IDName00003397",
+        "IDName00003400",
+        "IDName00003403",
+        "IDName00003406",
+        "NEW_009",
+        "IDName00003823",
+        "IDName00003846"
+      ],
+      "15": [
+        "IDName00000347",
+        "IDName00000394",
+        "IDName00000441",
+        "IDName00003542"
+      ]
+    },
+    "StuntCap": 10
+  },
+  {
+    "Id": 105,
+    "Scene": 1024001,
+    "Model": 3201064,
+    "Name": "Alchemist",
+    "X": 48,
+    "Y": 23.16,
+    "Z": -72,
+    "Greeting": "Potions, vessels, dyes and letter paper.",
+    "ChatSet": "",
+    "GreetingResourceKey": "",
+    "Options": [
+      {
+        "Action": "Trade",
+        "Text": "Buy potions",
+        "ResourceKey": ""
+      },
+      {
+        "Action": "Pet",
+        "Text": "About pets",
+        "ResourceKey": ""
+      },
+      {
+        "Action": "Bye",
+        "Text": "Goodbye",
+        "ResourceKey": ""
+      }
+    ],
+    "Shop": {
+      "17": [
+        "IDName00003637",
+        "IDName00003649",
+        "IDName00003655",
+        "IDName00003685",
+        "IDName00004391"
+      ],
+      "23": [
+        "IDName00000916",
+        "IDName00000919",
+        "NEW_004",
+        "NEW_005",
+        "NEW_006",
+        "NEW_007"
+      ],
+      "15": []
+    },
+    "StuntCap": 10
+  },
+  {
+    "Id": 106,
+    "Scene": 1024001,
+    "Model": 3201002,
+    "Name": "Tailor",
+    "X": 45,
+    "Y": 23.16,
+    "Z": -75,
+    "Greeting": "Clothes and hats for sailors, soldiers and merchants.",
+    "ChatSet": "",
+    "GreetingResourceKey": "",
+    "Options": [
+      {
+        "Action": "Trade",
+        "Text": "Buy clothes",
+        "ResourceKey": ""
+      },
+      {
+        "Action": "Bye",
+        "Text": "Goodbye",
+        "ResourceKey": ""
+      }
+    ],
+    "Shop": {
+      "17": [],
+      "23": [
+        "NEW_010",
+        "IDName00003835"
+      ],
+      "15": [
+        "IDName00000651",
+        "IDName00000652",
+        "IDName00000659",
+        "IDName00000660",
+        "IDName00000657",
+        "IDName00000658",
+        "IDName00000761",
+        "IDName00000764",
+        "IDName00000500",
+        "IDName00000530",
+        "IDName00000501",
+        "IDName00000531",
+        "IDName00000502",
+        "IDName00000532"
+      ]
+    },
+    "StuntCap": 10
+  },
+  {
+    "Id": 107,
+    "Scene": 1024001,
+    "Model": 3201022,
+    "Name": "Trader",
+    "X": 1,
+    "Y": 24.32,
+    "Z": -50,
+    "Greeting": "Bananas, seafood, salt, linen, glassware and oil paintings are the specialities of Athens.",
+    "ChatSet": "",
+    "GreetingResourceKey": "",
+    "Options": [
+      {
+        "Action": "Trade",
+        "Text": "Buy trade goods",
+        "ResourceKey": ""
+      },
+      {
+        "Action": "Bye",
+        "Text": "Goodbye",
+        "ResourceKey": ""
+      }
+    ],
+    "Shop": {
+      "21": [
+        "IDName00003419",
+        "IDName00003428",
+        "IDName00003433",
+        "IDName00003456",
+        "IDName00003462",
+        "IDName00003492"
+      ]
+    },
+    "StuntCap": 10
+  },
+  {
+    "Id": 108,
+    "Scene": 1024001,
+    "Model": 3201017,
+    "Name": "Official",
+    "X": 46,
+    "Y": 25.11,
+    "Z": -20,
+    "Greeting": "Greece welcomes honest captains. Reputation, amity and a fee will earn you a title.",
+    "ChatSet": "",
+    "GreetingResourceKey": "",
+    "Options": [
+      {
+        "Action": "Nobility",
+        "Text": "Apply for a noble title",
+        "ResourceKey": ""
+      },
+      {
+        "Action": "Bye",
+        "Text": "Goodbye",
+        "ResourceKey": ""
+      }
+    ],
+    "Shop": null,
+    "StuntCap": 10
+  },
+  {
+    "Id": 109,
+    "Scene": 1024001,
+    "Model": 3201014,
+    "Name": "Adventurer Alliance Master",
+    "X": 69,
+    "Y": 23.36,
+    "Z": -49,
+    "Greeting": "The Adventurer Alliance charts the unknown seas.",
+    "ChatSet": "",
+    "GreetingResourceKey": "",
+    "Options": [
+      {
+        "Action": "Quests",
+        "Text": "Do you have work for me?",
+        "ResourceKey": ""
+      },
+      {
+        "Action": "Bye",
+        "Text": "Goodbye",
+        "ResourceKey": ""
+      }
+    ],
+    "Shop": null,
+    "StuntCap": 10
+  },
+  {
+    "Id": 110,
+    "Scene": 1024001,
+    "Model": 3201043,
+    "Name": "Ares Warrior Alliance Master",
+    "X": 42,
+    "Y": 23.16,
+    "Z": -76,
+    "Greeting": "The Ares Warrior Alliance keeps Athens safe.",
+    "ChatSet": "",
+    "GreetingResourceKey": "",
+    "Options": [
+      {
+        "Action": "Quests",
+        "Text": "Do you have work for me?",
+        "ResourceKey": ""
+      },
+      {
+        "Action": "Bye",
+        "Text": "Goodbye",
+        "ResourceKey": ""
+      }
+    ],
+    "Shop": null,
+    "StuntCap": 10
+  },
+  {
+    "Id": 111,
+    "Scene": 1024001,
+    "Model": 3201071,
+    "Name": "Master of Alliance",
+    "X": 49,
+    "Y": 23.34,
+    "Z": -62,
+    "Greeting": "Miners, loggers, farmers and craftsmen all belong to our alliance.",
+    "ChatSet": "",
+    "GreetingResourceKey": "",
+    "Options": [
+      {
+        "Action": "Quests",
+        "Text": "Do you have work for me?",
+        "ResourceKey": ""
+      },
+      {
+        "Action": "Bye",
+        "Text": "Goodbye",
+        "ResourceKey": ""
+      }
+    ],
+    "Shop": null,
+    "StuntCap": 10
+  },
+  {
+    "Id": 112,
+    "Scene": 1024001,
+    "Model": 3201046,
+    "Name": "Merchant Guild Master",
+    "X": 35,
+    "Y": 23.32,
+    "Z": -45,
+    "Greeting": "Buy low and sell high, that is all there is to it.",
+    "ChatSet": "",
+    "GreetingResourceKey": "",
+    "Options": [
+      {
+        "Action": "Quests",
+        "Text": "Do you have work for me?",
+        "ResourceKey": ""
+      },
+      {
+        "Action": "Bye",
+        "Text": "Goodbye",
+        "ResourceKey": ""
+      }
+    ],
+    "Shop": null,
+    "StuntCap": 10
+  },
+  {
+    "Id": 120,
+    "Scene": 1024002,
+    "Model": 3201016,
+    "Name": "Docker",
+    "X": -17,
+    "Y": 3.51,
+    "Z": -40,
+    "Greeting": "To sail you need a ship, a crew of sailors and enough provisions.",
+    "ChatSet": "",
+    "GreetingResourceKey": "",
+    "Options": [
+      {
+        "Action": "Sail",
+        "Text": "Set sail",
+        "ResourceKey": ""
+      },
+      {
+        "Action": "Trade",
+        "Text": "Buy provisions",
+        "ResourceKey": ""
+      },
+      {
+        "Action": "Quests",
+        "Text": "Do you have work for me?",
+        "ResourceKey": ""
+      },
+      {
+        "Action": "Bye",
+        "Text": "Goodbye",
+        "ResourceKey": ""
+      }
+    ],
+    "Shop": {
+      "23": [
+        "IDName00004590"
+      ]
+    },
+    "StuntCap": 10
+  },
+  {
+    "Id": 121,
+    "Scene": 1024002,
+    "Model": 3201020,
+    "Name": "Shipyard Boss",
+    "X": 30,
+    "Y": 5.09,
+    "Z": -59,
+    "Greeting": "Welcome to the shipyard.",
+    "ChatSet": "",
+    "GreetingResourceKey": "",
+    "Options": [
+      {
+        "Action": "Trade",
+        "Text": "Shipyard",
+        "ResourceKey": ""
+      },
+      {
+        "Action": "Sail",
+        "Text": "Set sail",
+        "ResourceKey": ""
+      },
+      {
+        "Action": "Bye",
+        "Text": "Goodbye",
+        "ResourceKey": ""
+      }
+    ],
+    "Shop": {
+      "18": [
+        "IDName00000579",
+        "IDName00000333"
+      ]
+    },
+    "StuntCap": 10
+  },
+  {
+    "Id": 2000574,
+    "Scene": 1032002,
+    "Model": 3201016,
+    "Name": "IDName00004936",
+    "X": 156,
+    "Y": 4.13785,
+    "Z": 36,
+    "Greeting": "To sail you need a ship, a crew of sailors and enough provisions.",
+    "ChatSet": "",
+    "GreetingResourceKey": "",
+    "Options": [
+      {
+        "Action": "Sail",
+        "Text": "Set sail",
+        "ResourceKey": ""
+      },
+      {
+        "Action": "Trade",
+        "Text": "Buy provisions",
+        "ResourceKey": ""
+      },
+      {
+        "Action": "Bye",
+        "Text": "Goodbye",
+        "ResourceKey": ""
+      }
+    ],
+    "Shop": {
+      "23": [
+        "IDName00004590"
+      ]
+    },
+    "StuntCap": 10
+  },
+  {
+    "Id": 2000560,
+    "Scene": 1032001,
+    "Model": 3202008,
+    "Name": "Mahmoud",
+    "X": 46.05,
+    "Y": 5.22,
+    "Z": 37.19,
+    "Greeting": "Good day.",
+    "ChatSet": "",
+    "GreetingResourceKey": "",
+    "Options": [
+      {
+        "Action": "Bye",
+        "Text": "Goodbye",
+        "ResourceKey": ""
+      }
+    ],
+    "Shop": null,
+    "StuntCap": 10
+  },
+  {
+    "Id": 130,
+    "Scene": 1024006,
+    "Model": 3201013,
+    "Name": "Priest",
+    "X": 34,
+    "Y": 1.72,
+    "Z": 0,
+    "Greeting": "Peace be with you, child.",
+    "ChatSet": "",
+    "GreetingResourceKey": "",
+    "Options": [
+      {
+        "Action": "Bye",
+        "Text": "Goodbye",
+        "ResourceKey": ""
+      }
+    ],
+    "Shop": null,
+    "StuntCap": 10
+  },
+  {
+    "Id": 91001,
+    "Scene": 1900002,
+    "Model": 3201033,
+    "Name": "IDName00005207",
+    "X": 0,
+    "Y": 15.21172,
+    "Z": -35,
+    "Greeting": "Good day.",
+    "ChatSet": "npc00001",
+    "GreetingResourceKey": "",
+    "Options": [],
+    "Shop": null,
+    "StuntCap": 10
+  },
+  {
+    "Id": 91002,
+    "Scene": 1900002,
+    "Model": 3201016,
+    "Name": "IDName00005208",
+    "X": -4,
+    "Y": 15.21172,
+    "Z": -35,
+    "Greeting": "Good day.",
+    "ChatSet": "npc00001",
+    "GreetingResourceKey": "",
+    "Options": [],
+    "Shop": {
+      "23": [
+        "IDName00004590"
+      ]
+    },
+    "StuntCap": 10
+  },
+  {
+    "Id": 91003,
+    "Scene": 1900002,
+    "Model": 3201020,
+    "Name": "IDName00005209",
+    "X": 4,
+    "Y": 15.21105,
+    "Z": -35,
+    "Greeting": "Good day.",
+    "ChatSet": "npc00001",
+    "GreetingResourceKey": "",
+    "Options": [],
+    "Shop": {
+      "18": []
+    },
+    "StuntCap": 10
+  },
+  {
+    "Id": 91004,
+    "Scene": 1024002,
+    "Model": 3202044,
+    "Name": "IDName00005382",
+    "X": 5.18,
+    "Y": 3.48,
+    "Z": -38.44,
+    "Greeting": "Good day.",
+    "ChatSet": "npc02421",
+    "GreetingResourceKey": "31",
+    "Options": [],
+    "Shop": null,
+    "StuntCap": 10
+  }
+]

@@ -1,0 +1,17 @@
+{
+  "Defaults": {
+    "Name": "Parrot",
+    "Kind": "Parrot",
+    "Level": 1,
+    "Experience": 0,
+    "Gorge": 80,
+    "Health": 100,
+    "Appetency": 50,
+    "Fealty": 60,
+    "Life": 100,
+    "Out": false
+  },
+  "ObjectOffset": 100000,
+  "Model": 3201003,
+  "LongestName": 16
+}

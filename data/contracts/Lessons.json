@@ -1,0 +1,93 @@
+[
+  {
+    "Key": "SKILL_MINING",
+    "Price": 5000,
+    "Requires": "",
+    "RequiredLevel": 0,
+    "AnyBattleSkill": false
+  },
+  {
+    "Key": "SKILL_LUMBER",
+    "Price": 5000,
+    "Requires": "",
+    "RequiredLevel": 0,
+    "AnyBattleSkill": false
+  },
+  {
+    "Key": "SKILL_PLANTING",
+    "Price": 5000,
+    "Requires": "",
+    "RequiredLevel": 0,
+    "AnyBattleSkill": false
+  },
+  {
+    "Key": "SKILL_HALIEUTICS",
+    "Price": 5000,
+    "Requires": "",
+    "RequiredLevel": 0,
+    "AnyBattleSkill": false
+  },
+  {
+    "Key": "SKILL_FOUNDRY",
+    "Price": 5000,
+    "Requires": "SKILL_MINING",
+    "RequiredLevel": 5,
+    "AnyBattleSkill": false
+  },
+  {
+    "Key": "SKILL_ALCHEMY",
+    "Price": 1200,
+    "Requires": "SKILL_PLANTING",
+    "RequiredLevel": 3,
+    "AnyBattleSkill": false
+  },
+  {
+    "Key": "SKILL_SEWING",
+    "Price": 18000,
+    "Requires": "SKILL_PLANTING",
+    "RequiredLevel": 5,
+    "AnyBattleSkill": false
+  },
+  {
+    "Key": "SKILL_SHIPBUILDING",
+    "Price": 8000,
+    "Requires": "",
+    "RequiredLevel": 0,
+    "AnyBattleSkill": false
+  },
+  {
+    "Key": "SKILL_FALCHION",
+    "Price": 7000,
+    "Requires": "",
+    "RequiredLevel": 0,
+    "AnyBattleSkill": false
+  },
+  {
+    "Key": "SKILL_SWORD",
+    "Price": 7000,
+    "Requires": "",
+    "RequiredLevel": 0,
+    "AnyBattleSkill": false
+  },
+  {
+    "Key": "SKILL_AXE",
+    "Price": 7000,
+    "Requires": "",
+    "RequiredLevel": 0,
+    "AnyBattleSkill": false
+  },
+  {
+    "Key": "SKILL_SHOT",
+    "Price": 10000,
+    "Requires": "",
+    "RequiredLevel": 0,
+    "AnyBattleSkill": false
+  },
+  {
+    "Key": "SKILL_LEECHCRAFT",
+    "Price": 10000,
+    "Requires": "",
+    "RequiredLevel": 4,
+    "AnyBattleSkill": true
+  }
+]

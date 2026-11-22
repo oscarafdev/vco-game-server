@@ -1,0 +1,18 @@
+{
+  "Model": 2011001,
+  "Name": "",
+  "Color": 0,
+  "Hull": -1,
+  "Sail": -1,
+  "LevelMove": 1,
+  "LevelFight": 1,
+  "LevelLoad": 1,
+  "ExpMove": 0,
+  "ExpFight": 0,
+  "ExpLoad": 0,
+  "SailCloth": 2900000,
+  "CannonsLeft": 0,
+  "CannonsRight": 0,
+  "CannonName": "",
+  "Port": ""
+}

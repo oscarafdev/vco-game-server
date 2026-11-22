@@ -1,0 +1,53 @@
+{
+  "FriendLimit": 50,
+  "FriendOnline": 1,
+  "FriendListed": 2,
+  "FriendBlocked": 4,
+  "ChatLength": 64,
+  "ChatSlack": 250,
+  "Intervals": {
+    "say": {
+      "Label": "Normal",
+      "Milliseconds": 2000
+    },
+    "whisper": {
+      "Label": "Private Chat",
+      "Milliseconds": 1000
+    },
+    "world": {
+      "Label": "Public Chat",
+      "Milliseconds": 30000
+    },
+    "team": {
+      "Label": "Team",
+      "Milliseconds": 1000
+    },
+    "city": {
+      "Label": "City",
+      "Milliseconds": 2000
+    },
+    "guild": {
+      "Label": "Guild Speech",
+      "Milliseconds": 2000
+    },
+    "guildnotice": {
+      "Label": "Guild Bulletin",
+      "Milliseconds": 2000
+    },
+    "department": {
+      "Label": "Department Speech",
+      "Milliseconds": 2000
+    },
+    "departmentnotice": {
+      "Label": "Department Bulletin",
+      "Milliseconds": 2000
+    }
+  },
+  "MaxMembers": 5,
+  "InviteSeconds": 60,
+  "OceanModes": 2,
+  "RequestKind": "Team",
+  "AcceptCommand": "Team 1",
+  "DeclineCommand": "Team 0",
+  "UseRequestIcon": false
+}
