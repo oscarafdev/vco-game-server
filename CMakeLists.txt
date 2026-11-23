@@ -6,6 +6,10 @@ find_package(OpenSSL REQUIRED)
 find_package(SQLite3 REQUIRED)
 find_package(nlohmann_json 3.11 REQUIRED)
 add_library(vco_core
+  src/diagnostics/protocol_gaps.cpp src/game/client_diagnostics.cpp
+  src/protocol/password.cpp src/security/password_verifier.cpp src/security/login_verifier.cpp
+  src/storage/credentials.cpp
+  src/game/command_permissions.cpp src/game/character_appearance.cpp
   src/protocol/codec.cpp src/protocol/packets.cpp src/protocol/identity.cpp src/protocol/table_snapshot.cpp
   src/runtime/rpc.cpp src/runtime/rejected_call.cpp src/storage/repository.cpp src/game/data.cpp src/game/clock.cpp src/game/player.cpp
   src/runtime/zone_routes.cpp src/runtime/interest_index.cpp
@@ -58,7 +62,7 @@ add_library(vco_core
   src/social/guild_context.cpp src/social/guild_service.cpp src/social/guild_plans.cpp src/social/guild_options.cpp
   src/game/social_profile.cpp src/game/friends.cpp
   src/game/guild_commands.cpp src/game/guild_commit.cpp
-  src/game/money_transfer.cpp
+  src/game/money_transfer.cpp src/game/bank.cpp
   src/game/fleet_market.cpp src/game/fleet_menu.cpp src/game/fleet_rebuild.cpp src/game/fleet_dye.cpp
   src/game/surface.cpp src/game/path_grid.cpp src/game/navigation.cpp src/game/movement.cpp
   src/game/items.cpp src/game/localization.cpp src/game/inventory.cpp src/game/dialogue.cpp
@@ -75,7 +79,9 @@ set(VCO_GATEWAY_SOURCES src/services/gateway.cpp src/services/gateway/connection
 add_executable(vco-service src/app/main.cpp ${VCO_GATEWAY_SOURCES} src/services/auth.cpp
   src/services/storage.cpp src/services/social_service.cpp ${VCO_ZONE_SOURCES})
 target_link_libraries(vco-service PRIVATE vco_core)
-foreach(target vco_core vco-service)
+add_executable(vco-account src/app/account.cpp)
+target_link_libraries(vco-account PRIVATE vco_core)
+foreach(target vco_core vco-service vco-account)
   target_compile_options(${target} PRIVATE -Wall -Wextra -Wpedantic -Werror)
 endforeach()
 if(BUILD_TESTING)
@@ -114,6 +120,11 @@ if(BUILD_TESTING)
   target_sources(vco-tests PRIVATE tests/quest_marker_tests.cpp)
   target_sources(vco-tests PRIVATE tests/quest_handin_tests.cpp tests/quest_validation_tests.cpp tests/animation_tests.cpp)
   target_sources(vco-tests PRIVATE tests/skill_tutor_tests.cpp tests/native_dialogue_tests.cpp)
+  target_sources(vco-tests PRIVATE tests/character_appearance_tests.cpp)
+  target_sources(vco-tests PRIVATE tests/creation_metadata_tests.cpp)
+  target_sources(vco-tests PRIVATE tests/npc_service_tests.cpp)
+  target_sources(vco-tests PRIVATE tests/bank_tests.cpp)
+  target_sources(vco-tests PRIVATE tests/protocol_diagnostics_tests.cpp)
   target_sources(vco-tests PRIVATE tests/naval_tutorial_tests.cpp)
   target_sources(vco-tests PRIVATE tests/walk_mesh_tests.cpp)
   target_sources(vco-tests PRIVATE tests/movement_tests.cpp tests/monster_movement_tests.cpp)
@@ -138,6 +149,10 @@ if(BUILD_TESTING)
   target_sources(vco-tests PRIVATE tests/storage_rejection_tests.cpp)
   target_sources(vco-tests PRIVATE tests/write_batch_tests.cpp)
   target_link_libraries(vco-tests PRIVATE vco_core)
+  target_sources(vco-tests PRIVATE tests/command_permissions_tests.cpp)
+  target_sources(vco-tests PRIVATE tests/command_permissions_wire_tests.cpp)
+  target_sources(vco-tests PRIVATE tests/password_tests.cpp tests/password_auth_tests.cpp)
+  target_sources(vco-tests PRIVATE tests/login_verifier_queue_tests.cpp)
   add_test(NAME core COMMAND vco-tests)
   set_tests_properties(core PROPERTIES WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}")
 endif()

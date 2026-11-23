@@ -23,7 +23,9 @@ Repository::Repository(const std::filesystem::path &path) {
             "CREATE TABLE IF NOT EXISTS names(name TEXT PRIMARY KEY,account TEXT NOT NULL);"
             "CREATE UNIQUE INDEX IF NOT EXISTS names_casefold ON names(name COLLATE NOCASE);"
             "CREATE TABLE IF NOT EXISTS transactions(id TEXT PRIMARY KEY,request TEXT NOT NULL,result TEXT "
-            "NOT NULL,created INTEGER NOT NULL);");
+            "NOT NULL,created INTEGER NOT NULL);"
+            "CREATE TABLE IF NOT EXISTS credentials(account TEXT PRIMARY KEY,revision INTEGER NOT NULL,"
+            "verifier TEXT NOT NULL,updated INTEGER NOT NULL);");
 }
 Repository::~Repository() {
     if (database_)
@@ -32,6 +34,28 @@ Repository::~Repository() {
 Json Repository::apply(const Json &command) {
     const std::string op = command.at("op");
     const auto account = command.value("account", std::string{});
+    if (op == "credential") {
+        auto query = prepare(database_, "SELECT revision,verifier FROM credentials WHERE account=?");
+        bind_text(query.get(), 1, account);
+        const auto status = sqlite3_step(query.get());
+        if (status == SQLITE_DONE)
+            return {{"ok", true}, {"found", false}, {"revision", 0}};
+        if (status != SQLITE_ROW || sqlite3_column_int64(query.get(), 0) < 1)
+            throw std::runtime_error("Credential lookup failed");
+        return {{"ok", true},
+                {"found", true},
+                {"revision", sqlite3_column_int64(query.get(), 0)},
+                {"verifier", Json::parse(column(query.get(), 1))}};
+    }
+    if (op == "claimLogin") {
+        // The batch's SQLite transaction prevents a password reset between this check and the lease.
+        const auto credential = apply({{"op", "credential"}, {"account", account}});
+        if (credential.at("revision") != command.at("credentialRevision"))
+            return {{"ok", false}, {"reauthenticate", true}};
+        auto claim = command;
+        claim["op"] = "claim";
+        return apply(claim);
+    }
     if (op == "load") {
         auto q = prepare(database_, "SELECT revision,document FROM accounts WHERE id=?");
         bind_text(q.get(), 1, account);

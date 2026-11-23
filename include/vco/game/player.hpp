@@ -20,6 +20,8 @@ struct VolleyDamage;
 // A zone owns each actor and all its components; storage never mutates these objects.
 struct Player : AccountActor {
     Data &data;
+    // Borrowed only during handle(); diagnostics copy their bounded sample before returning.
+    const Bytes *diagnostic_input = nullptr;
     int slot = 0, object = 0, scene = 0, talking = 0;
     std::optional<int> active_character() const override {
         return slot;
@@ -278,6 +280,7 @@ struct Player : AccountActor {
     void tick_interaction();
     void talk(int target);
     bool service_range();
+    const Json *require_npc_service(const std::string &action);
     void choose_option(int target, int option);
     void close_menu();
     void open_shop(const Json &stock);

@@ -6,10 +6,16 @@ import time
 
 QA_IDENTITY = bytes.fromhex('2be5bda3f4edca41e22a61bc7c62ce8a1c8f93ca5cb1850231b7313e0f3a37ec')
 
+# Synthetic local QA credential: 111111. Not an account registration or production default.
+QA_PASSWORD_FIELD = bytes.fromhex('abd3565e3f4c9092e1667973e2f5fa2f39326135343964643561333330313132')
+
 class BetaFixtureClient:
-    def __init__(self, port=17301, *, account='vcotest', identity=QA_IDENTITY):
+    def __init__(self, port=17301, *, account='vcotest', identity=QA_IDENTITY, password_field=QA_PASSWORD_FIELD):
         if len(identity) != 32 or (account != 'vcotest' and identity == QA_IDENTITY):
             raise ValueError('A synthetic account needs its own complete beta identity')
+        if len(password_field) != 32:
+            raise ValueError('A beta password field must contain 32 bytes')
+        self.password_field = password_field
         self.account = account
         self.identity = identity
         self.socket = socket.create_connection(('127.0.0.1', port), timeout=10)
@@ -62,7 +68,7 @@ class BetaFixtureClient:
 
     def login(self):
         assert self.verification[:2] == b'\x31\0' and len(self.verification) == 5130
-        self.send(b'\0\0' + self.identity + bytes(52))
+        self.send(b'\0\0' + self.identity + self.password_field + bytes(20))
         return self.receive()
 
     def enter(self, slot=0):

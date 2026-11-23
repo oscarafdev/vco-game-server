@@ -38,7 +38,18 @@ desc=VCOnline
 
 On Windows, `./scripts/Play.ps1` starts the client from the layout above, temporarily sets this address, and restores `login.ini` when it exits. Start the server first. Alternatively, launch `Core.exe` with the literal argument `$` from its installation directory.
 
-Login currently supports **local development only**: valid account names are resolved automatically, passwords are not verified, and the identification picture/code is a test response (`0000` can be entered). Do not use real credentials.
+Password verification is enabled by default (`Authentication.Mode: "password"`). Register accounts with the local operator tool before connecting; failed logins never register accounts or reveal characters. The identification picture/code remains a development placeholder (`0000`). The unchanged beta wire protocol uses legacy fixed-key encryption and a client MD5 credential; it does not provide modern transport security.
+
+Development commands are denied by default. Configure zone access in `CommandPermissions` in the active server JSON, then restart the zones:
+
+```json
+"CommandPermissions": {
+  "DevelopmentMode": false,
+  "Administrators": ["your_admin_account"]
+}
+```
+
+`Administrators` contains account login names, not character names. `DevelopmentMode: true` explicitly enables the tools for every account and should be limited to private test environments. This policy controls commands separately from password authentication.
 
 ## Run with Docker
 
@@ -50,8 +61,20 @@ cd vco-game-server
 cp config/server.example.json config/server.json
 docker compose up -d --build --wait
 docker compose ps
+docker compose exec storage vco-account create your_account
 docker compose logs --tail 50 zone zone-east
 ```
+
+Protocol diagnostics are enabled by default. Unknown packets, commands, NPC options, explicit unfinished handlers, processing errors, and gateway RPC failures are collected automatically. To inspect them from the host (Python 3, no packages required):
+
+```shell
+python scripts/protocol_report.py --docker
+python scripts/protocol_report.py --docker --reason unhandled --reason unimplemented --json
+```
+
+Docker keeps per-service `*.catalog.json` and rotating `*.events.jsonl` files in the persistent `diagnostics` volume, mounted at `/diagnostics`. Catalogs retain counts across restarts, first/last timestamps, session/scene/NPC context, arguments, and bounded binary samples. Writes are asynchronous; allow about two seconds for updates. Event rows are sampled at counts 1, 2, 4, 8, etc.; the catalog counts every admitted occurrence. Queue/cardinality overflow and file errors are reported explicitly. This is an observed investigation list, not a complete inventory of missing game features. Normal silent/asynchronous actions are not classified as missing replies. Text absent from the beta command registry is recorded separately as `routed_as_chat`, because packet `0x0B` also carries normal chat.
+
+Without Docker, use `python scripts/protocol_report.py --directory logs/protocol`. Configure `ProtocolDiagnostics.Enabled`, `Directory`, `SampleBytes` (default 512, max 4096), `CaptureAmbiguousText` (default true), `QueueLimit`, `MaxIssues`, and `MaxLogBytes` in the active server configuration. `VCO_PROTOCOL_DIAGNOSTICS_PATH` overrides the directory. Captured samples may contain test input; exclude diagnostics from Git and remove the diagnostics volume only when its evidence is no longer needed.
 
 In PowerShell, use `Copy-Item` in place of `cp` if needed. The image builds the executable and runs the resource-independent tests. Run the additional tests against the original client geometry with:
 
@@ -128,6 +151,8 @@ VCO_RESOURCE_PATH="$(realpath ../Client/voyage/resource)" \
   ctest --test-dir build --output-on-failure
 cp config/server.local.example.json config/server.local.json
 mkdir -p runtime
+# Configure ResourcePath in server.local.json, then register an account
+./build/vco-account --config config/server.local.json create your_account
 ```
 
 Edit `config/server.local.json`: set `ResourcePath` to the client resources, `DatabasePath` to a writable location, and `PublicAddress` to the server's client-reachable IPv4 address. The local template assigns distinct ports to both zones on one machine. The environment variable above configures tests; services read `ResourcePath` from JSON.
@@ -153,6 +178,29 @@ Client ports remain `17300` and `17301`; internal services use `7401`–`7405`. 
 
 Stop with Ctrl+C/SIGTERM in this order: gateway, both zones, authentication/social, storage last. Wait for each process to drain. Native accounts are stored in `runtime/vconline.sqlite`, separately from Docker's volume.
 
+## Accounts and authentication modes
+
+`vco-account create` prompts for a password with terminal echo disabled. Use 1–31 printable ASCII characters for this beta. Passwords are read from stdin, never command-line arguments. The tool must run on the storage host with the active database configuration.
+
+```sh
+# Docker: local operator access, never a public registration endpoint
+docker compose exec storage vco-account create your_account
+docker compose exec storage vco-account reset your_account
+# Native Linux/WSL
+./build/vco-account --config config/server.local.json create your_account
+./build/vco-account --config config/server.local.json reset your_account
+```
+
+`create` refuses to overwrite credentials; it can enroll an existing development account without changing characters, items, balances, or account revisions. `reset` requires an enrolled account, changes its credential revision, and blocks stale in-flight logins. Already connected game sessions must be ended separately. Account names are case-insensitive; passwords are case-sensitive.
+
+Stored verifiers use PBKDF2-HMAC-SHA256 with 600,000 iterations and an independent random salt, following the [OWASP password storage guidance](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html). The database stores neither plaintext passwords nor the beta's reusable client digest. Verification runs outside the network loop with two workers and at most 32 admitted checks.
+
+For a private test deployment only, `"Authentication": {"Mode": "development"}` permits unregistered accounts without password verification. **Enrolled accounts still require their correct password in development mode.** Normal/password mode never enrolls an account on first login. There is no default production account or password.
+
+The recorded 1,000-connection load test used development authentication; it is not a password-login throughput benchmark. Self-service registration/recovery, stronger abuse controls, and modern transport security remain pending.
+
+Successful password login, wrong-password rejection, editing the login fields, and correcting/retrying a rejected login without restarting the game have been verified in the original client. The server does not install client compatibility patches.
+
 ## Implemented checklist
 
 Checked items describe the implemented scope and supplied content, not the commercial game's entire catalog.
@@ -163,6 +211,7 @@ Checked items describe the implemented scope and supplied content, not the comme
 - [x] Six-service Docker deployment, health checks, persistent volume, and graceful draining.
 - [x] Asynchronous TCP, beta framing/identity encoding, fragmented packets, bounded queues, and batched writes.
 - [x] Actor-owned player/account state, command mailboxes, and authoritative 50 ms world ticks (20 Hz).
+- [x] Closed-by-default development/GM command permissions, account allowlist, explicit private development mode, and enforcement across zone transfers.
 - [x] Configurable scene-based zone ownership; Alexandria runs separately from Athens, ocean, and prologue.
 - [x] Cross-zone transfers over the same client connection, retaining health, cooldowns, queued inputs, social state, and saved destination.
 - [x] Exclusive account ownership, fencing tokens, revision checks, and interrupted-handoff recovery.
@@ -177,17 +226,23 @@ Zone separation supports scaling toward thousands of users. The local test is no
 
 ### Characters, world, and progression
 
-- [x] Development login, character selection/creation, starter state, and reconnect.
+- [x] Beta password login, character selection/creation, starter state, and reconnect.
+- [x] Original bank window with selected deposit/withdrawal amounts, synchronized balances, NPC/range authorization, and persisted bank funds. See [native bank](docs/native-bank.md) for validation scope.
+- [x] Native face/rig/body compatibility, sex-specific equipment models, and persisted repair of incompatible saved appearances. Local client compatibility fixes creation head clipping, shows original model biographies during creation, and restores the selected character's name in the information control. Detailed profile statistics remain under investigation. See [client appearance](docs/character-appearance.md).
+- [x] Original birthplace descriptions during creation, with the selected numeric city retained after reconnect. Local original-client compatibility keeps all seven creation skills inside their scrollable frame and fixes the ten city names' atlas rectangles.
+- [x] Local account enrollment/reset, salted PBKDF2 verifiers, bounded asynchronous verification, credential revision fencing, and explicit development authentication.
 - [x] Starter skills, default hotbar, equipment, properties, and native state packets.
 - [x] Original GM walk surfaces, PATH obstacles, slopes, overlapping floors, and restricted areas.
 - [x] Authoritative movement/stops, approach-to-interact, cancellation, and saved coordinates.
 - [x] Athens/Alexandria city, port, coast, and ocean transitions; native exit markers and gates.
-- [x] NPC dialogue/services, readable server notifications, and skill-tutor panel ordering.
+- [x] NPC dialogue/services, readable server notifications, and skill-tutor panel ordering. Learning commands require a nearby configured instructor and use that instructor's teaching cap; paid lessons persist after reconnecting.
+- [x] Configured NPC service authorization for bank transfers, warehouse operations, pet acquisition, nobility, guild creation, merchant and postal dialogue options, and shipyard/fleet panels. Transactions recheck interaction range; existing personal pet and mail controls remain available.
 - [x] Paid skill learning, experience/levels, active skills, cooldowns, effects, and weapon animation packets.
 - [x] Supplied quests: prerequisites, offers, journal updates, markers, progress, item hand-in, and one-time rewards.
 - [x] Persistent introductory land/naval guides and the implemented native-dialogue prologue, including skipping.
 - [x] Basic pet display, naming, follow/stay commands, and persistence.
 - [x] Server text localization support and partial Spanish messages.
+- [x] Automatic protocol investigation catalogs: unknown client packets/commands/NPC options, explicit unfinished handlers, processing errors, unhandled service events/RPCs, and gateway RPC failures, with asynchronous bounded logging and a report command.
 
 ### Combat, resources, inventory, and economy
 
@@ -234,8 +289,7 @@ Zone separation supports scaling toward thousands of users. The local test is no
 
 ### Public deployment and large-scale operation
 
-- [ ] Real registration, password authentication, account recovery, and authentication abuse protection.
-- [ ] Privilege enforcement for development/GM commands; commands such as `/money` and `/tp` currently work in development sessions.
+- [ ] Self-service registration/account recovery and broader authentication abuse/rate protection.
 - [ ] Authenticated/encrypted internal connections, production access controls, and network hardening.
 - [ ] Broader anti-cheat checks, abuse/rate controls, and malformed-input/security review.
 - [ ] Long-duration, multi-host tests with several thousand users, dense scenes, mass land/naval combat, trading, and storage disruption.

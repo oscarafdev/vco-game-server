@@ -89,6 +89,7 @@ void Zone::handle(Json message, runtime::Reply reply, std::shared_ptr<runtime::P
         reply({{"ok", true}});
         return;
     }
+    data.diagnostics.record("rpc", op, "unhandled", {{"Session", sid}});
     reply({{"ok", false}});
 }
 } // namespace vco::services::detail

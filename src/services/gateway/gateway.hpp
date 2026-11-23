@@ -1,4 +1,5 @@
 #pragma once
+#include "vco/diagnostics/protocol_gaps.hpp"
 #include "vco/protocol/packets.hpp"
 #include "vco/runtime/zone_routes.hpp"
 #include "vco/services/services.hpp"
@@ -26,6 +27,7 @@ struct Connection : std::enable_shared_from_this<Connection> {
     void migrate(Json transfer);
 };
 struct Gateway : Service {
+    diagnostics::ProtocolGaps diagnostics;
     std::shared_ptr<bool> lifetime = std::make_shared<bool>(true);
     asio::io_context &io;
     Json config;

@@ -1,4 +1,5 @@
 #include "vco/game/player.hpp"
+#include "vco/game/client_diagnostics.hpp"
 namespace vco::game {
 Json Player::guild_context() const {
     int highest = 0;
@@ -33,6 +34,8 @@ bool Player::guild_command(const std::vector<std::string> &words) {
                                                 "c9"};
     if (words.empty() || !commands.contains(words[0]))
         return false;
+    if (words[0] == "CreateCons" && !require_npc_service("Guild"))
+        return true;
     if (guild_action)
         guild_action({{"op", "guild-command"}, {"words", words}, {"context", guild_context()}});
     else
@@ -40,6 +43,8 @@ bool Player::guild_command(const std::vector<std::string> &words) {
     return true;
 }
 void Player::guild_option(int npc, int option) {
+    if (npc != talking || !require_npc_service("Guild"))
+        return;
     if (guild_action)
         guild_action(
             {{"op", "guild-option"}, {"target", npc}, {"option", option}, {"context", guild_context()}});
@@ -47,7 +52,10 @@ void Player::guild_option(int npc, int option) {
         send(protocol::system_message("The guild service is unavailable."));
 }
 void Player::apply_social(const Json &event) {
-    if (event.contains("npc") && (event.at("npc") != talking || !service_range()))
+    if (!event.contains("GuildFounding") && !event.contains("Guild") && !event.contains("properties") &&
+        !event.contains("packets"))
+        report_client_gap(*this, "event", "social", "unhandled", {{"Event", event}});
+    if (event.contains("npc") && (event.at("npc") != talking || !require_npc_service("Guild")))
         return;
     if (event.contains("GuildFounding"))
         guild_founding = event.at("GuildFounding");

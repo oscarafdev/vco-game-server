@@ -1,7 +1,20 @@
 #include "vco/protocol/packets.hpp"
+#include "vco/protocol/password.hpp"
 // Offline fixture encoder; no network access or account creation.
 int main(int argc, char **argv) {
     try {
+        if (argc == 2 && std::string(argv[1]) == "--password-field") {
+            std::string password;
+            if (!std::getline(std::cin, password))
+                throw std::runtime_error("Synthetic fixture password required on stdin");
+            if (!password.empty() && password.back() == '\r')
+                password.pop_back();
+            constexpr char hex[] = "0123456789abcdef";
+            for (const auto byte : vco::protocol::encode_password(vco::protocol::password_digest(password)))
+                std::cout << hex[byte >> 4] << hex[byte & 15];
+            std::cout << '\n';
+            return 0;
+        }
         bool batch = argc == 4 && std::string(argv[1]) == "--batch";
         if (argc != 2 && !batch)
             throw std::runtime_error(

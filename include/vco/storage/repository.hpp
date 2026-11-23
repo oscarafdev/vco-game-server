@@ -18,5 +18,7 @@ class Repository {
     Repository &operator=(const Repository &) = delete;
     Json apply(const Json &command);
     std::vector<Json> apply_batch(const std::vector<Json> &commands);
+    // Operator-only local API. Deliberately not exposed as an RPC operation.
+    void register_credential(const std::string &account, const Json &verifier, bool replace = false);
 };
 } // namespace vco::storage

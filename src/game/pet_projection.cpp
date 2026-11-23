@@ -63,7 +63,7 @@ bool Player::click_pet(int target) {
     return true;
 }
 void Player::pet_menu(int target) {
-    if (target != talking || !service_range())
+    if (target != talking || !require_npc_service("Pet"))
         return;
     auto &pet = character()["Pet"];
     if (pet.is_null()) {

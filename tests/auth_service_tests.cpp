@@ -22,6 +22,7 @@ void auth_service_tests() {
     while (auth_port == storage_port)
         auth_port = free_port();
     Json config = {{"DatabasePath", fixture.path.string()},
+                   {"Authentication", {{"Mode", "development"}}},
                    {"Endpoints",
                     {{"storage", Json::array({"127.0.0.1", storage_port})},
                      {"auth", Json::array({"127.0.0.1", auth_port})}}},
@@ -53,7 +54,7 @@ void auth_service_tests() {
     auto login = [&](const std::string &session, const Bytes &body) {
         return call({{"op", "packet"}, {"session", session}, {"body", Json::binary(body)}});
     };
-    auto expected = protocol::character_list(Json::array({qa, vco}), read_json("data/game/itemprops.json"));
+    auto expected = protocol::character_list(Json::array({qa, vco}), read_json("data/game/itemprops.json"), read_json("data/game/creation.json"));
     auto result = login("first-session", packet(first));
     check(result.at("ok") && bytes(result.at("packets")[0]) == expected,
           "Actual Auth RPC returns both migrated original characters using configured alias");

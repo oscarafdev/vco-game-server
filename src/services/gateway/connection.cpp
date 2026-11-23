@@ -23,6 +23,8 @@ void Connection::read() {
             }
             self->pump();
         } catch (const std::exception &error) {
+            self->owner.diagnostics.record("packet", "framing", "processing_error",
+                                            {{"Session", self->id}, {"Bytes", size}});
             log("gateway", error.what());
             self->close();
             return;
@@ -66,8 +68,12 @@ void Connection::pump() {
     auto packet = std::move(commands.front());
     commands.pop_front();
     if (list) {
-        if (packet.size() >= 2 && protocol::Reader(packet).u16() == 7)
+        const auto opcode = packet.size() >= 2 ? protocol::Reader(packet).u16() : -1;
+        if (opcode == 7)
             send(protocol::server_list(owner.config));
+        else if (opcode != 6)
+            owner.diagnostics.record("packet", std::to_string(opcode), "unhandled",
+                                     {{"Session", id}, {"Phase", "server_list"}}, packet);
         pump();
         return;
     }
@@ -79,6 +85,13 @@ void Connection::pump() {
         if (self->closed)
             return;
         if (!result.value("ok", true)) {
+            const auto error = result.value("error", std::string("request rejected"));
+            const auto reason = error.find("timed out") != std::string::npos ? "timeout"
+                                : error.find("disconnected") != std::string::npos ? "transport_error" : "rejected";
+            self->owner.diagnostics.record("rpc", self->world ? self->zone : "auth", reason,
+                {{"Session", self->id}, {"Operation", "packet"},
+                 {"Error", error},
+                 {"PacketBytes", packet.size()}});
             self->fail();
             return;
         }

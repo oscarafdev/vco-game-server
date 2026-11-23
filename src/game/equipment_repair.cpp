@@ -20,7 +20,7 @@ void Player::repair_equipment(int tool_view, int view, int slot) {
         send(protocol::system_message("Find a merchant or a stall that repairs equipment."));
         return;
     }
-    if (!service_range())
+    if (!require_npc_service("Trade"))
         return;
     Items items(data, character());
     auto key = std::to_string(slot);

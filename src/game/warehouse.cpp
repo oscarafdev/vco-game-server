@@ -24,7 +24,7 @@ void Player::close_warehouse() {
         send(std::move(packet));
 }
 void Player::open_warehouse(int target) {
-    if (target != talking || !service_range())
+    if (target != talking || !require_npc_service("Warehouse"))
         return;
     for (auto shelf = shop.begin(); shelf != shop.end(); ++shelf)
         send(protocol::Writer(0x1d).u8(std::stoi(shelf.key())).data);
@@ -56,7 +56,7 @@ void Player::open_warehouse(int target) {
                      {2, 3, "Goodbye"}})));
 }
 void Player::warehouse_deposit(int view, int slot, int amount) {
-    if (!warehouse_open || !service_range() || (view != 1 && view != 2 && view != 3) || amount <= 0)
+    if (!warehouse_open || !require_npc_service("Warehouse") || (view != 1 && view != 2 && view != 3) || amount <= 0)
         return;
     Items items(data, character());
     auto &bag = items.slots(view);
@@ -91,7 +91,7 @@ void Player::warehouse_deposit(int view, int slot, int amount) {
     dirty = true;
 }
 void Player::warehouse_take(int slot, int amount) {
-    if (!warehouse_open || !service_range() || amount <= 0)
+    if (!warehouse_open || !require_npc_service("Warehouse") || amount <= 0)
         return;
     auto &stored = character()["Warehouse"];
     auto key = std::to_string(slot);
@@ -142,7 +142,7 @@ bool Player::warehouse_select(int view, int how, int slot) {
     return true;
 }
 void Player::expand_warehouse() {
-    if (!warehouse_open || !service_range())
+    if (!warehouse_open || !require_npc_service("Warehouse"))
         return;
     auto &rules = data.rules["Economy"];
     int lot = std::max(1, rules["WarehouseLoadLot"].get<int>());

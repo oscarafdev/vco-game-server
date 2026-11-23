@@ -1,6 +1,8 @@
 #include "vco/game/player.hpp"
 namespace vco::game {
 void Player::open_yard() {
+    if (!shipyard_service())
+        return;
     for (auto it = shop.begin(); it != shop.end(); ++it)
         send(protocol::Writer(0x1d).u8(std::stoi(it.key())).data);
     shop = Json::object();

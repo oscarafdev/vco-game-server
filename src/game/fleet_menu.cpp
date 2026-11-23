@@ -1,8 +1,11 @@
 #include "vco/game/items.hpp"
+#include "vco/game/client_diagnostics.hpp"
 #include "vco/game/player.hpp"
 #include <sstream>
 namespace vco::game {
 void Player::fleet_menu(int target) {
+    if (target != talking || !shipyard_service())
+        return;
     active_ship();
     talking = target;
     auto &type = ship_type();
@@ -24,6 +27,8 @@ void Player::fleet_menu(int target) {
 bool Player::fleet_option(int target, int option) {
     if (option < 240 || option > 279)
         return false;
+    if (target != talking || !shipyard_service())
+        return true;
     switch (option) {
     case 240:
         fleet_menu(target);
@@ -83,6 +88,7 @@ bool Player::fleet_command(const std::vector<std::string> &words) {
         return true;
     }
     if (name == "RebuildStatuary" && words.size() == 2) {
+        report_client_gap(*this, "command", name, "unimplemented", {{"Arguments", words}});
         send(protocol::system_message("The shipwright has no figureheads to fit."));
         return true;
     }
@@ -93,6 +99,8 @@ bool Player::fleet_command(const std::vector<std::string> &words) {
     return false;
 }
 void Player::fleet_supplies(int target) {
+    if (target != talking || !shipyard_service())
+        return;
     Json entries = Json::array({{0, 0,
                                  "Dyes, paint and timber, captain. You carry " +
                                      std::to_string(character().value("Money", 0)) + " gold."}});
@@ -112,6 +120,8 @@ void Player::fleet_supplies(int target) {
     send(protocol::dialogue(target, entries));
 }
 void Player::buy_fleet_supply(int index) {
+    if (!shipyard_service())
+        return;
     if (index < 0 || index >= int(data.ships["Supplies"].size()))
         return;
     auto supply = data.ships["Supplies"][index];

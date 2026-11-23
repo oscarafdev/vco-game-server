@@ -5,6 +5,8 @@ void Player::shipyard_say(int target, const std::string &message, int back) {
     send(protocol::dialogue(target, Json::array({{0, 0, message}, {2, back, "Back"}, {2, 127, "Goodbye"}})));
 }
 void Player::shipyard_menu(int target) {
+    if (target != talking || !shipyard_service())
+        return;
     ensure_ship();
     talking = target;
     auto &c = character();
@@ -40,6 +42,8 @@ void Player::shipyard_menu(int target) {
     send(protocol::dialogue(target, entries));
 }
 void Player::sail_cloths(int target) {
+    if (target != talking || !shipyard_service())
+        return;
     Json entries = Json::array({{0, 0, "Which sails shall we bend on, captain?"}});
     int index = 140;
     for (auto &cloth : data.sea_data["SailCloths"]) {
@@ -57,6 +61,8 @@ void Player::sail_cloths(int target) {
 bool Player::shipyard_option(int target, int option) {
     if (option < 120 || option > 179)
         return false;
+    if (target != talking || !shipyard_service())
+        return true;
     ensure_ship();
     switch (option) {
     case 120:

@@ -12,6 +12,8 @@ RankCosts rank_costs(const Json &rules, int rank) {
 }
 } // namespace
 void Player::show_nobility(int npc) {
+    if (npc != talking || !require_npc_service("Nobility"))
+        return;
     auto &rules = data.rules["Nobility"];
     auto &c = character();
     int rank = c.value("Rank", 0), next = rank + 1;
@@ -50,6 +52,8 @@ void Player::show_nobility(int npc) {
     send(protocol::dialogue(npc, entries));
 }
 void Player::apply_nobility() {
+    if (!require_npc_service("Nobility"))
+        return;
     auto &rules = data.rules["Nobility"];
     auto &c = character();
     int next = c.value("Rank", 0) + 1;

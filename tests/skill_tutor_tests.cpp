@@ -11,6 +11,37 @@ void skill_tutor_tests() {
     using namespace vco;
     using namespace vco::game;
     Data data(game_fixture_settings());
+    {
+        Player wrong(data, "tutor-wrong-npc");
+        auto record = data.character_defaults;
+        record["Name"] = "TutorWrongNpc";
+        const auto bank = data.npc(101);
+        check(bank != nullptr && data.npc(-1) == nullptr, "Configured NPC lookup rejects unknown IDs");
+        record["Scene"] = bank->at("Scene");
+        record["Position"] = {bank->at("X"), bank->at("Y"), bank->at("Z")};
+        record["Money"] = 10000;
+        wrong.document = {{"Characters", Json::array({record})}};
+        wrong.begin();
+        wrong.talk(101);
+        wrong.checkpoint();
+        const auto before = wrong.character();
+        wrong.output.clear();
+        wrong.choose_option(101, 7);
+        check(std::find(wrong.output.begin(), wrong.output.end(), protocol::script("ShowSkillTeacher")) ==
+                  wrong.output.end(),
+              "A forged instructor option cannot open lessons at the bank");
+        for (int operation = 1; operation <= 6; ++operation)
+            wrong.command({"Skill", std::to_string(operation), "SKILL_SHIPBUILDING"});
+        check(wrong.character() == before && wrong.talking == 101,
+              "A nearby non-instructor cannot teach, promote, grant titles or consume points/money");
+        wrong.checkpoint();
+        check(wrong.character() == before, "Rejected lesson also preserves the normal checkpoint state");
+        Player reconnect(data, "tutor-wrong-reconnect");
+        reconnect.document = restart_database(wrong.document);
+        reconnect.begin();
+        check(reconnect.character() == before,
+              "Rejected lesson preserves every character field through SQLite reconnect");
+    }
     Player p(data, "tutor-session");
     auto record = data.character_defaults;
     record["Name"] = "TutorFixture";

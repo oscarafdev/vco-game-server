@@ -9,9 +9,11 @@ x-service: &service
     TZ: America/Argentina/Buenos_Aires
     VCO_GAME_PORT: ${VCO_GAME_PORT:-17301}
     VCO_PUBLIC_ADDRESS: ${VCO_PUBLIC_ADDRESS:-127.0.0.1}
+    VCO_PROTOCOL_DIAGNOSTICS_PATH: /diagnostics
   volumes:
     - ./config:/app/config:ro
     - ./data:/app/data:ro
+    - diagnostics:/diagnostics
   networks: [internal]
 x-zone: &zone
   <<: *service
@@ -22,6 +24,7 @@ x-zone: &zone
     - ./config:/app/config:ro
     - ./data:/app/data:ro
     - ${VCO_RESOURCE_PATH:-../Client/voyage/resource}:/client/resource:ro
+    - diagnostics:/diagnostics
 services:
   storage:
     <<: *service
@@ -31,6 +34,7 @@ services:
       - ./config:/app/config:ro
       - ./data:/app/data:ro
       - state:/state
+      - diagnostics:/diagnostics
   auth:
     <<: *service
     command: ["--role", "auth"]
@@ -59,3 +63,4 @@ networks:
   edge: {}
 volumes:
   state: {}
+  diagnostics: {}

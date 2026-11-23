@@ -1,3 +1,4 @@
+#include "vco/game/bank.hpp"
 #include "vco/game/items.hpp"
 #include "vco/game/player.hpp"
 #include <cmath>
@@ -202,6 +203,8 @@ void Player::tick_second() {
 bool Player::inventory_command(const std::vector<std::string> &w) {
     if (shortcut_command(w))
         return true;
+    if (bank::command(*this, w))
+        return true;
     auto &name = w[0];
     Items items(data, character());
     if (name == "Select" && w.size() == 4) {
@@ -286,35 +289,6 @@ bool Player::inventory_command(const std::vector<std::string> &w) {
             sync_inventory(before);
             dirty = true;
         }
-        return true;
-    }
-    if ((name == "DepositMoney" || name == "EncashMoney") && w.size() == 2) {
-        int amount = integer(w, 1);
-        auto &c = character();
-        int bank = c.value("Bank", 0), money = c.value("Money", 0),
-            cap = data.rules["Economy"].value("SilverCap", 2100000000);
-        if (amount <= 0)
-            return true;
-        if (name == "DepositMoney") {
-            if (amount > money)
-                return true;
-            amount = std::min<std::int64_t>(amount, std::int64_t(cap) - bank);
-            if (amount <= 0)
-                return true;
-            c["Bank"] = bank + amount;
-            c["Money"] = money - amount;
-        } else {
-            if (amount > bank)
-                return true;
-            amount = std::min(amount, cap - money);
-            if (amount <= 0 || amount > bank)
-                return true;
-            c["Bank"] = bank - amount;
-            c["Money"] = money + amount;
-        }
-        set("BankMoney", c["Bank"]);
-        set("Money", c["Money"]);
-        dirty = true;
         return true;
     }
     if (name == "Repair" && w.size() == 4) {

@@ -146,5 +146,7 @@
   "quest.24001.done": "¡Bienvenido a Atenas! Has entregado la carta del capitán y terminado la práctica.",
   "voyage.coastExitRequired": "Navega hasta el borde de las aguas costeras antes de salir a alta mar.",
   "voyage.noHarbour": "No hay un puerto disponible en estas aguas.",
-  "voyage.noSeaArrival": "No hay un punto de llegada navegable disponible para esta ruta."
+  "voyage.noSeaArrival": "No hay un punto de llegada navegable disponible para esta ruta.",
+  "command.permissionDenied": "Este comando requiere permisos de administrador.",
+  "interaction.serviceUnavailable": "Este personaje no ofrece ese servicio."
 }

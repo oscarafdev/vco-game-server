@@ -2,6 +2,8 @@
 #include "vco/game/player.hpp"
 namespace vco::game {
 void Player::open_dye(int target) {
+    if (target != talking || !shipyard_service())
+        return;
     (void)target;
     active_ship();
     fleet_views.dye_scene = scene;
@@ -24,6 +26,8 @@ void Player::open_dye(int target) {
     send(protocol::script("ShowShipDye"));
 }
 void Player::fleet_dye(bool sail, std::string key) {
+    if (!shipyard_service())
+        return;
     active_ship();
     std::replace(key.begin(), key.end(), '\3', ' ');
     key = protocol::trim_text(key);

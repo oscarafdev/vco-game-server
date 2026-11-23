@@ -1,4 +1,5 @@
 #include "vco/game/data.hpp"
+#include "vco/diagnostics/protocol_gaps.hpp"
 #include "vco/services/services.hpp"
 #include "vco/social/guild_service.hpp"
 #include "vco/social/session_handoffs.hpp"
@@ -6,6 +7,7 @@
 namespace vco::services {
 namespace {
 struct Social : Service {
+    diagnostics::ProtocolGaps diagnostics;
     runtime::RpcServer server;
     protocol::Packets packets{"data"};
     std::shared_ptr<vco::social::State> state =
@@ -79,7 +81,7 @@ struct Social : Service {
         server.close();
     }
     Social(asio::io_context &io, const Json &config)
-        : server(io, config["Endpoints"]["social"][1]),
+        : diagnostics(config, "social"), server(io, config["Endpoints"]["social"][1]),
           storage(runtime::connect_service(io, config, "storage")), timer(io) {
         state->emit = [this](const std::string &sid, Json event) { deliver(sid, std::move(event)); };
         guilds = std::make_shared<vco::social::GuildService>(
@@ -188,9 +190,15 @@ struct Social : Service {
             if (connection != coordinators.end() && guilds->handle(sid, command, connection->second, reply))
                 return;
             if (op == "command") {
-                reply(Json{{"ok", state->command(sid, command.at("words").get<std::vector<std::string>>())}});
+                auto words = command.at("words").get<std::vector<std::string>>();
+                const bool handled = state->command(sid, words);
+                if (!handled)
+                    diagnostics.record("command", words.empty() ? "empty" : words.front(),
+                                       "unhandled_or_invalid_arguments", {{"Session", sid}, {"Arguments", words}});
+                reply(Json{{"ok", handled}});
                 return;
             }
+            diagnostics.record("rpc", op, "unhandled", {{"Session", sid}});
             reply(Json{{"ok", false}, {"error", "Unknown social command"}});
         };
         tick();

@@ -7,9 +7,11 @@ bool Player::shipyard_service() {
     if (!p.is_null() && scene == data.prologue["DeckScene"] && talking == data.prologue["Crew"] &&
         p.value("ShipReceived", false))
         return true;
-    for (auto &npc : data.npcs)
-        if (npc["Id"] == talking && !npc["Shop"].is_null() && npc["Shop"].contains("18"))
-            return true;
+    const auto npc = data.npc(talking);
+    if (npc && !npc->at("Shop").is_null() && npc->at("Shop").contains("18"))
+        return true;
+    send(protocol::system_message(
+        data.text("interaction.serviceUnavailable", "This character does not offer that service.")));
     return false;
 }
 bool Player::pay_shipyard(std::int64_t cost) {

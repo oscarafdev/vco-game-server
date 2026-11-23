@@ -14,11 +14,14 @@ void economy_tests() {
     Data data(config);
     auto record = data.character_defaults;
     record["Name"] = "CppNobility";
-    record["Scene"] = 1024002;
+    const auto official = data.npc(108);
+    record["Scene"] = official->at("Scene");
+    record["Position"] = {official->at("X"), official->at("Y"), official->at("Z")};
     record["Money"] = 100000000;
     Player p(data, "economy-fixture");
     p.document = {{"Characters", Json::array({record})}};
     p.begin();
+    p.talk(108);
     p.apply_nobility();
     check(p.character()["Rank"] == 0 && p.character()["Money"] == 100000000,
           "Rank requires source reputation");
@@ -35,7 +38,7 @@ void economy_tests() {
     auto &rules = data.rules["Nobility"];
     std::int64_t balance = 100000000;
     for (int rank = 1; rank <= int(rules["Titles"].size()); ++rank) {
-        p.show_nobility(999);
+        p.show_nobility(108);
         p.apply_nobility();
         auto fourth = std::int64_t(rank) * rank * rank * rank;
         balance -= rules["FeeFactor"].get<int>() * fourth;
@@ -58,6 +61,9 @@ void economy_tests() {
               protocol::latin1(p.character()["Title"]).find('?') == std::string::npos,
           "Native Latin1 title limit preserves accented characters without splitting UTF8");
     auto cap = data.rules["Economy"]["SilverCap"].get<int>();
+    const auto bank = data.npc(101);
+    p.enter_scene(bank->at("Scene"), Vec3{bank->at("X"), bank->at("Y"), bank->at("Z")});
+    p.talk(101);
     p.character()["Bank"] = cap - 5;
     p.character()["Money"] = 100;
     p.inventory_command({"DepositMoney", "20"});

@@ -1,55 +1,82 @@
 #include "vco/game/native_movement.hpp"
+#include "vco/game/client_diagnostics.hpp"
 #include "vco/game/player.hpp"
 #include <cmath>
 #include <sstream>
 namespace vco::game {
+namespace {
+struct InputObservation {
+    const Bytes *&slot;
+    const Bytes *previous;
+    InputObservation(const Bytes *&target, const Bytes &packet) : slot(target), previous(target) {
+        slot = &packet;
+    }
+    ~InputObservation() { slot = previous; }
+};
+} // namespace
 void Player::handle(const Bytes &packet) {
-    protocol::Reader reader(packet);
-    auto id = reader.u16();
-    if (id == 8 && !stall.open) {
-        interact(reader.seek(0x16).u32());
-        return;
-    }
-    if (id == 9) {
-        int target = reader.u32();
-        reader.u32();
-        int option = reader.u16();
-        choose_option(target, option);
-        return;
-    }
-    if (id == 15) {
-        tutorial_scene_loaded();
-        claim_loot();
-        return;
-    }
-    if (id == 0x12) {
-        float x = reader.f32(), z = reader.f32();
-        if (std::isfinite(x) && std::isfinite(z))
-            move_to({{x, z}});
-        return;
-    }
-    if (id == 0x0b || id == 0x10) {
-        exchange_target = id == 0x10 ? reader.seek(0x16).u32() : 0;
-        std::size_t offset = id == 0x10 ? 0x1e : 2;
-        if (packet.size() > offset && packet[offset] == '#') {
-            if (auto points = read_native_movement(std::span(packet).subspan(offset)))
-                move_to(*points);
+    const InputObservation observation(diagnostic_input, packet);
+    try {
+        protocol::Reader reader(packet);
+        auto id = reader.u16();
+        if (id == 8) {
+            if (!stall.open)
+                interact(reader.seek(0x16).u32());
             return;
         }
-        auto text = reader.seek(id == 0x10 ? 0x1e : 2).cstring();
-        std::istringstream input(text);
-        std::vector<std::string> words;
-        for (std::string word; input >> word;)
-            words.push_back(word);
-        if (!words.empty()) {
-            bool known = std::find(data.known_commands.begin(), data.known_commands.end(), words[0]) !=
-                         data.known_commands.end();
-            if (id == 0x0b && !known && !text.starts_with('/')) {
-                if (chat)
-                    chat(text, 0);
-            } else
-                command(words);
+        if (id == 9) {
+            int target = reader.u32();
+            reader.u32();
+            int option = reader.u16();
+            choose_option(target, option);
+            return;
         }
+        if (id == 15) {
+            tutorial_scene_loaded();
+            claim_loot();
+            return;
+        }
+        if (id == 0x12) {
+            float x = reader.f32(), z = reader.f32();
+            if (std::isfinite(x) && std::isfinite(z))
+                move_to({{x, z}});
+            else
+                report_client_gap(*this, "packet", std::to_string(id), "invalid_coordinates");
+            return;
+        }
+        if (id == 0x0b || id == 0x10) {
+            exchange_target = id == 0x10 ? reader.seek(0x16).u32() : 0;
+            std::size_t offset = id == 0x10 ? 0x1e : 2;
+            if (packet.size() > offset && packet[offset] == '#') {
+                if (auto points = read_native_movement(std::span(packet).subspan(offset)))
+                    move_to(*points);
+                else
+                    report_client_gap(*this, "packet", std::to_string(id), "invalid_movement");
+                return;
+            }
+            auto text = reader.seek(id == 0x10 ? 0x1e : 2).cstring();
+            std::istringstream input(text);
+            std::vector<std::string> words;
+            for (std::string word; input >> word;)
+                words.push_back(word);
+            if (!words.empty()) {
+                const bool known = std::any_of(data.known_commands.begin(), data.known_commands.end(),
+                    [&](const Json &entry) { return entry.get_ref<const std::string &>() == words.front(); });
+                if (id == 0x0b && !known && !text.starts_with('/')) {
+                    if (data.config.value("ProtocolDiagnostics", Json::object()).value("CaptureAmbiguousText", true))
+                        report_client_gap(*this, "text", words[0], "routed_as_chat", {{"Text", text}});
+                    if (chat)
+                        chat(text, 0);
+                } else
+                    command(words);
+            }
+            return;
+        }
+        report_client_gap(*this, "packet", std::to_string(id), "unhandled");
+    } catch (const std::exception &) {
+        report_client_gap(*this, "packet", packet.size() >= 2 ? std::to_string(packet[0] | (packet[1] << 8)) : "short",
+                          "processing_error");
+        throw;
     }
 }
 void Player::command(const std::vector<std::string> &words) {
@@ -81,6 +108,7 @@ void Player::command(const std::vector<std::string> &words) {
         return;
     }
     if (name == "PetSkill" && words.size() >= 2) {
+        report_client_gap(*this, "command", name, "unimplemented", {{"Arguments", words}});
         send(protocol::system_message("Your pet has not learned any skills."));
         return;
     }
@@ -197,6 +225,6 @@ void Player::command(const std::vector<std::string> &words) {
         send(protocol::script("LogoutCancel"));
         return;
     }
-    log("zone", "Pending command: " + name);
+    report_client_gap(*this, "command", name, "unhandled", {{"Arguments", words}});
 }
 } // namespace vco::game

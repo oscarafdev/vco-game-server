@@ -5,6 +5,11 @@
 namespace vco::game {
 bool Player::debug_command(const std::vector<std::string> &words) {
     auto &name = words[0];
+    if (CommandPermissions::privileged(name) && !data.command_permissions.allows(account)) {
+        send(protocol::system_message(
+            data.text("command.permissionDenied", "This command requires administrator permission.")));
+        return true;
+    }
     if ((name == "/go" || name == "/ship") && words.size() == 2) {
         int destination = std::stoi(words[1]);
         if (!data.scene(destination).exists) {

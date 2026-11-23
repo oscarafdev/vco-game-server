@@ -22,6 +22,8 @@ bool Player::may_command(const Json &type) {
     return false;
 }
 void Player::ship_market() {
+    if (!shipyard_service())
+        return;
     if (shop.contains("22"))
         return;
     active_ship();
@@ -55,6 +57,8 @@ void Player::ship_market() {
     }
 }
 void Player::buy_ship(int index, bool flagship, std::string name) {
+    if (!shipyard_service())
+        return;
     active_ship();
     if (!shop.contains("22") || index < 1 || index > int(fleet_views.market.size())) {
         send(protocol::system_message("Ask a shipwright to show you the ships for sale first."));
@@ -97,6 +101,8 @@ void Player::buy_ship(int index, bool flagship, std::string name) {
         open_dock();
 }
 void Player::open_dock() {
+    if (!shipyard_service())
+        return;
     active_ship();
     if (fleet_views.dock_open)
         send(protocol::Writer(0x1d).u8(19).data);
@@ -170,6 +176,8 @@ void Player::switch_ship(int index) {
     dirty = true;
 }
 void Player::change_ship(int index) {
+    if (!shipyard_service())
+        return;
     if (!fleet_views.dock_open || index < 1 || index > int(fleet_views.dock.size())) {
         send(protocol::system_message("Visit the dock at a shipyard to change ships."));
         return;

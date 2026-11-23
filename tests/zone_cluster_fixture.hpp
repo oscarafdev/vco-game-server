@@ -9,8 +9,9 @@ struct ZoneClusterFixture : RpcFixture {
     unsigned short storage_port = port(), social_port = port(), west_port = port(), east_port = port();
     vco::services::ServiceLifetime storage, social, west, east;
     std::shared_ptr<vco::runtime::RpcClient> db;
-    ZoneClusterFixture() {
+    explicit ZoneClusterFixture(vco::Json permissions = {{"DevelopmentMode", true}}) {
         using vco::Json;
+        config["CommandPermissions"] = std::move(permissions);
         config["DatabasePath"] = database.path.string();
         config["Endpoints"] = {{"storage", Json::array({"127.0.0.1", storage_port})},
                                {"social", Json::array({"127.0.0.1", social_port})},

@@ -1,4 +1,7 @@
+#include "vco/game/character_appearance.hpp"
 #include "vco/protocol/packets.hpp"
+#include "vco/diagnostics/protocol_gaps.hpp"
+#include "vco/security/login_verifier.hpp"
 #include "vco/services/services.hpp"
 namespace vco::services {
 namespace {
@@ -7,6 +10,7 @@ struct Login {
     Json document = {{"Characters", Json::array()}};
     std::int64_t revision = 0;
     bool entered = false;
+    bool checking = false;
 };
 Json packets(std::vector<Bytes> list) {
     Json result = {{"ok", true}, {"packets", Json::array()}};
@@ -15,20 +19,25 @@ Json packets(std::vector<Bytes> list) {
     return result;
 }
 struct Auth : Service {
+    diagnostics::ProtocolGaps diagnostics;
     runtime::RpcServer server;
     asio::steady_timer timer;
     std::shared_ptr<runtime::RpcClient> storage;
+    std::unique_ptr<security::LoginVerifier> verifier;
+    std::shared_ptr<int> lifetime = std::make_shared<int>(0);
     Json config, creation, catalog, prologue;
     std::unordered_map<std::string, std::shared_ptr<Login>> sessions;
     std::unordered_map<std::string, std::weak_ptr<runtime::Peer>> owners;
     ~Auth() override {
+        lifetime.reset();
         timer.cancel();
         server.handler = {};
         server.close();
     }
     Auth(asio::io_context &io, const Json &settings)
-        : server(io, settings["Endpoints"]["auth"][1]), timer(io),
-          storage(runtime::connect_service(io, settings, "storage")), config(settings),
+        : diagnostics(settings, "auth"), server(io, settings["Endpoints"]["auth"][1]), timer(io),
+          storage(runtime::connect_service(io, settings, "storage")),
+          verifier(std::make_unique<security::LoginVerifier>(io, settings, storage)), config(settings),
           creation(read_json("data/game/creation.json")), catalog(read_json("data/game/itemprops.json")),
           prologue(read_json("data/contracts/prologue.json")) {
         server.handler = [this](Json request, runtime::Reply reply, std::shared_ptr<runtime::Peer> peer) {
@@ -92,6 +101,8 @@ struct Auth : Service {
             if (--*remaining == 0)
                 complete();
         };
+        ++*remaining;
+        verifier->shutdown([done] { done(Json::object()); });
         for (auto &[sid, login] : sessions)
             if (!login->account.empty()) {
                 ++*remaining;
@@ -127,7 +138,7 @@ struct Auth : Service {
                              }
                              login->revision = result["revision"];
                              reply(
-                                 packets({protocol::character_list(login->document["Characters"], catalog)}));
+                                 packets({protocol::character_list(login->document["Characters"], catalog, creation)}));
                          });
     }
     void handle(Json request, runtime::Reply reply) {
@@ -150,157 +161,196 @@ struct Auth : Service {
             slot = std::make_shared<Login>();
         auto login = slot;
         auto packet = bytes(request.at("body"));
-        protocol::Reader reader(packet);
-        auto id = reader.u16();
-        // The beta sends Hello and other control packets before any credentials.
-        // They are silent in the reference router and must not become login refusals.
-        if (id == 6 || id == 0x0a || id == 0x13 || id == 1) {
-            reply(packets({}));
-            return;
-        }
-        if (id == 7) {
-            reply(packets({protocol::verify_picture()}));
-            return;
-        }
-        if (id == 0) {
-            if (!login->account.empty()) {
-                reply(packets({protocol::character_list(login->document["Characters"], catalog)}));
+        try {
+            protocol::Reader reader(packet);
+            auto id = reader.u16();
+            const bool supported = id <= 7 || id == 0x0a || id == 0x13;
+            if (!supported)
+                diagnostics.record("packet", std::to_string(id), "unhandled", {{"Session", sid}}, packet);
+            // The beta sends Hello and other control packets before any credentials.
+            // They are silent in the reference router and must not become login refusals.
+            if (id == 6 || id == 0x0a || id == 0x13 || id == 1) {
+                reply(packets({}));
                 return;
             }
-            auto name = protocol::decode_identity(packet);
-            if (name.empty()) {
+            if (id == 7) {
+                reply(packets({protocol::verify_picture()}));
+                return;
+            }
+            if (id == 0) {
+                if (login->checking) {
+                    reply(packets({protocol::Writer(0).u8(25).data}));
+                    return;
+                }
+                if (!login->account.empty()) {
+                    reply(packets({protocol::character_list(login->document["Characters"], catalog, creation)}));
+                    return;
+                }
+                auto name = protocol::decode_identity(packet);
+                if (name.empty()) {
+                    reply(packets({protocol::Writer(0).u8(1).data}));
+                    return;
+                }
+                auto account = "login:" + name;
+                login->checking = true;
+                auto weak = std::weak_ptr<int>(lifetime);
+                verifier->verify(account, packet, [this, weak, sid, login, account, reply](Json verified) {
+                    if (weak.expired()) {
+                        reply({{"ok", false}});
+                        return;
+                    }
+                    if (!current(sid, login) || !verified.value("ok", false)) {
+                        login->checking = false;
+                        reply(packets({protocol::Writer(0).u8(verified.value("code", 1)).data}));
+                        return;
+                    }
+                    storage->request(
+                        {{"op", "claimLogin"},
+                         {"account", account},
+                         {"owner", sid},
+                         {"credentialRevision", verified.at("credentialRevision")}},
+                        [this, weak, sid, login, account, reply](Json claimed) {
+                            if (weak.expired()) {
+                                reply({{"ok", false}});
+                                return;
+                            }
+                            if (!claimed.value("ok", false)) {
+                                login->checking = false;
+                                reply(packets({protocol::Writer(0)
+                                                   .u8(claimed.value("reauthenticate", false) ? 1 : 8)
+                                                   .data}));
+                                return;
+                            }
+                            if (!current(sid, login)) {
+                                release(sid, account);
+                                reply({{"ok", false}});
+                                return;
+                            }
+                            login->account = account;
+                            storage->request({{"op", "resolveLogin"},
+                                              {"account", account},
+                                              {"name", account.substr(6)},
+                                              {"owner", sid},
+                                              {"aliases", config.value("LegacyAccountAliases", Json::object())},
+                                              {"characterLimit", 2},
+                                              {"commandId", sid + ":legacy-login"}},
+                                             [this, weak, sid, login, account, reply](Json result) {
+                                                 if (weak.expired()) {
+                                                     reply({{"ok", false}});
+                                                     return;
+                                                 }
+                                                 login->checking = false;
+                                                 if (!current(sid, login) || !result.value("ok", false)) {
+                                                     release(sid, account);
+                                                     login->account.clear();
+                                                     reply(packets({protocol::Writer(0).u8(18).data}));
+                                                     return;
+                                                 }
+                                                 login->account = account;
+                                                 login->document = result["document"];
+                                                 login->revision = result["revision"];
+                                                 reply(packets({protocol::character_list(
+                                                     login->document["Characters"], catalog, creation)}));
+                                             });
+                        });
+                });
+                return;
+            }
+            if (id == 5) {
+                reply(packets({protocol::create_info(creation)}));
+                return;
+            }
+            if (login->account.empty() || login->checking) {
                 reply(packets({protocol::Writer(0).u8(1).data}));
                 return;
             }
-            auto account = "login:" + name;
-            storage->request({{"op", "claim"}, {"account", account}, {"owner", sid}},
-                             [this, sid, login, account, reply = std::move(reply)](Json claimed) {
-                                 if (!claimed.value("ok", false)) {
-                                     reply(packets({protocol::Writer(0).u8(8).data}));
-                                     return;
-                                 }
-                                 if (!current(sid, login)) {
-                                     release(sid, account);
-                                     reply({{"ok", false}});
-                                     return;
-                                 }
-                                 login->account = account;
-                                 storage->request(
-                                     {{"op", "resolveLogin"},
-                                      {"account", account},
-                                      {"name", account.substr(6)},
-                                      {"owner", sid},
-                                      {"aliases", config.value("LegacyAccountAliases", Json::object())},
-                                      {"characterLimit", 2},
-                                      {"commandId", sid + ":legacy-login"}},
-                                     [this, sid, login, account, reply](Json result) {
-                                         if (!current(sid, login) || !result.value("ok", false)) {
-                                             release(sid, account);
-                                             login->account.clear();
-                                             reply(packets({protocol::Writer(0).u8(18).data}));
-                                             return;
-                                         }
-                                         login->account = account;
-                                         login->document = result["document"];
-                                         login->revision = result["revision"];
-                                         reply(packets({protocol::character_list(
-                                             login->document["Characters"], catalog)}));
-                                     });
-                             });
-            return;
-        }
-        if (id == 5) {
-            reply(packets({protocol::create_info(creation)}));
-            return;
-        }
-        if (login->account.empty()) {
-            reply(packets({protocol::Writer(0).u8(1).data}));
-            return;
-        }
-        if (id == 2) {
-            int index = reader.seek(0x32).u8();
-            if (index >= int(login->document["Characters"].size())) {
-                reply(packets({protocol::Writer(0).u8(18).data}));
-                return;
-            }
-            login->entered = true;
-            reply({{"ok", true},
-                   {"enter",
-                    {{"account", login->account},
-                     {"slot", index},
-                     {"scene", login->document["Characters"][index].value("Scene", 0)}}}});
-            return;
-        }
-        if (id == 3 && !login->entered) {
-            auto name = reader.seek(2).fixed(32);
-            auto choices = reader.take(6);
-            int count = reader.u8();
-            Json skills = Json::array();
-            for (int i = 0; i < count; ++i) {
-                int skill = reader.u8(), level = reader.u8();
-                skills.push_back({{"Id", skill}, {"Level", level}});
-            }
-            bool valid = !name.empty() && name.size() <= 16 &&
-                         std::all_of(name.begin(), name.end(), [](unsigned char c) {
-                             return (std::isalnum(c) && c < 128) || c == '_';
-                         });
-            if (!valid || login->document["Characters"].size() >= 2) {
-                reply(packets({protocol::Writer(0).u8(valid ? 18 : 9).data}));
-                return;
-            }
-            auto pick = [&](const char *table, int index) -> Json {
-                return creation[table][index < int(creation[table].size()) ? index : 0];
-            };
-            auto role = pick("Roles", choices[1]);
-            auto face = pick("Faces", choices[2]);
-            auto body = creation["Bodies"][0];
-            for (auto &candidate : creation["Bodies"])
-                if (candidate["Sex"] == role["Sex"]) {
-                    body = candidate;
-                    break;
+            if (id == 2) {
+                int index = reader.seek(0x32).u8();
+                if (index >= int(login->document["Characters"].size())) {
+                    reply(packets({protocol::Writer(0).u8(18).data}));
+                    return;
                 }
-            Json character = {
-                {"Name", name},
-                {"Role", role["Id"]},
-                {"Face", face["Id"]},
-                {"Body", body["Id"]},
-                {"Hair", choices[3]},
-                {"HairColor", choices[4]},
-                {"City", creation["Cities"][choices[5] < creation["Cities"].size() ? choices[5] : 0]},
-                {"Skills", skills},
-                {"Money", -1},
-                {"Sailors", 10}};
-            if (prologue.value("Enabled", false)) {
-                character["Prologue"] = {{"Step", "Captain"},
-                                         {"ShipReceived", false},
-                                         {"CannonsReceived", false},
-                                         {"AmmunitionPurchased", false}};
-                character["Scene"] = prologue["DeckScene"];
-                character["Position"] = prologue["DeckSpawn"];
-                character["Money"] = 0;
-                character["Sailors"] = 0;
-                character["CannonsLeft"] = 0;
-                character["CannonsRight"] = 0;
-                character["Ammunition"] = Json::object();
-            }
-            login->document["Characters"].push_back(character);
-            commit(sid, login, "character-created", std::move(reply));
-            return;
-        }
-        if (id == 4 && !login->entered) {
-            auto name = reader.seek(2).fixed(32);
-            auto &characters = login->document["Characters"];
-            auto it = std::find_if(characters.begin(), characters.end(),
-                                   [&](auto &c) { return c["Name"] == name; });
-            if (it == characters.end()) {
-                reply(packets({protocol::Writer(0).u8(18).data}));
+                login->entered = true;
+                reply({{"ok", true},
+                       {"enter",
+                        {{"account", login->account},
+                         {"slot", index},
+                         {"scene", login->document["Characters"][index].value("Scene", 0)}}}});
                 return;
             }
-            characters.erase(it);
-            commit(sid, login, "character-deleted", std::move(reply));
-            return;
+            if (id == 3 && !login->entered) {
+                auto name = reader.seek(2).fixed(32);
+                auto choices = reader.take(6);
+                int count = reader.u8();
+                Json skills = Json::array();
+                for (int i = 0; i < count; ++i) {
+                    int skill = reader.u8(), level = reader.u8();
+                    skills.push_back({{"Id", skill}, {"Level", level}});
+                }
+                bool valid = !name.empty() && name.size() <= 16 &&
+                             std::all_of(name.begin(), name.end(), [](unsigned char c) {
+                                 return (std::isalnum(c) && c < 128) || c == '_';
+                             });
+                if (!valid || login->document["Characters"].size() >= 2) {
+                    reply(packets({protocol::Writer(0).u8(valid ? 18 : 9).data}));
+                    return;
+                }
+                auto pick = [&](const char *table, int index) -> Json {
+                    return creation[table][index < int(creation[table].size()) ? index : 0];
+                };
+                auto role = pick("Roles", choices[1]);
+                auto face = pick("Faces", choices[2]);
+                auto body = creation["Bodies"][0];
+                Json character = {
+                    {"Name", name},
+                    {"Role", role["Id"]},
+                    {"Face", face["Id"]},
+                    {"Body", body["Id"]},
+                    {"Hair", choices[3]},
+                    {"HairColor", choices[4]},
+                    {"City", pick("Cities", choices[5]).at("Id")},
+                    {"Skills", skills},
+                    {"Money", -1},
+                    {"Sailors", 10}};
+                game::normalize_character_appearance(character, creation);
+                if (prologue.value("Enabled", false)) {
+                    character["Prologue"] = {{"Step", "Captain"},
+                                             {"ShipReceived", false},
+                                             {"CannonsReceived", false},
+                                             {"AmmunitionPurchased", false}};
+                    character["Scene"] = prologue["DeckScene"];
+                    character["Position"] = prologue["DeckSpawn"];
+                    character["Money"] = 0;
+                    character["Sailors"] = 0;
+                    character["CannonsLeft"] = 0;
+                    character["CannonsRight"] = 0;
+                    character["Ammunition"] = Json::object();
+                }
+                login->document["Characters"].push_back(character);
+                commit(sid, login, "character-created", std::move(reply));
+                return;
+            }
+            if (id == 4 && !login->entered) {
+                auto name = reader.seek(2).fixed(32);
+                auto &characters = login->document["Characters"];
+                auto it = std::find_if(characters.begin(), characters.end(),
+                                       [&](auto &c) { return c["Name"] == name; });
+                if (it == characters.end()) {
+                    reply(packets({protocol::Writer(0).u8(18).data}));
+                    return;
+                }
+                characters.erase(it);
+                commit(sid, login, "character-deleted", std::move(reply));
+                return;
+            }
+            reply(packets({}));
+        } catch (const std::exception &) {
+            const auto opcode = packet.size() >= 2 ? packet[0] | (packet[1] << 8) : -1;
+            diagnostics.record("packet", std::to_string(opcode), "processing_error",
+                               {{"Session", sid}, {"PacketBytes", packet.size()}, {"CredentialBodyOmitted", opcode == 0}},
+                               opcode == 0 ? std::span<const std::uint8_t>{} : std::span(packet));
+            throw;
         }
-        reply(packets({}));
     }
 };
 } // namespace

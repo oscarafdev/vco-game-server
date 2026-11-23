@@ -1,3 +1,4 @@
+#include "vco/game/character_appearance.hpp"
 #include "vco/protocol/packets.hpp"
 #include <algorithm>
 #include <iomanip>
@@ -166,7 +167,7 @@ Bytes server_list(const Json &c) {
         .u32(c["GamePort"])
         .data;
 }
-Bytes character_list(const Json &characters, const Json &catalog) {
+Bytes character_list(const Json &characters, const Json &catalog, const Json &creation) {
     Bytes out(0x43 + 40 + 92, 0);
     auto write = [&](std::size_t offset, std::uint32_t v) {
         for (int j = 0; j < 4; ++j)
@@ -176,7 +177,8 @@ Bytes character_list(const Json &characters, const Json &catalog) {
     write(2, 0xffffffff);
     write(6, 2145830400);
     for (std::size_t i = 0; i < std::min<std::size_t>(characters.size(), 2); ++i) {
-        auto &c = characters[i];
+        auto c = characters[i];
+        game::normalize_character_appearance(c, creation);
         auto name = latin1(c.value("Name", std::string("Player")));
         auto start = i * 92;
         std::copy_n(name.begin(), std::min<std::size_t>(name.size(), 31), out.begin() + start + 15);
@@ -187,7 +189,7 @@ Bytes character_list(const Json &characters, const Json &catalog) {
                 if (!catalog.contains(key))
                     continue;
                 auto &p = catalog[key];
-                int model = p.value(body / 1000 == 3402 ? "WearModelF" : "WearModel", 0);
+                int model = p.value(game::female_character(c) ? "WearModelF" : "WearModel", 0);
                 if (!model)
                     continue;
                 auto prop = p.value("WearProp", std::string{});
@@ -221,8 +223,9 @@ Bytes create_info(const Json &c) {
             w.u32(item["Id"]).u32(item["Sex"]);
     for (std::size_t i = 0; i < c["Skills"].size(); ++i)
         w.u32(i).u32(0);
-    for (auto &city : c["Cities"])
-        w.u32(city).u32(0);
+    // Login.dll reads the second word's low byte as a key in native city.ini.
+    for (const auto &city : c["Cities"])
+        w.u32(city.at("Id")).u32(city.at("DescriptionKey"));
     return w.data;
 }
 Bytes script(const std::string &text, int object, int second) {

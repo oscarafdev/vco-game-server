@@ -1,3 +1,4 @@
+#include "vco/protocol/beta_cipher.hpp"
 #include "vco/protocol/packets.hpp"
 #include <array>
 #include <cctype>
@@ -9,7 +10,7 @@ constexpr std::array<std::uint8_t, 16> keys{0x66, 0xf9, 0x28, 0xe8, 0xa1, 0,    
                                             0x29, 0xa0, 0x1f, 0x8d, 0xef, 0x45, 0x89, 0x19};
 constexpr std::array<std::uint32_t, 8> mask{0xf8ebd0a7, 0xc4badc9c, 0xa84fd0a2, 0x74cf24b7,
                                             0x26e24c92, 0x38efda09, 0xc3b2d047, 0x28efd49c};
-void des(Bytes &input, int key, bool encrypt) {
+void des(Bytes &input, const std::array<std::uint8_t, 16> &keys, int key, bool encrypt) {
     static auto default_provider = OSSL_PROVIDER_load(nullptr, "default");
     static auto provider = OSSL_PROVIDER_load(nullptr, "legacy");
     if (!provider || !default_provider)
@@ -47,11 +48,7 @@ bool valid(const std::string &name) {
 }
 std::string decode_field(std::span<const std::uint8_t> field) {
     Bytes clear(field.begin(), field.end());
-    des(clear, 0, false);
-    swap_middle(clear);
-    des(clear, 8, true);
-    swap_middle(clear);
-    des(clear, 0, false);
+    detail::beta_cipher(clear, keys, true);
     xor_mask(clear);
     auto end = std::find(clear.begin(), clear.end(), 0);
     if (end == clear.end())
@@ -59,6 +56,15 @@ std::string decode_field(std::span<const std::uint8_t> field) {
     return normalize_identity(std::string(clear.begin(), end));
 }
 } // namespace
+void detail::beta_cipher(Bytes &field, const std::array<std::uint8_t, 16> &field_keys, bool decrypt) {
+    if (field.empty() || field.size() % 16 != 0)
+        throw std::invalid_argument("Beta encrypted field must contain complete 16-byte blocks");
+    des(field, field_keys, 0, !decrypt);
+    swap_middle(field);
+    des(field, field_keys, 8, decrypt);
+    swap_middle(field);
+    des(field, field_keys, 0, !decrypt);
+}
 std::string normalize_identity(const std::string &name) {
     if (!valid(name))
         return {};
@@ -99,11 +105,7 @@ Bytes encode_identity(const std::string &name) {
     Bytes field(32, 0);
     std::copy(name.begin(), name.end(), field.begin());
     xor_mask(field);
-    des(field, 0, true);
-    swap_middle(field);
-    des(field, 8, false);
-    swap_middle(field);
-    des(field, 0, true);
+    detail::beta_cipher(field, keys, false);
     return field;
 }
 } // namespace vco::protocol

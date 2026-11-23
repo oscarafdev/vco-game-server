@@ -1,15 +1,11 @@
+#include "vco/game/bank.hpp"
 #include "vco/game/native_dialogue_resources.hpp"
+#include "vco/game/client_diagnostics.hpp"
 #include "vco/game/player.hpp"
 #include "vco/game/world.hpp"
 #include <cmath>
 namespace vco::game {
 namespace {
-const Json *npc(Data &data, int id) {
-    for (auto &entry : data.npcs)
-        if (entry["Id"] == id)
-            return &entry;
-    return nullptr;
-}
 int action(const std::string &key) {
     static const std::map<std::string, int> codes{{"Trade", 1},
                                                   {"Bank", 2},
@@ -29,6 +25,19 @@ int action(const std::string &key) {
                                                   {"Guild", 200}};
     return codes.contains(key) ? codes.at(key) : 0;
 }
+std::string option_service(int option) {
+    switch (option) {
+    case 5: case 6: option = 2; break;
+    case 90: case 91: option = 9; break;
+    case 13: option = 12; break;
+    case 15: option = 14; break;
+    }
+    for (const auto *service : {"Trade", "Bank", "Sail", "SkillTutor", "Pet", "Mail", "Collect",
+                                "Warehouse", "Nobility"})
+        if (action(service) == option)
+            return service;
+    return {};
+}
 float squared(Point a, Point b) {
     return (a.x - b.x) * (a.x - b.x) + (a.z - b.z) * (a.z - b.z);
 }
@@ -46,7 +55,7 @@ void Player::close_menu() {
     shop.clear();
 }
 bool Player::service_range() {
-    auto definition = npc(data, talking);
+    auto definition = data.npc(talking);
     if (definition && !sea && (*definition)["Scene"] == scene) {
         auto at = motion.now();
         float radius = data.rules["Combat"].value("NpcReach", 3.f);
@@ -57,6 +66,22 @@ bool Player::service_range() {
     send(protocol::system_message(
         data.text("interaction.tooFar", "Move closer to the character to use their services.")));
     return false;
+}
+const Json *Player::require_npc_service(const std::string &action) {
+    if (!service_range())
+        return nullptr;
+    const auto definition = data.npc(talking);
+    // Prologue merchants expose their stock through scripted dialogue, without Options rows.
+    if (definition && action == "Trade" && definition->contains("Shop") &&
+        definition->at("Shop").is_object() && !definition->at("Shop").empty())
+        return definition;
+    if (definition)
+        for (const auto &option : definition->at("Options"))
+            if (option.at("Action") == action)
+                return definition;
+    send(protocol::system_message(
+        data.text("interaction.serviceUnavailable", "This character does not offer that service.")));
+    return nullptr;
 }
 void Player::interact(int target) {
     selected_player = 0;
@@ -88,7 +113,7 @@ void Player::interact(int target) {
             open_booth(player);
         return;
     }
-    auto definition = npc(data, target);
+    auto definition = data.npc(target);
     if (!definition || sea || properties.value("HP", 0) <= 0 || (*definition)["Scene"] != scene)
         return;
     cancel_interaction();
@@ -107,7 +132,7 @@ void Player::tick_interaction() {
     }
     if (!pending_talk)
         return;
-    auto definition = npc(data, pending_talk);
+    auto definition = data.npc(pending_talk);
     if (!definition || sea || properties.value("HP", 0) <= 0 || (*definition)["Scene"] != scene) {
         pending_talk = 0;
         return;
@@ -143,7 +168,7 @@ void Player::talk(int target) {
     talk_quests(target);
     if (prologue_talk(target))
         return;
-    auto definition = npc(data, target);
+    auto definition = data.npc(target);
     if (!definition)
         return;
     auto &n = *definition;
@@ -202,8 +227,11 @@ void Player::choose_option(int target, int option) {
         accept_quest(target, data.quests[option - 100]["Id"]);
         return;
     }
-    auto definition = npc(data, target);
+    auto definition = data.npc(target);
     if (!definition)
+        return;
+    const auto service = option_service(option);
+    if (!service.empty() && !require_npc_service(service))
         return;
     switch (option) {
     case 4:
@@ -226,21 +254,9 @@ void Player::choose_option(int target, int option) {
         }
         return;
     case 2:
-        send(protocol::dialogue(
-            target, Json::array({Json::array({0, 0,
-                                              "You have " + std::to_string(character().value("Bank", 0)) +
-                                                  " gold in the bank and carry " +
-                                                  std::to_string(character().value("Money", 0)) + "."}),
-                                 Json::array({2, 5, "Deposit 100"}), Json::array({2, 6, "Withdraw 100"}),
-                                 Json::array({2, 3, "Goodbye"})})));
-        return;
     case 5:
-        inventory_command({"DepositMoney", "100"});
-        choose_option(target, 2);
-        return;
     case 6:
-        inventory_command({"EncashMoney", "100"});
-        choose_option(target, 2);
+        bank::open(*this);
         return;
     case 7:
         open_tutor();
@@ -276,7 +292,7 @@ void Player::choose_option(int target, int option) {
         show_nobility(target);
         return;
     default:
-        log("zone", "Pending NPC service " + std::to_string(option));
+        report_client_gap(*this, "npc_option", std::to_string(option), "unhandled", {{"Npc", target}});
         return;
     }
 }

@@ -1,4 +1,6 @@
 #pragma once
+#include "vco/diagnostics/protocol_gaps.hpp"
+#include "vco/game/command_permissions.hpp"
 #include "vco/game/resource_stock.hpp"
 #include "vco/protocol/packets.hpp"
 #include <optional>
@@ -26,6 +28,8 @@ class Data {
     std::unordered_map<int, std::shared_ptr<Navigation>> navigation_;
 
   public:
+    diagnostics::ProtocolGaps diagnostics;
+    const CommandPermissions command_permissions;
     Json config, creation, items, catalog, rules, npcs, monsters, quests, resources, recipes, prologue, links;
     Json character_defaults, unique_skills, tutorial_rules, trade_rules, pet_rules;
     Json stall_rules;
@@ -43,6 +47,7 @@ class Data {
     int action(const std::string &code, int fallback = 0) const;
     protocol::Packets packets;
     explicit Data(const Json &settings);
+    const Json *npc(int id) const;
     const Scene &scene(int id);
     std::shared_ptr<Navigation> navigation(int id);
     Json item_properties(const Json &item, int slot, std::optional<int> cost = {}) const;

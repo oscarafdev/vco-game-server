@@ -7,7 +7,7 @@ bool has(const Json &list, const std::string &value) {
 }
 } // namespace
 void Player::open_tutor() {
-    if (!service_range())
+    if (!require_npc_service("SkillTutor"))
         return;
     send(protocol::script("CloseMenu"));
     tutor_lists();
@@ -64,7 +64,8 @@ void Player::tutor_lists() {
         send(protocol::script(message));
 }
 void Player::tutor(int kind, const std::string &name) {
-    if (!service_range())
+    const auto instructor = require_npc_service("SkillTutor");
+    if (!instructor)
         return;
     auto &c = character();
     auto &rules = data.rules["Skills"];
@@ -142,10 +143,7 @@ void Player::tutor(int kind, const std::string &name) {
             }
         if (!definition || data.skill(c, (*definition)["Skill"]) <= 0)
             return;
-        int next = unique(name) + 1, tutor_cap = rules["StuntLevelMax"];
-        for (auto &npc : data.npcs)
-            if (npc["Id"] == talking)
-                tutor_cap = npc["StuntCap"];
+        int next = unique(name) + 1, tutor_cap = instructor->at("StuntCap");
         bool ultimate = has(data.skill_profiles["UltimateStunts"], name),
              late = has(data.skill_profiles["LateStunts"], name);
         int maximum = rules[ultimate ? "UltimateStuntLevelMax" : "StuntLevelMax"],

@@ -46,7 +46,7 @@ void protocol_parity() {
         else if (operation == "create-info")
             actual = create_info(creation);
         else if (operation == "characters")
-            actual = character_list(args, catalog);
+            actual = character_list(args, catalog, creation);
         else if (operation == "properties")
             actual = packets.properties(1, args);
         else if (operation == "own-properties")
@@ -135,8 +135,8 @@ void protocol_parity() {
             encoded += hex[value & 15];
         }
         if (encoded != fixture["hex"])
-            throw std::runtime_error("C# packet parity mismatch: " + operation + " " + args.dump());
+            throw std::runtime_error("Protocol reference mismatch: " + operation + " " + args.dump());
     }
     std::cout << "PASS " << fixtures.size()
-              << " packet fixtures compared byte-for-byte with the C# reference\n";
+              << " protocol reference fixtures (including native appearance corrections)\n";
 }

@@ -6,6 +6,9 @@
   "ResourcePath": "../Client/voyage/resource",
   "DatabasePath": "runtime/vconline.sqlite",
   "TickMilliseconds": 50,
+  "ProtocolDiagnostics": {"Enabled": true, "Directory": "logs/protocol", "SampleBytes": 512, "QueueLimit": 4096, "MaxIssues": 4096, "MaxLogBytes": 8388608},
+  "Authentication": {"Mode": "password"},
+  "CommandPermissions": {"DevelopmentMode": false, "Administrators": []},
   "World": {
     "StartScene": 1024002,
     "StartX": 45.4,

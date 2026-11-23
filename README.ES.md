@@ -38,7 +38,18 @@ desc=VCOnline
 
 En Windows, `./scripts/Play.ps1` abre el cliente de esa estructura, configura temporalmente esta dirección y restaura `login.ini` al salir. Iniciar primero el servidor. También se puede ejecutar `Core.exe` con el argumento literal `$` desde su carpeta de instalación.
 
-El login actual es **exclusivamente de desarrollo local**: resuelve automáticamente los nombres de cuenta válidos, no verifica contraseñas y utiliza una imagen/código de identificación de prueba (se puede ingresar `0000`). No utilizar credenciales reales.
+La verificación de contraseña está habilitada por defecto (`Authentication.Mode: "password"`). Registrar las cuentas con la herramienta local de administración antes de conectar; los intentos fallidos no registran cuentas ni muestran personajes. La imagen/código de identificación sigue siendo de desarrollo (`0000`). El protocolo beta conserva su cifrado de clave fija y credencial MD5 del cliente; no ofrece seguridad de transporte moderna.
+
+Los comandos de desarrollo se rechazan por defecto. Configurar los permisos de zona en `CommandPermissions` del JSON activo y reiniciar las zonas:
+
+```json
+"CommandPermissions": {
+  "DevelopmentMode": false,
+  "Administrators": ["tu_cuenta_admin"]
+}
+```
+
+`Administrators` contiene nombres de cuenta, no de personaje. `DevelopmentMode: true` habilita explícitamente las herramientas para todas las cuentas y debe limitarse a pruebas privadas. Esta política autoriza comandos por separado de la autenticación con contraseña.
 
 ## Ejecutar con Docker
 
@@ -50,8 +61,20 @@ cd vco-game-server
 cp config/server.example.json config/server.json
 docker compose up -d --build --wait
 docker compose ps
+docker compose exec storage vco-account create tu_cuenta
 docker compose logs --tail 50 zone zone-east
 ```
+
+Los diagnósticos de protocolo están habilitados por defecto. Se registran automáticamente paquetes, comandos y opciones de NPC desconocidos, manejadores marcados como incompletos, errores de procesamiento y fallos de RPC del gateway. Para consultarlos desde el equipo anfitrión (Python 3, sin instalar paquetes):
+
+```shell
+python scripts/protocol_report.py --docker
+python scripts/protocol_report.py --docker --reason unhandled --reason unimplemented --json
+```
+
+Docker conserva archivos `*.catalog.json` y `*.events.jsonl` con rotación por servicio en el volumen persistente `diagnostics`, montado en `/diagnostics`. Los catálogos mantienen contadores al reiniciar, primera/última aparición, contexto de sesión/escena/NPC, argumentos y muestras binarias limitadas. La escritura es asíncrona; esperar unos dos segundos para ver cambios. El historial toma muestras en las apariciones 1, 2, 4, 8, etc.; el catálogo cuenta cada aparición admitida. Los desbordamientos de cola/categorías y errores de archivo se indican expresamente. Es una lista de investigación observada, no un inventario completo de funcionalidades faltantes. Las acciones silenciosas o asíncronas válidas no se consideran respuestas faltantes. El texto ausente del registro beta de comandos se anota aparte como `routed_as_chat`, ya que el paquete `0x0B` también transporta chat normal.
+
+Sin Docker, usar `python scripts/protocol_report.py --directory logs/protocol`. Configurar `ProtocolDiagnostics.Enabled`, `Directory`, `SampleBytes` (512 por defecto, máximo 4096), `CaptureAmbiguousText` (true por defecto), `QueueLimit`, `MaxIssues` y `MaxLogBytes` en la configuración activa. `VCO_PROTOCOL_DIAGNOSTICS_PATH` reemplaza el directorio. Las muestras pueden contener entradas de prueba; excluir los diagnósticos de Git y eliminar su volumen únicamente cuando ya no haga falta la evidencia.
 
 En PowerShell se puede reemplazar `cp` por `Copy-Item`. La imagen compila el ejecutable y ejecuta las pruebas independientes de recursos originales. Para agregar las pruebas sobre geometría original del cliente:
 
@@ -128,6 +151,8 @@ VCO_RESOURCE_PATH="$(realpath ../Client/voyage/resource)" \
   ctest --test-dir build --output-on-failure
 cp config/server.local.example.json config/server.local.json
 mkdir -p runtime
+# Configurar ResourcePath en server.local.json y registrar una cuenta
+./build/vco-account --config config/server.local.json create tu_cuenta
 ```
 
 Editar `config/server.local.json`: indicar los recursos en `ResourcePath`, una ubicación escribible en `DatabasePath` y la IPv4 accesible para el cliente en `PublicAddress`. La plantilla local utiliza puertos distintos para ambas zonas en una misma máquina. La variable de entorno anterior configura las pruebas; los servicios leen `ResourcePath` del JSON.
@@ -153,6 +178,29 @@ Los puertos del cliente son `17300` y `17301`; los internos, `7401`–`7405`. Ma
 
 Detener con Ctrl+C/SIGTERM en este orden: gateway, ambas zonas, autenticación/social y almacenamiento al final. Esperar el cierre ordenado de cada proceso. Las cuentas nativas quedan en `runtime/vconline.sqlite`, separadas del volumen de Docker.
 
+## Cuentas y modos de autenticación
+
+`vco-account create` solicita la contraseña sin mostrarla en la terminal. Usar entre 1 y 31 caracteres ASCII imprimibles para esta beta. La clave se lee desde stdin, nunca desde argumentos de línea de comandos. Ejecutar la herramienta en el host de almacenamiento con la configuración de su base activa.
+
+```sh
+# Docker: acceso local de administración, sin registro público
+docker compose exec storage vco-account create tu_cuenta
+docker compose exec storage vco-account reset tu_cuenta
+# Linux/WSL nativo
+./build/vco-account --config config/server.local.json create tu_cuenta
+./build/vco-account --config config/server.local.json reset tu_cuenta
+```
+
+`create` rechaza sobrescribir credenciales y permite registrar una cuenta de desarrollo existente sin alterar personajes, objetos, dinero ni revisiones de la cuenta. `reset` exige una cuenta registrada, cambia la revisión de su credencial y bloquea logins pendientes con una revisión anterior. Las sesiones de juego ya conectadas deben cerrarse por separado. El nombre de cuenta no distingue mayúsculas; la contraseña sí.
+
+Los verificadores almacenados usan PBKDF2-HMAC-SHA256 con 600.000 iteraciones y sal aleatoria independiente, según la [guía de almacenamiento de contraseñas de OWASP](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html). No se guarda la contraseña ni el digest reutilizable del cliente beta. La comprobación se ejecuta fuera del bucle de red, con dos trabajadores y un máximo de 32 solicitudes admitidas.
+
+Solo para pruebas privadas, `"Authentication": {"Mode": "development"}` permite cuentas no registradas sin verificar contraseña. **Las cuentas registradas siguen exigiendo la clave correcta incluso en desarrollo.** El modo normal/password nunca registra cuentas durante el primer login. No hay cuenta ni contraseña de producción predeterminadas.
+
+La prueba registrada de 1.000 conexiones utilizó autenticación de desarrollo; no mide el rendimiento del login con contraseña. Quedan pendientes el registro/recuperación de autoservicio, mayores controles de abuso y la seguridad de transporte moderna.
+
+El acceso con contraseña correcta, el rechazo de clave incorrecta, la edición de los campos y la corrección/reintento tras un rechazo sin reiniciar el juego se verificaron en el cliente original. El servidor no instala parches de compatibilidad del cliente.
+
 ## Checklist implementado
 
 Los puntos marcados describen el alcance y contenido disponibles; no representan todo el catálogo comercial.
@@ -163,6 +211,7 @@ Los puntos marcados describen el alcance y contenido disponibles; no representan
 - [x] Despliegue Docker con seis servicios, comprobaciones de salud, volumen persistente y cierre ordenado.
 - [x] TCP asíncrono, encuadre e identidad beta, paquetes fragmentados, colas limitadas y escrituras agrupadas.
 - [x] Estado de jugador/cuenta con propietario actor, buzones de comandos y tick autoritativo de 50 ms (20 Hz).
+- [x] Comandos de desarrollo/GM cerrados por defecto, lista de cuentas autorizadas, modo privado de desarrollo explícito y validación al cambiar de zona.
 - [x] Distribución configurable por escenas; Alejandría separada de Atenas, océano y prólogo.
 - [x] Transferencia entre zonas manteniendo la conexión, salud, recargas, entradas pendientes, estado social y destino guardado.
 - [x] Propiedad exclusiva de cuentas, tokens que invalidan al propietario anterior, revisiones y recuperación de transferencias interrumpidas.
@@ -177,17 +226,23 @@ La separación de zonas permite escalar hacia miles de usuarios. La prueba local
 
 ### Personajes, mundo y progresión
 
-- [x] Login de desarrollo, selección/creación de personajes, estado inicial y reconexión.
+- [x] Login beta con contraseña, selección/creación de personajes, estado inicial y reconexión.
+- [x] Ventana bancaria original con importes elegidos para depósitos/retiros, saldos sincronizados, autorización por NPC/distancia y fondos persistentes. Ver [banco nativo](docs/native-bank.md) para el alcance de validación.
+- [x] Compatibilidad entre cara, esqueleto y cuerpo originales, modelos de equipamiento por sexo y reparación persistente de apariencias guardadas incompatibles. La compatibilidad local del cliente corrige el recorte de cabezas, muestra las biografías originales durante la creación y restaura el nombre seleccionado en el control de información. Las estadísticas detalladas de la ficha siguen en investigación. Ver [apariencia del cliente](docs/character-appearance.md).
+- [x] Descripciones originales de las ciudades en creación, con el identificador numérico elegido conservado al reconectar. La compatibilidad local del cliente original mantiene las siete habilidades de creación dentro de su lista desplazable y corrige los recortes de los diez nombres de ciudades.
+- [x] Registro/restablecimiento local de cuentas, verificadores PBKDF2 con sal, comprobación asíncrona limitada, revisiones de credenciales y autenticación de desarrollo explícita.
 - [x] Habilidades iniciales, hotbar predeterminada, equipo, propiedades y paquetes de estado nativos.
 - [x] Superficies GM originales, obstáculos PATH, pendientes, pisos superpuestos y áreas restringidas.
 - [x] Movimiento/paradas autoritativas, aproximación para interactuar, cancelación y coordenadas guardadas.
 - [x] Transiciones entre ciudad, puerto, costa y océano en Atenas/Alejandría; indicadores y puertas nativos.
-- [x] Diálogos/servicios de NPC, notificaciones legibles y orden de ventanas del Skill Tutor.
+- [x] Diálogos/servicios de NPC, notificaciones legibles y orden de ventanas del Skill Tutor. Las órdenes de aprendizaje requieren un instructor cercano configurado y respetan su límite de enseñanza; las lecciones pagadas se conservan al reconectar.
+- [x] Validación de servicios configurados por NPC para transferencias bancarias, almacén, adquisición de mascota, nobleza, creación de gremios, opciones de comercio y correo, y paneles de astillero/flota. Las operaciones vuelven a comprobar el alcance; se conservan los controles personales de mascota y correo.
 - [x] Aprendizaje pago, experiencia/niveles, habilidades activas, recargas, efectos y paquetes de animación por arma.
 - [x] Misiones disponibles: requisitos, ofertas, diario, indicadores, progreso, entrega de objetos y recompensas únicas.
 - [x] Guías introductorias terrestres/navales persistentes y prólogo implementado con diálogos nativos, incluida su omisión.
 - [x] Visualización básica de mascotas, nombre, órdenes de seguir/esperar y persistencia.
 - [x] Soporte de localización de textos del servidor y mensajes parciales en español.
+- [x] Catálogo automático para investigar protocolo: paquetes/comandos/opciones de NPC desconocidos, manejadores marcados como incompletos, errores de procesamiento, eventos/RPC de servicio no manejados y fallos de RPC del gateway, con escritura asíncrona limitada y comando de consulta.
 
 ### Combate, recursos, inventario y economía
 
@@ -234,8 +289,7 @@ La separación de zonas permite escalar hacia miles de usuarios. La prueba local
 
 ### Servicio público y operación a gran escala
 
-- [ ] Registro real, verificación de contraseñas, recuperación de cuentas y protección del login contra abuso.
-- [ ] Permisos para comandos de desarrollo/GM; comandos como `/money` y `/tp` funcionan actualmente en sesiones de desarrollo.
+- [ ] Registro/recuperación de cuentas de autoservicio y mayor protección del login contra abuso e intentos reiterados.
 - [ ] Conexiones internas autenticadas/cifradas, control de acceso de producción y protección de red.
 - [ ] Ampliar validaciones contra trampas, límites de abuso/frecuencia y revisión de entradas malformadas/seguridad.
 - [ ] Pruebas prolongadas entre varias máquinas con varios miles de usuarios, escenas densas, combate masivo terrestre/naval, comercio y fallos de almacenamiento.

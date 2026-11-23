@@ -10,7 +10,7 @@ unsigned short listen_port(const Json &config, const std::string &name, int fall
 }
 } // namespace
 Gateway::Gateway(asio::io_context &context, const Json &settings)
-    : io(context), config(settings), routes(settings),
+    : diagnostics(settings, "gateway"), io(context), config(settings), routes(settings),
       list(io, {runtime::Tcp::v4(), listen_port(config, "List", 7300)}),
       game(io, {runtime::Tcp::v4(), listen_port(config, "Game", 7301)}),
       auth(runtime::connect_service(io, config, "auth")),
@@ -68,6 +68,8 @@ void Gateway::notify(const std::string &zone, Json event) {
         connection->migrate(std::move(event["migrate"]));
         return;
     }
+    if (!event.contains("packets") && !event.contains("disconnect"))
+        diagnostics.record("event", "zone_notification", "unhandled", {{"Zone", zone}, {"Event", event}});
     for (auto &packet : event.value("packets", Json::array()))
         connection->send(bytes(packet));
     if (event.value("disconnect", false))

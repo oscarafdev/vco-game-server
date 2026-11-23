@@ -13,6 +13,8 @@ void Player::rebuild_result(bool close, const std::string &message) {
     }
 }
 void Player::open_rebuild(int target) {
+    if (target != talking || !shipyard_service())
+        return;
     active_ship();
     if (fleet_views.rebuild_open)
         send(protocol::Writer(0x1d).u8(28).data);
@@ -77,6 +79,8 @@ void Player::open_rebuild(int target) {
     send(protocol::script("ShowRebuildShip"));
 }
 void Player::query_rebuild(int index) {
+    if (!shipyard_service())
+        return;
     if (!fleet_views.rebuild_open || index < 1 || index > int(fleet_views.rebuild.size()))
         return;
     auto &type = ship_type();
@@ -89,6 +93,8 @@ void Player::query_rebuild(int index) {
     send(protocol::script(effect.str()));
 }
 void Player::rebuild_ship(int index) {
+    if (!shipyard_service())
+        return;
     if (!fleet_views.rebuild_open || index < 1 || index > int(fleet_views.rebuild.size())) {
         send(protocol::system_message("Ask a shipwright to look at your ship first."));
         return;

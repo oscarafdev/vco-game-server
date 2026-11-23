@@ -8,6 +8,8 @@ void check(bool condition, const char *description) {
 }
 } // namespace
 void protocol_parity();
+void character_appearance_tests();
+void creation_metadata_tests();
 void navigation_tests();
 void gameplay_tests();
 void progress_tests();
@@ -54,6 +56,9 @@ void quest_handin_tests();
 void quest_validation_tests();
 void animation_tests();
 void skill_tutor_tests();
+void npc_service_tests();
+void bank_tests();
+void protocol_diagnostics_tests();
 void native_dialogue_tests();
 void naval_tutorial_tests();
 void walk_mesh_tests();
@@ -81,10 +86,22 @@ void interest_index_tests();
 void tick_metrics_tests();
 void storage_rejection_tests();
 void write_batch_tests();
+void command_permissions_tests();
+void command_permissions_wire_tests();
+void password_tests();
+void password_auth_tests();
+void login_verifier_queue_tests();
 int main() {
     using namespace vco;
     using namespace vco::protocol;
     try {
+        password_tests();
+        password_auth_tests();
+        login_verifier_queue_tests();
+        command_permissions_tests();
+        command_permissions_wire_tests();
+        character_appearance_tests();
+        creation_metadata_tests();
         protocol_parity();
         navigation_tests();
         gameplay_tests();
@@ -132,6 +149,9 @@ int main() {
         quest_validation_tests();
         animation_tests();
         skill_tutor_tests();
+        npc_service_tests();
+        bank_tests();
+        protocol_diagnostics_tests();
         native_dialogue_tests();
         naval_tutorial_tests();
         walk_mesh_tests();

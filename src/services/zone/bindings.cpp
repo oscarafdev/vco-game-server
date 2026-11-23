@@ -1,4 +1,5 @@
 #include "vco/game/guild_commit.hpp"
+#include "vco/game/client_diagnostics.hpp"
 #include "zone.hpp"
 namespace vco::services::detail {
 void Zone::bind_player(const std::shared_ptr<game::Player> &p) {
@@ -18,12 +19,16 @@ void Zone::bind_player(const std::shared_ptr<game::Player> &p) {
                         [](Json) {});
     };
     p->social_action = [this, sid](auto words) {
+        const auto command = words.empty() ? std::string("unknown") : words.front();
         social->request({{"op", "command"}, {"session", sid}, {"words", std::move(words)}},
-                        [this, sid](Json result) {
+                        [this, sid, command](Json result) {
                             auto found = actors.find(sid);
-                            if (found != actors.end() && !result.value("ok", false))
+                            if (found != actors.end() && !result.value("ok", false)) {
+                                game::report_client_gap(*found->second.player, "command", command,
+                                                        "downstream_rejected");
                                 found->second.player->send(
                                     protocol::system_message("The social command could not be completed."));
+                            }
                         });
     };
     p->guild_action = [target = social, weak = std::weak_ptr<game::Player>(p)](Json command) {

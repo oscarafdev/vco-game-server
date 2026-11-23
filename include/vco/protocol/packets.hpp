@@ -31,7 +31,7 @@ class Packets {
 Bytes handshake();
 Bytes verify_picture();
 Bytes server_list(const Json &config);
-Bytes character_list(const Json &characters, const Json &catalog);
+Bytes character_list(const Json &characters, const Json &catalog, const Json &creation);
 Bytes create_info(const Json &creation);
 Bytes script(const std::string &text, int object = 0, int second = 0);
 Bytes system_message(const std::string &text, int kind = 2);

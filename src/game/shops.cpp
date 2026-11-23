@@ -2,6 +2,8 @@
 #include "vco/game/player.hpp"
 namespace vco::game {
 void Player::open_shop(const Json &stock) {
+    if (!require_npc_service("Trade"))
+        return;
     close_booth();
     close_warehouse();
     set_hand();
@@ -49,6 +51,8 @@ void Player::buy(int view, int index, int amount) {
     if (!shop.contains(key) || !shop[key].contains(slot))
         return;
     auto entry = shop[key][slot];
+    if (entry.value("Yard", false) ? !shipyard_service() : !require_npc_service("Trade"))
+        return;
     std::string name = entry["Name"];
     int price = entry["Cost"];
     if (entry.value("Yard", false)) {
@@ -145,7 +149,7 @@ void Player::sell(int shop_view, int view, int index, int amount) {
         sell_to_stall(view, index, amount);
         return;
     }
-    if (!service_range() || !shop.contains(std::to_string(shop_view)) || amount <= 0 || view == 4 ||
+    if (!require_npc_service("Trade") || !shop.contains(std::to_string(shop_view)) || amount <= 0 || view == 4 ||
         (view != 1 && view != 2 && view != 3 && view != 8))
         return;
     Items items(data, character());

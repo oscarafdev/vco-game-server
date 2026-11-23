@@ -1,3 +1,4 @@
+#include "vco/game/character_appearance.hpp"
 #include "vco/game/data.hpp"
 #include "vco/game/equipment_state.hpp"
 #include "vco/game/items.hpp"
@@ -39,6 +40,12 @@ std::string uuid() {
         out += hex[c & 15];
     }
     return out;
+}
+const Json *Data::npc(int id) const {
+    for (const auto &entry : npcs)
+        if (entry.at("Id") == id)
+            return &entry;
+    return nullptr;
 }
 std::filesystem::path resolve_case(const std::filesystem::path &root, std::string relative) {
     std::replace(relative.begin(), relative.end(), '\\', '/');
@@ -92,7 +99,8 @@ std::unordered_map<std::string, std::string> ini_section(const std::filesystem::
     return result;
 }
 Data::Data(const Json &settings)
-    : config(settings), creation(read_json("data/game/creation.json")),
+    : diagnostics(settings, settings.value("ZoneId", std::string("zone"))), command_permissions(settings),
+      config(settings), creation(read_json("data/game/creation.json")),
       items(read_json("data/game/items.json")), catalog(read_json("data/game/itemprops.json")),
       rules(read_json("data/contracts/rules.json")), npcs(read_json("data/contracts/npcs.json")),
       monsters(read_json("data/contracts/monsters.json")), quests(read_json("data/contracts/quests.json")),
@@ -198,7 +206,7 @@ Json Data::appearance(const Json &c) const {
                    {"ActionSet", 0}};
     if (!c.contains("Bags") || !c["Bags"].contains("4"))
         return result;
-    bool female = c.value("Body", 3401001) / 1000 == 3402;
+    bool female = female_character(c);
     for (auto &item : c["Bags"]["4"]) {
         auto name = item.value("Name", std::string{});
         if (!catalog.contains(name))
@@ -245,6 +253,7 @@ bool Data::initialize(Json &c) const {
     for (auto name : {"Skills", "AdvancedSkills", "UniqueSkills", "Quests", "CompletedQuests", "Titles",
                       "Friends", "Blacklist", "Parcels"})
         array(c, name);
+    normalize_character_appearance(c, creation);
     if (c.value("Money", -1) < 0)
         c["Money"] = config["World"]["StartMoney"];
     for (auto &initial : rules["Skills"]["InitialSkills"]) {
