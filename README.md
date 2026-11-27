@@ -11,7 +11,7 @@ C++20 server emulator for the original **Voyage Century Online beta 1.21** clien
 - Windows client: [Voyage Century Online — Game Client (beta)](https://www.moddb.com/games/voyage-century-online/downloads/game-client-beta).
 - Installer: `voyagecenturyonline1.21.exe`, published April 9, 2007; 1,227,797,048 bytes. The download page lists MD5 `f7a4a68811a62b315ea43f1f9eda8fb9`.
 - The server requires the installed client's complete `resource` directory: scene geometry, PATH navigation, and INI definitions. Client binaries and original assets are **not included**.
-- Compatibility targets this beta protocol. Current VCO releases and Bounty Bay Online clients are not interchangeable with it.
+- For the English Bounty Bay Online client, use the `bbo` branch. Its setup guide covers Docker, native Linux/WSL, and the supported client build. [Bounty Bay Online setup](https://github.com/oscarafdev/vco-game-server/blob/bbo/docs/bbo-client.md)
 - Quest markers, journal text, and other UI features also depend on client INI definitions. This repository does not install client patches, translations, resolution fixes, or graphics wrappers.
 
 Recommended layout:
