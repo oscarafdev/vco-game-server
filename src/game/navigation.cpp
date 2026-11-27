@@ -1,16 +1,17 @@
 #include "vco/game/navigation.hpp"
+#include "vco/game/native_ini.hpp"
 #include "vco/game/search_areas.hpp"
 #include <cmath>
 #include <queue>
-#include <set>
 #include <sstream>
 namespace vco::game {
 std::shared_ptr<Navigation> Data::navigation(int id) {
     if (auto found = navigation_.find(id); found != navigation_.end())
         return found->second;
     try {
+        const auto native = protocol::client_scene_id(protocol::client_variant(config), id);
         return navigation_[id] =
-                   Navigation::load(config["ResourcePath"].get<std::string>(), id, scene(id).sea);
+                   Navigation::load(config["ResourcePath"].get<std::string>(), native, scene(id).sea);
     } catch (const std::exception &exception) {
         log("navigation", std::to_string(id) + ": " + exception.what());
         return navigation_[id] = {};
@@ -19,11 +20,6 @@ std::shared_ptr<Navigation> Data::navigation(int id) {
 namespace {
 float squared(Point a, Point b) {
     return (a.x - b.x) * (a.x - b.x) + (a.z - b.z) * (a.z - b.z);
-}
-std::string trim(std::string text) {
-    auto first = text.find_first_not_of(" \r\n\t");
-    auto last = text.find_last_not_of(" \r\n\t");
-    return first == std::string::npos ? "" : text.substr(first, last - first + 1);
 }
 std::string lower(std::string text) {
     for (auto &c : text)
@@ -60,18 +56,22 @@ std::optional<std::vector<Point>> Navigation::route(Point from, Point to, float 
         return {};
     int start = sz * grid_->columns + sx, end = tz * grid_->columns + tx;
     std::priority_queue<std::pair<int, int>, std::vector<std::pair<int, int>>, std::greater<>> pending;
-    std::map<int, int> costs{{start, 0}}, parents;
-    std::set<int> closed;
+    struct SearchNode {
+        int cost = 0, parent = -1;
+        bool closed = false;
+    };
+    std::unordered_map<int, SearchNode> nodes{{start, {}}};
     pending.push({0, start});
     while (!pending.empty()) {
         auto [priority, current] = pending.top();
         (void)priority;
         pending.pop();
-        if (!closed.insert(current).second)
+        if (nodes.at(current).closed)
             continue;
+        nodes.at(current).closed = true;
         if (current == end) {
             std::vector<Point> points{to};
-            for (int node = parents.at(end); node != start; node = parents.at(node))
+            for (int node = nodes.at(end).parent; node != start; node = nodes.at(node).parent)
                 points.push_back(grid_->center(node % grid_->columns, node / grid_->columns));
             std::reverse(points.begin(), points.end());
             std::vector<Point> result;
@@ -94,25 +94,29 @@ std::optional<std::vector<Point>> Navigation::route(Point from, Point to, float 
                 if ((dx == 0 && dz == 0) || !grid_->step(cx, cz, cx + dx, cz + dz))
                     continue;
                 int next = (cz + dz) * grid_->columns + cx + dx;
-                if (closed.contains(next))
+                const auto found = nodes.find(next);
+                if (found != nodes.end() && found->second.closed)
                     continue;
-                int cost = costs[current] + (dx != 0 && dz != 0 ? 14 : 10);
-                if (costs.contains(next) && costs[next] <= cost)
+                int cost = nodes.at(current).cost + (dx != 0 && dz != 0 ? 14 : 10);
+                if (found != nodes.end() && found->second.cost <= cost)
                     continue;
                 auto destination = next == end ? to : grid_->center(cx + dx, cz + dz);
                 bool covered;
                 if (current == start || next == end)
                     covered = surface_covers(at, destination);
                 else {
-                    auto edge = std::pair{current, next};
-                    if (!edges_.contains(edge))
-                        edges_[edge] = surface_covers(at, destination);
-                    covered = edges_[edge];
+                    const auto edge = (std::uint64_t(current) << 32) | std::uint32_t(next);
+                    if (const auto cached = edges_.find(edge); cached != edges_.end())
+                        covered = cached->second;
+                    else {
+                        covered = surface_covers(at, destination);
+                        if (edges_.size() < maximum_cached_edges)
+                            edges_.emplace(edge, covered);
+                    }
                 }
                 if (!covered)
                     continue;
-                costs[next] = cost;
-                parents[next] = current;
+                nodes.insert_or_assign(next, SearchNode{cost, current, false});
                 int ax = std::abs(tx - cx - dx), az = std::abs(tz - cz - dz);
                 pending.push({cost + 10 * std::max(ax, az) + 4 * std::min(ax, az), next});
             }
@@ -136,13 +140,7 @@ std::optional<std::vector<Point>> Navigation::to_range(Point from, Point target,
         return direct;
     if (!grid_)
         return {};
-    std::vector<Point> candidates;
-    for (int row = 0; row < grid_->rows; ++row)
-        for (int column = 0; column < grid_->columns; ++column) {
-            auto center = grid_->center(column, row);
-            if (grid_->open(column, row) && squared(center, target) <= radius * radius)
-                candidates.push_back(center);
-        }
+    auto candidates = grid_->centers_in_radius(target, radius);
     std::stable_sort(candidates.begin(), candidates.end(),
                      [&](Point a, Point b) { return squared(a, from) < squared(b, from); });
     for (auto center : candidates)
@@ -152,20 +150,16 @@ std::optional<std::vector<Point>> Navigation::to_range(Point from, Point target,
 }
 std::shared_ptr<Navigation> Navigation::load(const std::filesystem::path &resource, int scene, bool sea) {
     auto scene_path = resolve_case(resource, "ini/scenes/" + std::to_string(scene) + ".ini");
-    std::ifstream input(scene_path);
-    std::string line, model_path;
+    std::string model_path;
     std::map<std::string, std::string> models;
-    while (std::getline(input, line)) {
-        auto equal = line.find('=');
-        if (equal == std::string::npos)
-            continue;
-        auto key = lower(trim(line.substr(0, equal))),
-             value = trim(line.substr(equal + 1).substr(0, line.substr(equal + 1).find(';')));
-        if (key == "modelpath")
-            model_path = value;
-        else if (key == "filename" && !value.empty())
-            models[lower(value)] = model_path + "/" + value + ".GM";
-    }
+    for (const auto &section : read_native_ini(scene_path))
+        for (const auto &[name, value] : section.entries) {
+            const auto key = lower(name);
+            if (key == "modelpath")
+                model_path = value;
+            else if (key == "filename" && !value.empty())
+                models[lower(value)] = model_path + "/" + value + ".GM";
+        }
     std::shared_ptr<Surface> surface;
     for (auto name : {"walk_patch", "walkpatch", "walk"})
         if (models.contains(name)) {
@@ -188,6 +182,6 @@ std::shared_ptr<Navigation> Navigation::load(const std::filesystem::path &resour
             areas = load_search_areas(resolve_case(resource, "Path/DisableArea.ini"), scene);
         }
     }
-    return std::make_shared<Navigation>(surface, grid, areas);
+    return std::make_shared<Navigation>(std::move(surface), std::move(grid), std::move(areas));
 }
 } // namespace vco::game

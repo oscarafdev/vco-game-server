@@ -8,12 +8,10 @@ void check(bool condition, const char *reason) {
     if (!condition)
         throw std::runtime_error(reason);
 }
-} // namespace
-
-void bank_tests() {
+void verify_bank(vco::Json settings) {
     using namespace vco;
     using namespace vco::game;
-    Data data(game_fixture_settings());
+    Data data(settings);
     Player player(data, "native-bank");
     auto record = data.character_defaults;
     record["Name"] = "BankFixture";
@@ -65,5 +63,16 @@ void bank_tests() {
     check(player.character() == saved &&
               std::find(player.output.begin(), player.output.end(), show) == player.output.end(),
           "A stale native bank window cannot open or transfer after leaving NPC reach");
-    std::cout << "PASS native bank panel, selected wire amounts, stale interaction and SQLite reconnect\n";
+}
+} // namespace
+
+void bank_tests() {
+    auto config = game_fixture_settings();
+    verify_bank(config);
+    config["ClientProtocol"] = "bbo";
+    if (const auto *resources = std::getenv("VCO_BBO_RESOURCE_PATH"))
+        config["ResourcePath"] = resources;
+    verify_bank(config);
+    std::cout
+        << "PASS beta and BBO bank panels, selected wire amounts, stale interaction and SQLite reconnect\n";
 }

@@ -200,6 +200,8 @@ bool Player::prologue_choose(int target, int option) {
     }
     prologue_state();
     checkpoint();
+    if (progress["Step"] != step)
+        show_bbo_tutorial();
     int next = choice.value("Next", 0);
     if (next > 0)
         prologue_show(target, next);

@@ -59,7 +59,7 @@ void navigation_tests() {
           "Native oblique sweep includes the other side of a corner");
     for (auto values : {std::vector<int>{0, 2, 4}, std::vector<int>{2, 2, 3}, std::vector<int>{2, 2, 5},
                         std::vector<int>{2, 2, 0}, std::vector<int>{2, 2, -2147483647 - 1},
-                        std::vector<int>{129, 1, 129}}) {
+                        std::vector<int>{4097, 1, 4097}, std::vector<int>{-1, 1, 1}}) {
         protocol::Writer writer;
         for (auto value : values)
             writer.u32(value);

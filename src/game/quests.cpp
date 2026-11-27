@@ -1,6 +1,9 @@
 #include "vco/game/items.hpp"
 #include "vco/game/player.hpp"
 #include "vco/game/quest_rules.hpp"
+#include "vco/game/quest_tracking.hpp"
+#include "vco/game/bbo_profession_quests.hpp"
+#include "vco/game/client_diagnostics.hpp"
 #include <ctime>
 #include <set>
 namespace vco::game {
@@ -47,13 +50,19 @@ bool Player::quest_open(int id) const {
     return quest_unlocked(*q, completed);
 }
 void Player::quest_state() {
+    refresh_bbo_profession_objectives(*this);
     auto &c = character();
     Items inventory(data, c);
     Json accepted = Json::array(), objectives = Json::array(), completed = Json::array();
     int row = 0;
     for (auto &progress : c["Quests"]) {
+        const auto state = bbo_accepted_quest_state(data, progress);
+        if (!state) {
+            report_client_gap(*this, "state", "BboQuest", "invalid_saved_quest_group");
+            continue;
+        }
         int id = progress["Id"];
-        auto q = quest(data, id);
+        auto q = bbo_native_quest(data, progress) ? nullptr : quest(data, id);
         if (q && (*q)["Kind"] == "Bring") {
             int amount = std::min((*q)["Count"].get<int>(), inventory.owned((*q)["Item"]));
             int old = progress.value("Count", 0);
@@ -69,7 +78,7 @@ void Player::quest_state() {
                         1));
             }
         }
-        accepted.push_back({id, 1, progress.value("Date", std::string{})});
+        accepted.push_back({id, *state, progress.value("Date", std::string{})});
         if (q && (*q)["Kind"] != "Talk") {
             objectives.push_back({id, quest_record_type(*q), 0, 0, (*q)["Count"], progress.value("Count", 0),
                                   0, (*q)["TargetName"]});
@@ -100,6 +109,7 @@ void Player::quest_state() {
         set("SeeRw_ListNum", 0);
     if (!properties.contains("SeeMemoryNum"))
         set("SeeMemoryNum", 0);
+    send_quest_tracking(*this);
 }
 void Player::show_quests(int npc) {
     if (talking != npc || !service_range())
@@ -148,6 +158,10 @@ void Player::talk_quests(int npc) {
     std::vector<int> ready;
     auto &c = character();
     for (auto &progress : c["Quests"]) {
+        // Tagged BBO missions require their complete original contract; they
+        // must never reach beta rewards through a colliding numeric identifier.
+        if (bbo_native_quest(data, progress))
+            continue;
         auto q = quest(data, progress["Id"]);
         if (!q || quest_return_to(*q) != npc)
             continue;
@@ -217,6 +231,8 @@ void Player::count_kill(int id, const std::string &name) {
     };
     int row = 0;
     for (auto &progress : character()["Quests"]) {
+        if (bbo_native_quest(data, progress))
+            continue;
         auto q = quest(data, progress["Id"]);
         if (!q || (*q)["Kind"] == "Talk")
             continue;

@@ -49,3 +49,15 @@ process displayed the same 1875/125 balances. A subsequent native withdrawal
 of 25 restored the test character's original 1900/100 balances. Other account
 records and the character's remaining progress were preserved. This validation
 covers the deposit/withdrawal tab; it does not establish the transfer tab.
+
+On the BBO profile, the isolated QA server accepted a deposit of 37 and a
+withdrawal of 12, rejected requests above the available balances, and saved
+75 silver in cash and 25 in the bank. The full character record matched after
+reconnect. The original BBO window displayed those same balances after another
+login. BBO transaction commands were exercised through the protocol fixture.
+
+The BBO client itself subsequently confirmed a deposit of 30, a withdrawal of
+10 and a transfer of 25 from its original bank tabs. On reconnect, the sender
+had 110 silver in cash and 45 in the bank, and the recipient had 25 silver in
+cash. Both complete saved character records matched before and after reconnect.
+The sender's original bank window displayed the same preserved balances.

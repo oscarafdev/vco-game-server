@@ -1,4 +1,6 @@
 #include "vco/game/items.hpp"
+#include "vco/game/bbo_character_level.hpp"
+#include "vco/game/bbo_profession_quests.hpp"
 #include "vco/game/player.hpp"
 namespace vco::game {
 namespace {
@@ -203,8 +205,12 @@ void Player::tutor(int kind, const std::string &name) {
     } else
         return;
     dirty = true;
+    if (kind == 1)
+        refresh_bbo_profession_objectives(*this, true);
     skill_state();
     tutor_lists();
     refresh_stats();
+    if (kind == 1)
+        notify_bbo_level_up(*this);
 }
 } // namespace vco::game

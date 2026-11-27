@@ -4,6 +4,7 @@
 #include "vco/game/inventory_cursor.hpp"
 #include "vco/game/motion.hpp"
 #include "vco/game/navigation.hpp"
+#include "vco/game/shop_buyback.hpp"
 #include "vco/game/stall.hpp"
 #include "vco/game/trade.hpp"
 #include "vco/game/tutorial_progress.hpp"
@@ -192,7 +193,7 @@ struct Player : AccountActor {
     bool can_harvest(const Json &node);
     void resource_visible(const Json &node, bool visible);
     protocol::TableSnapshot accepted_journal{"Task_Accepted"}, objective_journal{"Task_Record"},
-        completed_journal{"Task_Completed"};
+        completed_journal{"Task_Completed"}, tracked_journal{"Task_Attached"};
     Json available_tasks = Json::array();
     void quest_state();
     bool quest_open(int id) const;
@@ -206,6 +207,7 @@ struct Player : AccountActor {
     Json product(const std::string &name, int amount) const;
     void claim_loot();
     Json shop = Json::object();
+    ShopBuyback shop_buyback;
     int prologue_page = 0, prologue_npc = 0;
     int regeneration_tick = 0;
     int supply_clock = 0, voyage_clock = 0;
@@ -286,6 +288,11 @@ struct Player : AccountActor {
     void open_shop(const Json &stock);
     void buy(int view, int index, int amount);
     void sell(int shop_view, int view, int index, int amount);
+    void open_shop_buyback();
+    void remember_shop_sale(const Json &item, int amount, std::int64_t credit);
+    void select_shop_buyback(int index);
+    void buy_back(int index, int amount);
+    void publish_shop_buyback(std::size_t previous_count);
     int most_buyable(const Json &entry);
     int shop_price(const std::string &name) const;
     int sale_price(const std::string &name);
@@ -295,6 +302,7 @@ struct Player : AccountActor {
     void prologue_show(int target, int page);
     void prologue_state();
     void show_prologue();
+    bool show_bbo_tutorial();
     void skip_prologue();
     bool tutorial_ready = false;
     std::optional<Point> tutorial_origin, naval_tutorial_origin;

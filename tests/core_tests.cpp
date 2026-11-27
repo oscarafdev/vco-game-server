@@ -8,6 +8,12 @@ void check(bool condition, const char *description) {
 }
 } // namespace
 void protocol_parity();
+void client_profile_tests();
+void bbo_tutorial_tests();
+void bbo_navigation_tests();
+void quest_tracking_tests();
+void bbo_profession_quests_tests();
+void native_ini_tests();
 void character_appearance_tests();
 void creation_metadata_tests();
 void navigation_tests();
@@ -57,6 +63,7 @@ void quest_validation_tests();
 void animation_tests();
 void skill_tutor_tests();
 void npc_service_tests();
+void bbo_shop_tests();
 void bank_tests();
 void protocol_diagnostics_tests();
 void native_dialogue_tests();
@@ -103,6 +110,12 @@ int main() {
         character_appearance_tests();
         creation_metadata_tests();
         protocol_parity();
+        client_profile_tests();
+        bbo_tutorial_tests();
+        bbo_navigation_tests();
+        quest_tracking_tests();
+        bbo_profession_quests_tests();
+        native_ini_tests();
         navigation_tests();
         gameplay_tests();
         progress_tests();
@@ -150,6 +163,7 @@ int main() {
         animation_tests();
         skill_tutor_tests();
         npc_service_tests();
+        bbo_shop_tests();
         bank_tests();
         protocol_diagnostics_tests();
         native_dialogue_tests();

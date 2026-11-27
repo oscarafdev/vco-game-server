@@ -1,4 +1,5 @@
 #include "vco/game/bank.hpp"
+#include "vco/game/bbo_character_level.hpp"
 #include "vco/game/items.hpp"
 #include "vco/game/player.hpp"
 #include <cmath>
@@ -42,6 +43,7 @@ void Player::refresh_stats() {
                      "BodyType", "TexColor", "Hat", "CapColor", "LeftHand", "RightHand", "ActionSet"})
         if (properties.contains(key) && (!before.contains(key) || before[key] != properties[key]))
             set(key, properties[key]);
+    project_bbo_character_level(*this);
     for (auto [current, maximum, ratio] : std::array<std::tuple<const char *, const char *, const char *>, 2>{
              {{"HP", "MaxHP", "RatioHP"}, {"SP", "MaxSP", "RatioSP"}}}) {
         int value = std::clamp(properties.value(current, 0), 0, properties.value(maximum, 100));
@@ -244,6 +246,11 @@ bool Player::inventory_command(const std::vector<std::string> &w) {
         auto view_key = std::to_string(view), index_key = std::to_string(index);
         if (how == 0 && view == 9) {
             select_ammunition(index);
+            return true;
+        }
+        if (view == ShopBuyback::view) {
+            if (how == 0 || how == 2)
+                select_shop_buyback(index);
             return true;
         }
         if (how == 0 && shop.contains(view_key) && shop[view_key].contains(index_key)) {

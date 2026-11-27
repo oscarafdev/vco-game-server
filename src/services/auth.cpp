@@ -26,6 +26,7 @@ struct Auth : Service {
     std::unique_ptr<security::LoginVerifier> verifier;
     std::shared_ptr<int> lifetime = std::make_shared<int>(0);
     Json config, creation, catalog, prologue;
+    const protocol::ClientVariant variant;
     std::unordered_map<std::string, std::shared_ptr<Login>> sessions;
     std::unordered_map<std::string, std::weak_ptr<runtime::Peer>> owners;
     ~Auth() override {
@@ -39,7 +40,7 @@ struct Auth : Service {
           storage(runtime::connect_service(io, settings, "storage")),
           verifier(std::make_unique<security::LoginVerifier>(io, settings, storage)), config(settings),
           creation(read_json("data/game/creation.json")), catalog(read_json("data/game/itemprops.json")),
-          prologue(read_json("data/contracts/prologue.json")) {
+          prologue(read_json("data/contracts/prologue.json")), variant(protocol::client_variant(settings)) {
         server.handler = [this](Json request, runtime::Reply reply, std::shared_ptr<runtime::Peer> peer) {
             if (!peer->disconnected)
                 peer->disconnected = [this, weak = std::weak_ptr<runtime::Peer>(peer)] {
@@ -138,7 +139,7 @@ struct Auth : Service {
                              }
                              login->revision = result["revision"];
                              reply(
-                                 packets({protocol::character_list(login->document["Characters"], catalog, creation)}));
+                                 packets({protocol::character_list(login->document["Characters"], catalog, creation, variant)}));
                          });
     }
     void handle(Json request, runtime::Reply reply) {
@@ -162,14 +163,16 @@ struct Auth : Service {
         auto login = slot;
         auto packet = bytes(request.at("body"));
         try {
+            packet = protocol::canonical_auth_packet(packet, variant);
             protocol::Reader reader(packet);
             auto id = reader.u16();
-            const bool supported = id <= 7 || id == 0x0a || id == 0x13;
+            const bool version_report = variant == protocol::ClientVariant::BountyBay && id == 0x17;
+            const bool supported = id <= 7 || id == 0x0a || id == 0x13 || version_report;
             if (!supported)
                 diagnostics.record("packet", std::to_string(id), "unhandled", {{"Session", sid}}, packet);
             // The beta sends Hello and other control packets before any credentials.
             // They are silent in the reference router and must not become login refusals.
-            if (id == 6 || id == 0x0a || id == 0x13 || id == 1) {
+            if (id == 6 || id == 0x0a || id == 0x13 || id == 1 || version_report) {
                 reply(packets({}));
                 return;
             }
@@ -183,7 +186,7 @@ struct Auth : Service {
                     return;
                 }
                 if (!login->account.empty()) {
-                    reply(packets({protocol::character_list(login->document["Characters"], catalog, creation)}));
+                    reply(packets({protocol::character_list(login->document["Characters"], catalog, creation, variant)}));
                     return;
                 }
                 auto name = protocol::decode_identity(packet);
@@ -232,7 +235,7 @@ struct Auth : Service {
                                               {"name", account.substr(6)},
                                               {"owner", sid},
                                               {"aliases", config.value("LegacyAccountAliases", Json::object())},
-                                              {"characterLimit", 2},
+                                              {"characterLimit", protocol::character_slots(variant)},
                                               {"commandId", sid + ":legacy-login"}},
                                              [this, weak, sid, login, account, reply](Json result) {
                                                  if (weak.expired()) {
@@ -250,7 +253,7 @@ struct Auth : Service {
                                                  login->document = result["document"];
                                                  login->revision = result["revision"];
                                                  reply(packets({protocol::character_list(
-                                                     login->document["Characters"], catalog, creation)}));
+                                                     login->document["Characters"], catalog, creation, variant)}));
                                              });
                         });
                 });
@@ -291,7 +294,7 @@ struct Auth : Service {
                              std::all_of(name.begin(), name.end(), [](unsigned char c) {
                                  return (std::isalnum(c) && c < 128) || c == '_';
                              });
-                if (!valid || login->document["Characters"].size() >= 2) {
+                if (!valid || login->document["Characters"].size() >= protocol::character_slots(variant)) {
                     reply(packets({protocol::Writer(0).u8(valid ? 18 : 9).data}));
                     return;
                 }

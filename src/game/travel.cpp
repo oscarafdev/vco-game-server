@@ -137,6 +137,15 @@ bool Player::leave_prologue_battle() {
     auto &c = character();
     if (!prologue_active(c) || c["Prologue"]["Step"] != "Battle" || scene != data.prologue["BattleScene"])
         return false;
+    if (protocol::client_variant(data.config) == protocol::ClientVariant::BountyBay &&
+        !data.scene(data.prologue["HighSeasScene"]).exists) {
+        // This BBO installation omits the legacy dedicated high-seas practice
+        // map. Do not save an unreachable destination or crash the client by
+        // sending it a scene identifier for which it has no resources.
+        send(protocol::system_message("Client scene resource is unavailable: " +
+                                      std::to_string(data.prologue["HighSeasScene"].get<int>()) + "."));
+        return true;
+    }
     c["Prologue"]["Step"] = "HighSeas";
     force_land = false;
     auto &at = data.prologue["HighSeasSpawn"];

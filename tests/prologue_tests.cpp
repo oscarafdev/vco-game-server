@@ -32,19 +32,7 @@ void prologue_tests() {
         return;
     }
     Data data(game_fixture_settings());
-    auto record = data.character_defaults;
-    record["Name"] = "PrologueFixture";
-    record["Money"] = 0;
-    record["Sailors"] = 0;
-    record["CannonsLeft"] = 0;
-    record["CannonsRight"] = 0;
-    record["Ammunition"] = Json::object();
-    record["Scene"] = data.prologue["DeckScene"];
-    record["Position"] = data.prologue["DeckSpawn"];
-    record["Prologue"] = {{"Step", "Captain"},
-                          {"ShipReceived", false},
-                          {"CannonsReceived", false},
-                          {"AmmunitionPurchased", false}};
+    auto record = new_prologue_character(data, "PrologueFixture");
     PrologueFixture f(data, {{"Characters", Json::array({record})}});
     check(data.prologue["Enabled"] && f.player->character()["Sailors"] == 0 &&
               f.player->character()["CannonsLeft"] == 0 && f.player->character()["CannonsRight"] == 0 &&

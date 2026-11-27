@@ -4,6 +4,23 @@
 #include "vco/game/items.hpp"
 #include "vco/game/player.hpp"
 #include <memory>
+inline vco::Json new_prologue_character(const vco::game::Data &data, const std::string &name) {
+    auto record = data.character_defaults;
+    record.update({{"Name", name},
+                   {"Money", 0},
+                   {"Sailors", 0},
+                   {"CannonsLeft", 0},
+                   {"CannonsRight", 0},
+                   {"Ammunition", vco::Json::object()},
+                   {"Scene", data.prologue["DeckScene"]},
+                   {"Position", data.prologue["DeckSpawn"]},
+                   {"Prologue",
+                    {{"Step", "Captain"},
+                     {"ShipReceived", false},
+                     {"CannonsReceived", false},
+                     {"AmmunitionPurchased", false}}}});
+    return record;
+}
 struct PrologueFixture {
     vco::game::Data &data;
     std::unique_ptr<vco::game::Player> player;

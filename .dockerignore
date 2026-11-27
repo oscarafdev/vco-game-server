@@ -7,10 +7,14 @@ scripts
 .itconfig
 .env
 .env.*
+config/server.json
+config/server.local.json
+config/*.private.json
 state
 logs
 backups
 Client
+Bounty Bay Online(ENG)
 resource
 *.db*
 *.log

@@ -1,0 +1,7 @@
+[
+  {
+    "Id": 60,
+    "Name": "Task_Attached",
+    "Columns": [{ "Name": "Id", "Type": "U32" }]
+  }
+]

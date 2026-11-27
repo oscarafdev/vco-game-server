@@ -1,9 +1,11 @@
 #include "vco/game/character_appearance.hpp"
+#include "vco/game/bbo_quest_catalogue.hpp"
 #include "vco/game/data.hpp"
 #include "vco/game/equipment_state.hpp"
 #include "vco/game/items.hpp"
 #include "vco/game/quest_rules.hpp"
 #include "vco/game/sea_world.hpp"
+#include "vco/game/skill_progress.hpp"
 #include "vco/game/world.hpp"
 #include <algorithm>
 #include <cmath>
@@ -14,11 +16,6 @@ std::string lower(std::string value) {
     std::transform(value.begin(), value.end(), value.begin(),
                    [](unsigned char c) { return std::tolower(c); });
     return value;
-}
-std::string trim(std::string text) {
-    auto first = text.find_first_not_of(" \r\n\t");
-    auto last = text.find_last_not_of(" \r\n\t");
-    return first == std::string::npos ? "" : text.substr(first, last - first + 1);
 }
 void object(Json &c, const char *name) {
     if (!c.contains(name) || c[name].is_null())
@@ -69,35 +66,6 @@ std::filesystem::path resolve_case(const std::filesystem::path &root, std::strin
     }
     return path;
 }
-std::unordered_map<std::string, std::string> ini_header(const std::filesystem::path &path) {
-    return ini_section(path, "");
-}
-std::unordered_map<std::string, std::string> ini_section(const std::filesystem::path &path,
-                                                         const std::string &selected) {
-    std::unordered_map<std::string, std::string> result;
-    std::ifstream input(path);
-    std::string line;
-    bool active = selected.empty();
-    while (std::getline(input, line)) {
-        line = trim(line.substr(0, line.find(';')));
-        line = line.substr(0, line.find("//"));
-        if (line.empty())
-            continue;
-        if (line[0] == '[') {
-            auto expected = std::string("[");
-            expected += lower(selected);
-            expected += ']';
-            active = lower(line) == expected;
-            continue;
-        }
-        if (!active)
-            continue;
-        auto equal = line.find('=');
-        auto key = lower(trim(line.substr(0, equal)));
-        result[key] = equal == std::string::npos ? "" : trim(line.substr(equal + 1));
-    }
-    return result;
-}
 Data::Data(const Json &settings)
     : diagnostics(settings, settings.value("ZoneId", std::string("zone"))), command_permissions(settings),
       config(settings), creation(read_json("data/game/creation.json")),
@@ -106,7 +74,7 @@ Data::Data(const Json &settings)
       monsters(read_json("data/contracts/monsters.json")), quests(read_json("data/contracts/quests.json")),
       resources(read_json("data/contracts/resources.json")),
       recipes(read_json("data/contracts/recipes.json")), prologue(read_json("data/contracts/prologue.json")),
-      links(read_json("data/contracts/scene-links.json")), packets("data") {
+      links(read_json("data/contracts/scene-links.json")), packets("data", protocol::client_variant(settings)) {
     character_defaults = read_json("data/contracts/character-defaults.json");
     tutorial_rules = read_json("data/contracts/tutorial.json");
     trade_rules = read_json("data/contracts/trade.json");
@@ -125,6 +93,12 @@ Data::Data(const Json &settings)
     lessons = read_json("data/contracts/Lessons.json");
     skill_titles = read_json("data/contracts/skill-titles.json");
     owned_ship_defaults = read_json("data/contracts/ship-defaults.json");
+    if (protocol::client_variant(settings) == protocol::ClientVariant::BountyBay) {
+        bbo_quests = std::make_shared<const BboQuestCatalogue>(BboQuestCatalogue::load(
+            resolve_case(config.at("ResourcePath").get<std::string>(),
+                         "UI/lang/china/mapped/NewTask.idres")));
+        bbo_profession_quests = read_json("data/contracts/bbo-profession-quests.json");
+    }
     validate_quests(*this);
     for (std::size_t index = 0; index < resources["Nodes"].size(); ++index)
         resources["Nodes"][index]["ObjectId"] = 0x6e000000 + index;
@@ -138,11 +112,12 @@ const Scene &Data::scene(int id) {
     if (auto found = scenes_.find(id); found != scenes_.end())
         return found->second;
     auto root = config.at("ResourcePath").get<std::string>();
-    auto map = ini_header(resolve_case(root, "ini/window/map/" + std::to_string(id) + ".ini"));
-    auto header = ini_header(resolve_case(root, "ini/scenes/" + std::to_string(id) + ".ini"));
+    const auto native = protocol::client_scene_id(protocol::client_variant(config), id);
+    auto map = ini_header(resolve_case(root, "ini/window/map/" + std::to_string(native) + ".ini"));
+    auto header = ini_header(resolve_case(root, "ini/scenes/" + std::to_string(native) + ".ini"));
     Scene result;
     result.id = id;
-    result.exists = std::filesystem::exists(resolve_case(root, "ini/scenes/" + std::to_string(id) + ".ini"));
+    result.exists = std::filesystem::exists(resolve_case(root, "ini/scenes/" + std::to_string(native) + ".ini"));
     result.ocean = map.contains("public_sea") || map["maptype"] == "3";
     result.sea = result.ocean || (header.contains("sea") && !header.contains("city"));
     result.name = map["name"];
@@ -153,7 +128,7 @@ const Scene &Data::scene(int id) {
         if (frame.width > 0 && frame.height > 0)
             result.frame = frame;
     }
-    auto path = ini_section(resolve_case(root, "ini/window/map/" + std::to_string(id) + ".ini"), "Path");
+    auto path = ini_section(resolve_case(root, "ini/window/map/" + std::to_string(native) + ".ini"), "Path");
     if (path.contains("centerx") && path.contains("centerz") && path.contains("width") &&
         path.contains("height")) {
         MapFrame frame{std::stof(path["centerx"]), std::stof(path["centerz"]), std::stof(path["width"]),
@@ -350,9 +325,7 @@ bool Data::initialize(Json &c) const {
     }
     for (auto &row : skill_rows(c)) {
         auto key = row[0].get<std::string>();
-        bool promoted = std::find(c["AdvancedSkills"].begin(), c["AdvancedSkills"].end(), key) !=
-                        c["AdvancedSkills"].end();
-        int cap = rules["Skills"].value(promoted ? "PhaseTwoCap" : "PhaseOneCap", promoted ? 100 : 31);
+        const auto cap = skill_level_cap(rules["Skills"], skill_promoted(c, key));
         int current = skill(c, key);
         if (current > cap) {
             auto index = std::find(creation["Skills"].begin(), creation["Skills"].end(), key) -

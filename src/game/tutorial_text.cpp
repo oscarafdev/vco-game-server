@@ -19,6 +19,8 @@ const Json &npc(Data &data, int id) {
 }
 } // namespace
 void Player::show_tutorial() {
+    if (show_bbo_tutorial())
+        return;
     if (!character()["Prologue"].is_null()) {
         show_prologue();
         return;
@@ -163,6 +165,8 @@ std::string Player::naval_tutorial_instruction() {
         {std::to_string(ordinal + 1), display(data.tutorial_rules["NavalStepCount"]), instruction});
 }
 void Player::show_prologue() {
+    if (show_bbo_tutorial())
+        return;
     auto &p = character()["Prologue"];
     if (p.is_null())
         return;

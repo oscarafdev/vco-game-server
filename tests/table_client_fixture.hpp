@@ -5,7 +5,7 @@
 // A small independent native-table consumer verifies the state seen by the client,
 // including row deletion/reordering. It never reads the server's snapshot internals.
 class TableClientFixture {
-    vco::Json definitions_ = vco::read_json("data/contracts/tables.json");
+    vco::Json definitions_;
     std::map<std::string, vco::Json> rows_;
     static bool journal(const std::string &name) {
         return name == "Task_Accepted" || name == "Task_Completed" || name == "Task_Record";
@@ -22,10 +22,14 @@ class TableClientFixture {
     }
 
   public:
-    TableClientFixture() {
+    explicit TableClientFixture(vco::Json definitions = vco::read_json("data/contracts/tables.json"))
+        : definitions_(std::move(definitions)) {
         for (const auto &name :
              {"Task_Accepted", "Task_Completed", "Task_Record", "Skill", "MakingItem", "ints"})
             rows_.emplace(name, vco::Json::array());
+        for (const auto &table : definitions_)
+            if (table.at("Name") == "Task_Attached")
+                rows_.emplace("Task_Attached", vco::Json::array());
     }
     const vco::Json &rows(const std::string &name) const {
         return rows_.at(name);

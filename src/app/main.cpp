@@ -22,6 +22,8 @@ int main(int argc, char **argv) {
                                             "[--config path] [--zone id] [--health|--metrics]");
         }
         auto config = vco::read_json(config_path);
+        if (auto variant = std::getenv("VCO_CLIENT_PROTOCOL"))
+            config["ClientProtocol"] = variant;
         if (!zone_id.empty() && role != "zone")
             throw std::invalid_argument("--zone only selects a world-zone process");
         if (role == "zone") {

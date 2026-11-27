@@ -1,6 +1,7 @@
 #pragma once
 #include "vco/game/data.hpp"
 #include <map>
+#include <unordered_map>
 namespace vco::game {
 struct Point {
     float x = 0, z = 0;
@@ -43,6 +44,7 @@ class PathGrid {
     bool open(int column, int row) const;
     bool step(int from_column, int from_row, int column, int row) const;
     bool line(Point from, Point to) const;
+    std::vector<Point> centers_in_radius(Point at, float radius) const;
 };
 struct SearchArea {
     float left, bottom, right, top;
@@ -52,7 +54,10 @@ class Navigation {
     std::shared_ptr<Surface> surface_;
     std::optional<PathGrid> grid_;
     std::vector<SearchArea> areas_;
-    mutable std::map<std::pair<int, int>, bool> edges_;
+    // Retain at most the directed neighbour count of an original 128x128 grid.
+    // Larger BBO maps may recompute uncached edges; movement rules stay identical.
+    static constexpr std::size_t maximum_cached_edges = 128 * 128 * 8;
+    mutable std::unordered_map<std::uint64_t, bool> edges_;
 
   public:
     Navigation(std::shared_ptr<Surface> surface, std::optional<PathGrid> grid = {},

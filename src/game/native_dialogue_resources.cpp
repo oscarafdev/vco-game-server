@@ -1,5 +1,6 @@
 #include "vco/game/native_dialogue_resources.hpp"
 #include "vco/game/data.hpp"
+#include "vco/game/native_ini.hpp"
 #include <charconv>
 #include <map>
 #include <set>
@@ -17,12 +18,6 @@ const std::string &numeric_key(const std::string &key) {
     if (result.ec != std::errc{} || result.ptr != end)
         throw std::runtime_error("Native dialogue key must be a signed decimal identifier");
     return key;
-}
-std::string trim(std::string value) {
-    auto space = [](unsigned char c) { return (c >= 9 && c <= 13) || c == 32 || c == 0x85 || c == 0xa0; };
-    auto first = std::find_if_not(value.begin(), value.end(), space),
-         last = std::find_if_not(value.rbegin(), value.rend(), space).base();
-    return first >= last ? std::string{} : std::string(first, last);
 }
 } // namespace
 Json native_dialogue_text(const std::string &key) {
@@ -59,18 +54,14 @@ void validate_dialogue_resources(const Json &npcs, const std::filesystem::path &
             if (c >= 'A' && c <= 'Z')
                 c += 'a' - 'A';
         if (!profiles.contains(folded)) {
-            std::ifstream input(resolve_case(resource, "ini/window/npc_menu/" + profile + ".ini"));
-            if (!input)
+            const auto path = resolve_case(resource, "ini/window/npc_menu/" + profile + ".ini");
+            if (!std::filesystem::exists(path))
                 throw std::runtime_error("Missing native dialogue profile: " + profile);
             auto &available = profiles[folded];
-            for (std::string line; std::getline(input, line);) {
-                line = trim(line);
-                if (line.starts_with(';') || line.starts_with("//"))
-                    continue;
-                auto equals = line.find('=');
-                if (equals != std::string::npos && equals > 0 && !trim(line.substr(equals + 1)).empty())
-                    available.insert(trim(line.substr(0, equals)));
-            }
+            for (const auto &section : read_native_ini(path))
+                for (const auto &[key, value] : section.entries)
+                    if (!key.empty() && !value.empty())
+                        available.insert(key);
         }
         for (auto &key : keys)
             if (!profiles.at(folded).contains(numeric_key(key)))

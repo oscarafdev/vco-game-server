@@ -1,4 +1,6 @@
+#include "vco/game/bbo_character_level.hpp"
 #include "vco/game/player.hpp"
+#include "vco/game/skill_progress.hpp"
 namespace vco::game {
 int Player::unique(const std::string &key) const {
     for (auto &entry : character()["UniqueSkills"])
@@ -50,9 +52,8 @@ void Player::gain_skill(const std::string &key, std::int64_t amount) {
     if (amount <= 0 || level <= 0)
         return;
     auto &rules = data.rules["Skills"];
-    bool advanced =
-        std::find(c["AdvancedSkills"].begin(), c["AdvancedSkills"].end(), key) != c["AdvancedSkills"].end();
-    int cap = rules.value(advanced ? "PhaseTwoCap" : "PhaseOneCap", advanced ? 100 : 31);
+    const bool advanced = skill_promoted(c, key);
+    const int cap = skill_level_cap(rules, advanced);
     if (level >= cap)
         return;
     auto experience = std::int64_t(c["SkillExperience"].value(key, 0)) + amount;
@@ -99,6 +100,7 @@ void Player::gain_skill(const std::string &key, std::int64_t amount) {
             3));
         skill_state();
         refresh_stats();
+        notify_bbo_level_up(*this);
         dirty = true;
     } else {
         auto rows = data.skill_rows(c);
@@ -107,6 +109,7 @@ void Player::gain_skill(const std::string &key, std::int64_t amount) {
                 send(data.packets.table_cell("Skill", index, 2, c["SkillExperience"][key]));
                 break;
             }
+        project_bbo_character_level(*this);
     }
 }
 } // namespace vco::game

@@ -2,7 +2,7 @@
 
 [English](README.md)
 
-Emulador de servidor en C++20 para el cliente original de **Voyage Century Online beta 1.21**. Se ejecuta en seis procesos: gateway, autenticación, dos zonas del mundo, servicios sociales y almacenamiento persistente. No requiere .NET.
+Emulador de servidor en C++20 para **Voyage Century Online beta 1.21** y el **cliente en inglés de Bounty Bay Online**. El gateway, la autenticación, las dos zonas del mundo, los servicios sociales y el almacenamiento persistente se ejecutan en seis procesos. No requiere .NET.
 
 **Estado:** servidor de desarrollo jugable, con progresión persistente y zonas distribuidas. Su arquitectura permite escalar hacia miles de usuarios concurrentes; una prueba local validó **1.000 conexiones simultáneas**, movimiento y persistencia tras una desconexión simultánea. Todavía no reproduce todo el juego comercial ni está listo para un servicio público de producción.
 
@@ -11,7 +11,7 @@ Emulador de servidor en C++20 para el cliente original de **Voyage Century Onlin
 - Cliente para Windows: [Voyage Century Online — Game Client (beta)](https://www.moddb.com/games/voyage-century-online/downloads/game-client-beta).
 - Instalador: `voyagecenturyonline1.21.exe`, publicado el 9 de abril de 2007; 1.227.797.048 bytes. La página indica MD5 `f7a4a68811a62b315ea43f1f9eda8fb9`.
 - El servidor necesita la carpeta `resource` completa del cliente instalado: geometría, navegación PATH y definiciones INI. Los ejecutables y recursos originales **no están incluidos**.
-- La compatibilidad corresponde al protocolo de esta beta. Los clientes actuales de VCO y los de Bounty Bay Online no son intercambiables.
+- La rama `bbo` admite la instalación en inglés de Bounty Bay Online con `Core.exe` versión `2012, 5, 29, 3878`. Usa su propio directorio `voyage/RESOURCE` y perfil de conexión. [Configuración y compatibilidad del cliente BBO](docs/bbo-client.md)
 - Los indicadores de misiones, textos del diario y otras funciones visuales también dependen de los INI del cliente. Este repositorio no instala parches, traducciones, cambios de resolución ni adaptadores gráficos del cliente.
 
 Estructura recomendada:
@@ -55,6 +55,8 @@ Los comandos de desarrollo se rechazan por defecto. Configurar los permisos de z
 
 Requiere Git, Docker Engine/Desktop con contenedores Linux y Compose v2. Instalar o extraer el cliente por separado antes de iniciar las zonas.
 
+Para BBO ENG, usa la rama `bbo` y sigue la [configuración de Compose para BBO](docs/bbo-client.md#docker). Los comandos de abajo inician el servidor de la beta de VCO.
+
 ```sh
 git clone --branch master https://github.com/oscarafdev/vco-game-server.git
 cd vco-game-server
@@ -81,6 +83,11 @@ En PowerShell se puede reemplazar `cp` por `Copy-Item`. La imagen compila el eje
 ```powershell
 ./scripts/Build.ps1
 ```
+
+Usar `./scripts/Build.ps1 -WithBboResources` para incluir también las pruebas
+con recursos originales BBO. Establecer `VCO_BBO_RESOURCE_PATH` si la instalación
+está en otra ubicación. Estas compilaciones aisladas ejecutan pruebas automáticas
+sin abrir el juego ni desplegar los servicios.
 
 El montaje de recursos predeterminado es `../Client/voyage/resource`. Para otra instalación, crear un archivo `.env` ignorado por Git antes de iniciar Compose:
 
@@ -134,6 +141,8 @@ No agregar `--volumes` a `down` salvo que se quiera eliminar la base de datos. R
 ## Ejecutar sin Docker
 
 Compilar en Linux/WSL2 con Debian 12 o una distribución Ubuntu compatible y soporte de C++20. La compilación nativa con MSVC todavía no está verificada. El cliente Windows puede conectarse al servidor Linux/WSL.
+
+Después de compilar, sigue la [configuración de BBO](docs/bbo-client.md#without-docker) para conectar el cliente en inglés.
 
 ```sh
 sudo apt-get update
@@ -220,7 +229,7 @@ Los puntos marcados describen el alcance y contenido disponibles; no representan
 - [x] Índice de escenas y búsqueda espacial para candidatos de IA terrestre, conservando visibilidad y alcances existentes.
 - [x] Métricas de tick, colas y almacenamiento.
 - [x] Prueba local: 1.000 conexiones, dos zonas, cuatro escenas, 60 segundos, 250 personajes con movimiento confirmado, cero desconexiones inesperadas, 1.000 cuentas guardadas y ninguna sesión retenida tras el cierre simultáneo.
-- [x] Pruebas automatizadas de protocolo, juego, concurrencia, persistencia y recuperación, incluidas 35 familias de regresión del juego. Los casos de recursos originales necesitan los archivos del cliente.
+- [x] Pruebas automatizadas de protocolo, juego, concurrencia, persistencia y recuperación. Los casos de recursos originales necesitan los archivos del cliente.
 
 La separación de zonas permite escalar hacia miles de usuarios. La prueba local no garantiza capacidad para varios miles de jugadores combatiendo. La visibilidad de jugadores todavía abarca toda la escena; faltan el filtrado espacial de replicación, la distribución dinámica, el almacenamiento replicado y la recuperación automática de servicios.
 
@@ -228,6 +237,7 @@ La separación de zonas permite escalar hacia miles de usuarios. La prueba local
 
 - [x] Login beta con contraseña, selección/creación de personajes, estado inicial y reconexión.
 - [x] Ventana bancaria original con importes elegidos para depósitos/retiros, saldos sincronizados, autorización por NPC/distancia y fondos persistentes. Ver [banco nativo](docs/native-bank.md) para el alcance de validación.
+- [x] Perfil BBO ENG separado para login/entrada al mundo, cuatro personajes, respuesta al ping nativo, lectura de INI binarios originales y despliegue Docker aislado. Ver [alcance BBO](docs/bbo-client.md).
 - [x] Compatibilidad entre cara, esqueleto y cuerpo originales, modelos de equipamiento por sexo y reparación persistente de apariencias guardadas incompatibles. La compatibilidad local del cliente corrige el recorte de cabezas, muestra las biografías originales durante la creación y restaura el nombre seleccionado en el control de información. Las estadísticas detalladas de la ficha siguen en investigación. Ver [apariencia del cliente](docs/character-appearance.md).
 - [x] Descripciones originales de las ciudades en creación, con el identificador numérico elegido conservado al reconectar. La compatibilidad local del cliente original mantiene las siete habilidades de creación dentro de su lista desplazable y corrige los recortes de los diez nombres de ciudades.
 - [x] Registro/restablecimiento local de cuentas, verificadores PBKDF2 con sal, comprobación asíncrona limitada, revisiones de credenciales y autenticación de desarrollo explícita.
@@ -238,8 +248,13 @@ La separación de zonas permite escalar hacia miles de usuarios. La prueba local
 - [x] Diálogos/servicios de NPC, notificaciones legibles y orden de ventanas del Skill Tutor. Las órdenes de aprendizaje requieren un instructor cercano configurado y respetan su límite de enseñanza; las lecciones pagadas se conservan al reconectar.
 - [x] Validación de servicios configurados por NPC para transferencias bancarias, almacén, adquisición de mascota, nobleza, creación de gremios, opciones de comercio y correo, y paneles de astillero/flota. Las operaciones vuelven a comprobar el alcance; se conservan los controles personales de mascota y correo.
 - [x] Aprendizaje pago, experiencia/niveles, habilidades activas, recargas, efectos y paquetes de animación por arma.
+- [x] Nivel y experiencia del personaje BBO en la interfaz original, aviso de subida de nivel y persistencia al reconectar. [Nivel del personaje en BBO](docs/bbo-client.md#character-level)
 - [x] Misiones disponibles: requisitos, ofertas, diario, indicadores, progreso, entrega de objetos y recompensas únicas.
 - [x] Guías introductorias terrestres/navales persistentes y prólogo implementado con diálogos nativos, incluida su omisión.
+- [x] Guía nativa BBO con textos originales del cliente y progreso persistente. La carga del campo de prácticas compatible conserva los personajes existentes.
+- [x] Grillas terrestres BBO con compresión RLE hasta 4096×4096, consultas espaciales de interacción y caché de rutas acotada, con cobertura de los recursos originales de ciudad y puerto de Atenas.
+- [x] Seguimiento manual de tareas aceptadas en BBO mediante comandos nativos y restauración al reconectar o cambiar de escena.
+- [x] Catálogo original de profesión e historia de BBO, elección inicial de profesión persistente y actualización de los primeros objetivos de profesión y tutor. [Alcance de las misiones](docs/bbo-profession-quests.md)
 - [x] Visualización básica de mascotas, nombre, órdenes de seguir/esperar y persistencia.
 - [x] Soporte de localización de textos del servidor y mensajes parciales en español.
 - [x] Catálogo automático para investigar protocolo: paquetes/comandos/opciones de NPC desconocidos, manejadores marcados como incompletos, errores de procesamiento, eventos/RPC de servicio no manejados y fallos de RPC del gateway, con escritura asíncrona limitada y comando de consulta.
@@ -254,6 +269,8 @@ La separación de zonas permite escalar hacia miles de usuarios. La prueba local
 - [x] Recolección, minería/fundición, tala/procesamiento, forja, fabricación y uso/equipamiento de los resultados de las recetas disponibles.
 - [x] Recuperación de materiales/botín y ciclo de recolección/fabricación conservado al reconectar.
 - [x] Comercios NPC, compra/venta, banco, límites de plata y requisitos/costes de nobleza.
+- [x] Compra, venta y recompra desde las confirmaciones originales de BBO, con inventario y plata verificados al reconectar. La lista de recompra dura lo que dura la sesión del personaje. [Economía de BBO](docs/bbo-client.md#merchant-and-bank)
+- [x] Depósitos, retiros y transferencias entre personajes desde la ventana bancaria original de BBO, con saldos verificados al reconectar. [Banco nativo](docs/native-bank.md#validation)
 - [x] Intercambio consentido entre jugadores con transferencia atómica de objetos/dinero, capacidad y cancelación.
 - [x] Puestos de venta/reparación conservando identidad y desgaste del equipo.
 - [x] Cartas/paquetes, destinatarios conectados/desconectados, personajes alternativos, retiro en almacén y transferencias atómicas entre zonas.
@@ -272,6 +289,11 @@ La separación de zonas permite escalar hacia miles de usuarios. La prueba local
 ## Checklist pendiente para un servidor completo
 
 ### Contenido y compatibilidad con el cliente original
+
+- [ ] Verificar el seguimiento manual general de tareas BBO en el cliente original e implementar el seguimiento automático cuando se confirmen sus reglas.
+- [ ] Habilitar la aceptación y las recompensas de las misiones de profesión BBO tras verificar los requisitos originales, los NPC que las entregan, las definiciones de los objetos y la EXP de profesión de cada misión. [Requisitos pendientes de las misiones](docs/bbo-profession-quests.md#remaining-execution-requirements)
+- [ ] Validar dentro del cliente original los cambios finales de la guía y el regreso al lugar de nacimiento, incluida la reconexión. Ya existe cobertura automática con SQLite.
+- [ ] Completar las transiciones del tutorial BBO: este cliente no incluye el escenario de práctica en alta mar `1000002`; faltan las misiones de profesión y contenido posterior basados en datos originales. Ver [limitaciones BBO](docs/bbo-client.md).
 
 - [ ] Poblar/validar todos los puertos, interiores, instancias, enlaces, NPC, monstruos, recursos, botines y servicios.
 - [ ] Completar la introducción y el tutorial original por misiones. Las guías añadidas no reconstruyen todo el tutorial histórico.

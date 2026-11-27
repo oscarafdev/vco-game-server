@@ -2,7 +2,7 @@
 
 [Español](README.ES.md)
 
-C++20 server emulator for the original **Voyage Century Online beta 1.21** client. Six processes provide the gateway, authentication, two world zones, social services, and persistent storage. No .NET runtime is required.
+C++20 server emulator for **Voyage Century Online beta 1.21** and the **Bounty Bay Online English client**. Six processes provide the gateway, authentication, two world zones, social services, and persistent storage. No .NET runtime is required.
 
 **Status:** playable development server with persistent progression and distributed zone ownership. Designed to scale toward thousands of concurrent users; a local test verified **1,000 simultaneous connections**, movement, and persistence after simultaneous disconnection. It is not yet a complete recreation of the commercial game or a production-ready public service.
 
@@ -11,7 +11,7 @@ C++20 server emulator for the original **Voyage Century Online beta 1.21** clien
 - Windows client: [Voyage Century Online — Game Client (beta)](https://www.moddb.com/games/voyage-century-online/downloads/game-client-beta).
 - Installer: `voyagecenturyonline1.21.exe`, published April 9, 2007; 1,227,797,048 bytes. The download page lists MD5 `f7a4a68811a62b315ea43f1f9eda8fb9`.
 - The server requires the installed client's complete `resource` directory: scene geometry, PATH navigation, and INI definitions. Client binaries and original assets are **not included**.
-- Compatibility targets this beta protocol. Current VCO releases and Bounty Bay Online clients are not interchangeable with it.
+- The `bbo` branch supports the Bounty Bay Online English installation with `Core.exe` version `2012, 5, 29, 3878`. It uses its own `voyage/RESOURCE` directory and connection profile. [BBO client setup and compatibility](docs/bbo-client.md)
 - Quest markers, journal text, and other UI features also depend on client INI definitions. This repository does not install client patches, translations, resolution fixes, or graphics wrappers.
 
 Recommended layout:
@@ -55,6 +55,8 @@ Development commands are denied by default. Configure zone access in `CommandPer
 
 Requires Git, Docker Engine/Desktop with Linux containers, and Compose v2. Install/extract the client separately before starting the zones.
 
+For BBO ENG, check out `bbo` and use the [BBO Compose setup](docs/bbo-client.md#docker). The commands below start the VCO beta deployment.
+
 ```sh
 git clone --branch master https://github.com/oscarafdev/vco-game-server.git
 cd vco-game-server
@@ -81,6 +83,11 @@ In PowerShell, use `Copy-Item` in place of `cp` if needed. The image builds the 
 ```powershell
 ./scripts/Build.ps1
 ```
+
+Use `./scripts/Build.ps1 -WithBboResources` to include the original BBO resource
+checks as well. Set `VCO_BBO_RESOURCE_PATH` for a different BBO installation.
+These isolated builds run automatic tests without opening the game or deploying
+the services.
 
 The default resource mount is `../Client/voyage/resource`. For another installation, create an ignored `.env` before starting Compose:
 
@@ -134,6 +141,8 @@ Do not add `--volumes` to `down` unless you intend to delete the database. Back 
 ## Run without Docker
 
 Build on Linux/WSL2, using Debian 12 or a compatible Ubuntu toolchain with C++20 support. A native MSVC build is not currently verified. The Windows client can connect to the Linux/WSL server.
+
+After building, use the [BBO settings](docs/bbo-client.md#without-docker) to run with the English BBO client.
 
 ```sh
 sudo apt-get update
@@ -220,7 +229,7 @@ Checked items describe the implemented scope and supplied content, not the comme
 - [x] Scene index and spatial candidate lookup for land AI, preserving existing visibility and range rules.
 - [x] Tick, queue, and storage metrics.
 - [x] Local load test: 1,000 connections, two zones, four scenes, 60 seconds, 250 confirmed moving characters, zero unexpected disconnects, 1,000 saved accounts, and zero retained session leases after simultaneous close.
-- [x] Automated protocol, gameplay, concurrency, persistence, and recovery tests, including 35 tracked gameplay regression families. Original-resource cases require the client assets.
+- [x] Automated protocol, gameplay, concurrency, persistence, and recovery tests. Original-resource cases require the client assets.
 
 Zone separation supports scaling toward thousands of users. The local test is not a guarantee for several thousand combat-active players. Player visibility is currently scene-wide; spatial replication filtering, dynamic server meshing, replicated storage, and automatic failover remain unimplemented.
 
@@ -228,6 +237,7 @@ Zone separation supports scaling toward thousands of users. The local test is no
 
 - [x] Beta password login, character selection/creation, starter state, and reconnect.
 - [x] Original bank window with selected deposit/withdrawal amounts, synchronized balances, NPC/range authorization, and persisted bank funds. See [native bank](docs/native-bank.md) for validation scope.
+- [x] Separate BBO ENG login/world-entry profile, four character slots, native ping replies, compiled original INI support and isolated Docker deployment. See [BBO compatibility scope](docs/bbo-client.md).
 - [x] Native face/rig/body compatibility, sex-specific equipment models, and persisted repair of incompatible saved appearances. Local client compatibility fixes creation head clipping, shows original model biographies during creation, and restores the selected character's name in the information control. Detailed profile statistics remain under investigation. See [client appearance](docs/character-appearance.md).
 - [x] Original birthplace descriptions during creation, with the selected numeric city retained after reconnect. Local original-client compatibility keeps all seven creation skills inside their scrollable frame and fixes the ten city names' atlas rectangles.
 - [x] Local account enrollment/reset, salted PBKDF2 verifiers, bounded asynchronous verification, credential revision fencing, and explicit development authentication.
@@ -238,8 +248,13 @@ Zone separation supports scaling toward thousands of users. The local test is no
 - [x] NPC dialogue/services, readable server notifications, and skill-tutor panel ordering. Learning commands require a nearby configured instructor and use that instructor's teaching cap; paid lessons persist after reconnecting.
 - [x] Configured NPC service authorization for bank transfers, warehouse operations, pet acquisition, nobility, guild creation, merchant and postal dialogue options, and shipyard/fleet panels. Transactions recheck interaction range; existing personal pet and mail controls remain available.
 - [x] Paid skill learning, experience/levels, active skills, cooldowns, effects, and weapon animation packets.
+- [x] BBO character level and experience in the original HUD, native level-up notification, and persistence on reconnect. [BBO character level](docs/bbo-client.md#character-level)
 - [x] Supplied quests: prerequisites, offers, journal updates, markers, progress, item hand-in, and one-time rewards.
 - [x] Persistent introductory land/naval guides and the implemented native-dialogue prologue, including skipping.
+- [x] BBO native Novice Guide with original client text and saved tutorial progress. Compatible practice battlefield loading preserves existing characters.
+- [x] BBO signed-RLE land obstacle grids through 4096×4096, spatial interaction searches, and bounded route caching, with original Athens city/port resource coverage.
+- [x] BBO manual tracking of accepted tasks with native commands and restoration after reconnect and scene changes.
+- [x] Original BBO profession/story catalogue, persistent initial profession choice, and objective updates for the first profession/tutor tasks. [Profession mission scope](docs/bbo-profession-quests.md)
 - [x] Basic pet display, naming, follow/stay commands, and persistence.
 - [x] Server text localization support and partial Spanish messages.
 - [x] Automatic protocol investigation catalogs: unknown client packets/commands/NPC options, explicit unfinished handlers, processing errors, unhandled service events/RPCs, and gateway RPC failures, with asynchronous bounded logging and a report command.
@@ -254,6 +269,8 @@ Zone separation supports scaling toward thousands of users. The local test is no
 - [x] Harvesting, mining/smelting, logging/processing, forging, crafting, and use/equipment of supplied recipe results.
 - [x] Material/loot recovery and resource-to-crafting progression across reconnects.
 - [x] NPC shops, buying/selling, bank operations, silver limits, and nobility requirements/costs.
+- [x] BBO native merchant buy, sell, and buyback confirmations, with inventory and silver verified after reconnect. The buyback list lasts for the current character session. [BBO economy](docs/bbo-client.md#merchant-and-bank)
+- [x] BBO deposits, withdrawals, and transfers between characters from the original bank window, with balances verified after reconnect. [Native bank](docs/native-bank.md#validation)
 - [x] Consensual player trade with atomic item/money transfer, capacity checks, and cancellation.
 - [x] Player sale/repair stalls preserving equipment identity and wear.
 - [x] Letters/parcels, online/offline recipients, alternate characters, warehouse claims, and atomic cross-zone transfers.
@@ -272,6 +289,11 @@ Zone separation supports scaling toward thousands of users. The local test is no
 ## Remaining checklist for a complete server
 
 ### Content and original-client compatibility
+
+- [ ] Verify general BBO manual task tracking in the original client and implement automatic tracking once its rules are confirmed.
+- [ ] Enable BBO profession mission acceptance and rewards after verifying original eligibility, giver bindings, item definitions, and mission-specific profession XP grants. [Remaining mission requirements](docs/bbo-profession-quests.md#remaining-execution-requirements)
+- [ ] Validate the final BBO guide updates and birthplace action end to end with the original client, including reconnect. Automated SQLite coverage is implemented.
+- [ ] Complete BBO tutorial transitions: the supplied client lacks legacy high-seas practice scene `1000002`; profession missions and later content need original-data mapping. See [BBO limitations](docs/bbo-client.md).
 
 - [ ] Populate/validate every port, interior, instance, travel link, NPC, monster, resource, loot table, and service.
 - [ ] Complete original mission-based onboarding/tutorials. The additional introductory guides are not a full historical tutorial reconstruction.

@@ -39,8 +39,13 @@ void Player::open_shop(const Json &stock) {
         }
     }
     price_inventory();
+    open_shop_buyback();
 }
 void Player::buy(int view, int index, int amount) {
+    if (view == ShopBuyback::view) {
+        buy_back(index, amount);
+        return;
+    }
     if (view == 16) {
         buy_from_stall(index, amount);
         return;
@@ -149,13 +154,21 @@ void Player::sell(int shop_view, int view, int index, int amount) {
         sell_to_stall(view, index, amount);
         return;
     }
-    if (!require_npc_service("Trade") || !shop.contains(std::to_string(shop_view)) || amount <= 0 || view == 4 ||
+    if (shop_view == ShopBuyback::view || !require_npc_service("Trade") ||
+        !shop.contains(std::to_string(shop_view)) ||
         (view != 1 && view != 2 && view != 3 && view != 8))
         return;
     Items items(data, character());
     auto &bag = items.slots(view);
     auto key = std::to_string(index);
-    if (!bag.contains(key) || amount > bag[key].value("Amount", 1))
+    if (!bag.contains(key))
+        return;
+    const auto available = bag[key].value("Amount", 1);
+    // BBO's original single-item popup hides the quantity field and sends zero.
+    if (amount == 0 && available == 1 && shop_view == 17 && view == 3 &&
+        protocol::client_variant(data.config) == protocol::ClientVariant::BountyBay)
+        amount = 1;
+    if (amount <= 0 || amount > available)
         return;
     auto item = bag[key];
     auto name = item["Name"].get<std::string>();
@@ -176,6 +189,7 @@ void Player::sell(int shop_view, int view, int index, int amount) {
     if (profit > 0)
         gain_skill("SKILL_SPEECHCRAFT",
                    profit * data.rules["Skills"].value("EloquenceExperiencePerProfit", 1));
+    remember_shop_sale(item, amount, money - before.value("Money", 0));
     price_inventory();
     dirty = true;
 }

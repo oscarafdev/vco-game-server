@@ -1,5 +1,6 @@
 #pragma once
 #include "vco/protocol/codec.hpp"
+#include "vco/protocol/client_profile.hpp"
 #include <unordered_map>
 namespace vco::protocol {
 class Packets {
@@ -8,7 +9,7 @@ class Packets {
     std::unordered_map<std::string, std::size_t> indices_;
 
   public:
-    explicit Packets(const std::filesystem::path &data);
+    explicit Packets(const std::filesystem::path &data, ClientVariant variant = ClientVariant::VcoBeta);
     Json known(const Json &properties) const;
     bool accepts(const std::string &name, const Json &value) const;
     void value(Writer &writer, const std::string &type, const Json &value) const;
@@ -31,7 +32,8 @@ class Packets {
 Bytes handshake();
 Bytes verify_picture();
 Bytes server_list(const Json &config);
-Bytes character_list(const Json &characters, const Json &catalog, const Json &creation);
+Bytes character_list(const Json &characters, const Json &catalog, const Json &creation,
+                     ClientVariant variant = ClientVariant::VcoBeta);
 Bytes create_info(const Json &creation);
 Bytes script(const std::string &text, int object = 0, int second = 0);
 Bytes system_message(const std::string &text, int kind = 2);

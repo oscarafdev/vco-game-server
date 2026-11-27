@@ -6,6 +6,13 @@ find_package(OpenSSL REQUIRED)
 find_package(SQLite3 REQUIRED)
 find_package(nlohmann_json 3.11 REQUIRED)
 add_library(vco_core
+  src/game/bbo_quest_catalogue.cpp src/game/bbo_profession_quests.cpp src/game/bbo_character_level.cpp
+  src/protocol/client_profile.cpp
+  src/game/native_ini.cpp
+  src/game/path_grid_query.cpp
+  src/game/quest_tracking.cpp
+  src/game/client_control.cpp
+  src/game/bbo_tutorial.cpp
   src/diagnostics/protocol_gaps.cpp src/game/client_diagnostics.cpp
   src/protocol/password.cpp src/security/password_verifier.cpp src/security/login_verifier.cpp
   src/storage/credentials.cpp
@@ -66,7 +73,7 @@ add_library(vco_core
   src/game/fleet_market.cpp src/game/fleet_menu.cpp src/game/fleet_rebuild.cpp src/game/fleet_dye.cpp
   src/game/surface.cpp src/game/path_grid.cpp src/game/navigation.cpp src/game/movement.cpp
   src/game/items.cpp src/game/localization.cpp src/game/inventory.cpp src/game/dialogue.cpp
-  src/game/shops.cpp src/game/progression.cpp src/game/prologue.cpp src/game/fleet.cpp src/game/shipyard.cpp
+  src/game/shops.cpp src/game/shop_buyback.cpp src/game/progression.cpp src/game/prologue.cpp src/game/fleet.cpp src/game/shipyard.cpp
   src/game/item_delivery.cpp src/game/quests.cpp src/game/resource_stock.cpp src/game/resources.cpp src/game/crafting.cpp src/game/skill_tutor.cpp src/game/travel.cpp)
 target_include_directories(vco_core PUBLIC include)
 target_compile_features(vco_core PUBLIC cxx_std_20)
@@ -80,14 +87,22 @@ add_executable(vco-service src/app/main.cpp ${VCO_GATEWAY_SOURCES} src/services/
   src/services/storage.cpp src/services/social_service.cpp ${VCO_ZONE_SOURCES})
 target_link_libraries(vco-service PRIVATE vco_core)
 add_executable(vco-account src/app/account.cpp)
+add_executable(vco-content src/app/content.cpp)
+target_link_libraries(vco-content PRIVATE vco_core)
 target_link_libraries(vco-account PRIVATE vco_core)
-foreach(target vco_core vco-service vco-account)
+foreach(target vco_core vco-service vco-account vco-content)
   target_compile_options(${target} PRIVATE -Wall -Wextra -Wpedantic -Werror)
 endforeach()
 if(BUILD_TESTING)
   add_executable(vco-fixture-identity tests/fixture_identity.cpp)
   target_link_libraries(vco-fixture-identity PRIVATE vco_core)
   add_executable(vco-tests tests/core_tests.cpp tests/protocol_parity.cpp tests/navigation_tests.cpp tests/gameplay_tests.cpp tests/progress_tests.cpp tests/travel_tests.cpp tests/voyage_tests.cpp tests/combat_tests.cpp tests/interaction_tests.cpp tests/naval_tests.cpp tests/rpc_tests.cpp tests/fleet_tests.cpp)
+  target_sources(vco-tests PRIVATE tests/client_profile_tests.cpp)
+  target_sources(vco-tests PRIVATE tests/bbo_tutorial_tests.cpp)
+  target_sources(vco-tests PRIVATE tests/bbo_navigation_tests.cpp)
+  target_sources(vco-tests PRIVATE tests/quest_tracking_tests.cpp)
+  target_sources(vco-tests PRIVATE tests/bbo_profession_quests_tests.cpp)
+  target_sources(vco-tests PRIVATE tests/native_ini_tests.cpp)
   target_sources(vco-tests PRIVATE tests/repair_tests.cpp)
   target_sources(vco-tests PRIVATE tests/tutorial_tests.cpp)
   target_sources(vco-tests PRIVATE tests/storage_tests.cpp)

@@ -59,6 +59,24 @@ void preserve_canonical() {
               result.at("document").at("Characters")[0] == current.at("Characters")[0],
           "Existing canonical character stays first and unknown fields survive");
 }
+void bbo_slots() {
+    TemporaryDatabase fixture;
+    storage::Repository repository(fixture.path);
+    seed(fixture.path, "login:vcotest",
+         document(Json::array({character("First", 100), character("Second", 200)})));
+    seed(fixture.path, first.substr(0, 32),
+         document(Json::array({character("Third", 300), character("Fourth", 400)})));
+    claim(repository);
+    rejected(repository, request());
+    auto bbo = request();
+    bbo["characterLimit"] = 4;
+    const auto merged = repository.apply(bbo);
+    const auto &characters = merged.at("document").at("Characters");
+    check(characters.size() == 4 && characters[0]["Name"] == "First" && characters[3]["Name"] == "Fourth",
+          "Explicit BBO slot capacity preserves all four characters while beta merge stays refused");
+    check(repository.apply(bbo).at("document") == merged.at("document"),
+          "Four-slot migration is idempotent across reconnect");
+}
 void refusals() {
     for (int mode = 0; mode < 5; ++mode) {
         TemporaryDatabase fixture;
@@ -118,6 +136,7 @@ void alias_precedence() {
 void login_migration_tests() {
     merge_and_restart();
     preserve_canonical();
+    bbo_slots();
     refusals();
     alias_precedence();
     std::cout << "PASS original login account merge, aliases, slot/collision guards, leases, failure "

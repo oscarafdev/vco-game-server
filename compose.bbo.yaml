@@ -1,0 +1,27 @@
+# Layer over compose.yaml. Uses a separate image, network and persistent state.
+name: vconline-bbo
+x-bbo-service: &bbo
+  image: vconline-cpp:bbo
+  environment:
+    VCO_CLIENT_PROTOCOL: bbo
+    VCO_GAME_PORT: "18301"
+services:
+  storage:
+    <<: *bbo
+  auth:
+    <<: *bbo
+  social:
+    <<: *bbo
+  zone:
+    <<: *bbo
+    volumes:
+      - "${BBO_RESOURCE_PATH:-../Bounty Bay Online(ENG)/voyage/RESOURCE}:/client/resource:ro"
+  zone-east:
+    <<: *bbo
+    volumes:
+      - "${BBO_RESOURCE_PATH:-../Bounty Bay Online(ENG)/voyage/RESOURCE}:/client/resource:ro"
+  gateway:
+    <<: *bbo
+    ports: !override
+      - "127.0.0.1:18300:7300"
+      - "127.0.0.1:18301:7301"

@@ -71,7 +71,8 @@ void Connection::pump() {
         const auto opcode = packet.size() >= 2 ? protocol::Reader(packet).u16() : -1;
         if (opcode == 7)
             send(protocol::server_list(owner.config));
-        else if (opcode != 6)
+        else if (opcode != 6 && !(opcode == 0x17 &&
+                                  protocol::client_variant(owner.config) == protocol::ClientVariant::BountyBay))
             owner.diagnostics.record("packet", std::to_string(opcode), "unhandled",
                                      {{"Session", id}, {"Phase", "server_list"}}, packet);
         pump();

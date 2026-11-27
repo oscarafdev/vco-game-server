@@ -1,5 +1,10 @@
 #include "vco/game/native_movement.hpp"
 #include "vco/game/client_diagnostics.hpp"
+#include "vco/game/client_control.hpp"
+#include "vco/game/bbo_tutorial.hpp"
+#include "vco/game/bbo_character_level.hpp"
+#include "vco/game/quest_tracking.hpp"
+#include "vco/game/bbo_profession_quests.hpp"
 #include "vco/game/player.hpp"
 #include <cmath>
 #include <sstream>
@@ -33,6 +38,7 @@ void Player::handle(const Bytes &packet) {
         }
         if (id == 15) {
             tutorial_scene_loaded();
+            project_bbo_character_level(*this, BboLevelProjection::scene_ready);
             claim_loot();
             return;
         }
@@ -60,6 +66,12 @@ void Player::handle(const Bytes &packet) {
             for (std::string word; input >> word;)
                 words.push_back(word);
             if (!words.empty()) {
+                if (handle_client_control(*this, words))
+                    return;
+                if (handle_bbo_profession_command(*this, words))
+                    return;
+                if (handle_quest_tracking_command(*this, words))
+                    return;
                 const bool known = std::any_of(data.known_commands.begin(), data.known_commands.end(),
                     [&](const Json &entry) { return entry.get_ref<const std::string &>() == words.front(); });
                 if (id == 0x0b && !known && !text.starts_with('/')) {
@@ -80,6 +92,10 @@ void Player::handle(const Bytes &packet) {
     }
 }
 void Player::command(const std::vector<std::string> &words) {
+    if (handle_bbo_profession_command(*this, words))
+        return;
+    if (handle_quest_tracking_command(*this, words))
+        return;
     auto &name = words[0];
     if (name == "/tutorial") {
         show_tutorial();
@@ -152,6 +168,8 @@ void Player::command(const std::vector<std::string> &words) {
         sail_off();
         return;
     }
+    if (handle_bbo_tutorial_command(*this, words))
+        return;
     if (name == "NoviceToNext" && words.size() == 2 && words[1] == "All") {
         if (scene == data.prologue["HighSeasScene"] && !character()["Prologue"].is_null() &&
             character()["Prologue"]["Step"] == "HighSeas" &&

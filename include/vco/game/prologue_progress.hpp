@@ -1,11 +1,12 @@
 #pragma once
 #include "vco/common.hpp"
 #include <array>
+#include <optional>
 #include <string_view>
 namespace vco::game {
-inline int prologue_hint(const Json &progress) {
+inline std::optional<int> prologue_guide_page(const Json &progress) {
     if (progress.is_null())
-        return 0;
+        return {};
     auto step = progress.value("Step", std::string{});
     static constexpr std::array<std::pair<std::string_view, int>, 10> hints{{{"Captain", 0},
                                                                              {"Ship", 1},
@@ -20,6 +21,9 @@ inline int prologue_hint(const Json &progress) {
     for (auto [name, hint] : hints)
         if (step == name)
             return hint;
-    return 0;
+    return {};
+}
+inline int prologue_hint(const Json &progress) {
+    return prologue_guide_page(progress).value_or(0);
 }
 } // namespace vco::game

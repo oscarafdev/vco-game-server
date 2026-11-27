@@ -9,6 +9,7 @@ namespace vco::game {
 class Navigation;
 class World;
 class SeaWorld;
+class BboQuestCatalogue;
 struct Vec3 {
     float x = 0, y = 0, z = 0;
 };
@@ -39,6 +40,8 @@ class Data {
     Json actions, gestures;
     int gesture(const std::string &name) const;
     Json skill_profiles, lessons, skill_titles, owned_ship_defaults;
+    Json bbo_profession_quests = Json::array();
+    std::shared_ptr<const BboQuestCatalogue> bbo_quests;
     ResourceStock resource_stock;
     std::shared_ptr<World> world;
     std::shared_ptr<SeaWorld> sea_world;

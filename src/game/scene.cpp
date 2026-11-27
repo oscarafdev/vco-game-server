@@ -27,6 +27,7 @@ void Player::enter_scene(int id, std::optional<Vec3> position) {
     accepted_journal.reset();
     objective_journal.reset();
     completed_journal.reset();
+    tracked_journal.reset();
     available_tasks = Json::array();
     letter_table.reset();
     parcel_table.reset();
@@ -36,7 +37,9 @@ void Player::enter_scene(int id, std::optional<Vec3> position) {
     auto at = arrival.position;
     height = at.y;
     motion = {at.x, at.z, at.x, at.z, data.config["World"]["RunSpeed"].get<float>()};
-    send(protocol::Writer(3).u32(1).u32(0).u32(0).u32(id).data);
+    const bool bbo = protocol::client_variant(data.config) == protocol::ClientVariant::BountyBay;
+    const auto native = protocol::client_scene_id(protocol::client_variant(data.config), id);
+    send(protocol::Writer(3).u32(bbo ? 42 : 1).u32(bbo ? 1 : 0).u32(0).u32(native).data);
     int model = sea ? ship_type()["Model"].get<int>() : character().value("Role", 3001001);
     show_object(1, sea ? (id / 1000 == 1000 ? 104 : 4) : 1, model, sea ? ship_properties() : properties, at);
     scene_state();

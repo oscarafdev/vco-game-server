@@ -14,6 +14,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends libssl3 libsqli
 ENV TZ=America/Argentina/Buenos_Aires
 COPY --from=build /build/vco-service /usr/local/bin/vco-service
 COPY --from=build /build/vco-account /usr/local/bin/vco-account
+COPY --from=build /build/vco-content /usr/local/bin/vco-content
 COPY data /app/data
 COPY config /app/config
 WORKDIR /app

@@ -31,6 +31,7 @@
     "HP",
     "MaxHP",
     "Level",
+    "WorkLevel",
     "Title",
     "RatioHP",
     "RatioSP",

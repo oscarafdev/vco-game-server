@@ -4,6 +4,8 @@
 namespace vco::game {
 void Player::state_tables() {
     auto &c = character();
+    if (protocol::client_variant(data.config) == protocol::ClientVariant::BountyBay)
+        send(data.packets.table_clear("Task_Attached"));
     skill_state();
     send_shortcuts(false);
     for (auto name :

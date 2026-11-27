@@ -8,7 +8,7 @@ namespace {
 std::map<sqlite3_int64, std::string> candidates(sqlite3 *database, const Json &aliases,
                                                 const std::string &normalized) {
     // Modern canonical accounts need no DES work or document scan at each login.
-    // The source insertion order still determines the two native character slots.
+    // Source insertion order determines the configured native character slots.
     std::map<sqlite3_int64, std::string> result;
     auto legacy = prepare(database, "SELECT rowid,id FROM accounts WHERE length(id)=32");
     int status;
@@ -36,8 +36,8 @@ Json Repository::resolve_login(const Json &command) {
     const auto &aliases = command.at("aliases");
     int limit = command.value("characterLimit", 2);
     if (normalized.empty() || account != "login:" + normalized || !aliases.is_object() || limit < 1 ||
-        limit > 2)
-        throw std::runtime_error("Invalid beta login migration request");
+        limit > 4)
+        throw std::runtime_error("Invalid client login migration request");
     execute("SAVEPOINT vco_login_migration");
     try {
         auto lease = prepare(database_, "SELECT owner,expires FROM leases WHERE account=?");

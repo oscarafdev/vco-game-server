@@ -3,6 +3,7 @@
 #include "vco/game/client_diagnostics.hpp"
 #include "vco/game/player.hpp"
 #include "vco/game/world.hpp"
+#include "vco/protocol/client_profile.hpp"
 #include <cmath>
 namespace vco::game {
 namespace {
@@ -245,12 +246,17 @@ void Player::choose_option(int target, int option) {
         return;
     case 1:
         if ((*definition).contains("Shop") && !(*definition)["Shop"].is_null()) {
+            const bool bbo = protocol::client_variant(data.config) == protocol::ClientVariant::BountyBay;
+            // Hide the NPC panel before BBO opens its shop views. Keep the NPC bound for transactions.
+            if (bbo)
+                send(protocol::script("CloseMenu"));
             open_shop((*definition)["Shop"]);
-            send(protocol::dialogue(
-                target,
-                Json::array(
-                    {Json::array({0, 0, "Click an item to buy it. Press Sell, then click one of yours."}),
-                     Json::array({2, 3, "Goodbye"})})));
+            if (!bbo)
+                send(protocol::dialogue(
+                    target,
+                    Json::array(
+                        {Json::array({0, 0, "Click an item to buy it. Press Sell, then click one of yours."}),
+                         Json::array({2, 3, "Goodbye"})})));
         }
         return;
     case 2:

@@ -5,19 +5,32 @@ PathGrid PathGrid::load(const std::filesystem::path &path, MapFrame frame) {
     std::ifstream input(path, std::ios::binary);
     if (!input)
         throw std::runtime_error("Missing PATH");
-    Bytes bytes{std::istreambuf_iterator<char>(input), std::istreambuf_iterator<char>()};
+    // The supplied BBO resources include 4096x4096 grids. Bound both encoded
+    // input and decoded cells before allocation; these are resource limits.
+    constexpr std::size_t maximum_dimension = 4096;
+    constexpr std::size_t maximum_cells = maximum_dimension * maximum_dimension;
+    input.seekg(0, std::ios::end);
+    const auto encoded_size = input.tellg();
+    if (encoded_size < 8 || encoded_size > std::streamoff(8 + 4 * maximum_cells))
+        throw std::runtime_error("Invalid PATH size");
+    input.seekg(0);
+    Bytes bytes(static_cast<std::size_t>(encoded_size));
+    if (!input.read(reinterpret_cast<char *>(bytes.data()), bytes.size()))
+        throw std::runtime_error("Cannot read PATH");
     if (bytes.size() < 8 || bytes.size() % 4)
         throw std::runtime_error("Truncated PATH");
     protocol::Reader reader(bytes);
     PathGrid result;
-    result.columns = reader.u32();
-    result.rows = reader.u32();
+    const auto columns = reader.u32(), rows = reader.u32();
     result.frame_ = frame;
-    if (result.columns < 1 || result.columns > 128 || result.rows < 1 || result.rows > 128 ||
+    if (columns < 1 || columns > maximum_dimension || rows < 1 || rows > maximum_dimension ||
         !std::isfinite(frame.x) || !std::isfinite(frame.z) || !std::isfinite(frame.width) ||
         !std::isfinite(frame.height) || frame.width <= 0 || frame.height <= 0)
         throw std::runtime_error("Invalid PATH dimensions");
-    std::size_t size = result.columns * result.rows;
+    result.columns = static_cast<int>(columns);
+    result.rows = static_cast<int>(rows);
+    const std::size_t size = std::size_t(columns) * rows;
+    result.cells_.reserve(size);
     while (reader.position < bytes.size()) {
         auto run = static_cast<std::int32_t>(reader.u32());
         auto count = std::abs(std::int64_t(run));
@@ -33,7 +46,7 @@ std::optional<std::pair<int, int>> PathGrid::cell(Point at) const {
     if (!std::isfinite(at.x) || !std::isfinite(at.z))
         return {};
     float x = (at.x - frame_.x) / (frame_.width / columns), z = (at.z - frame_.z) / (frame_.height / rows);
-    if (x <= -1 || z <= -1 || x >= columns || z >= rows)
+    if (!std::isfinite(x) || !std::isfinite(z) || x <= -1 || z <= -1 || x >= columns || z >= rows)
         return {};
     return std::pair{int(x), rows - 1 - int(z)};
 }

@@ -1,4 +1,5 @@
 #include "vco/game/search_areas.hpp"
+#include "vco/game/native_ini.hpp"
 #include <charconv>
 #include <cmath>
 namespace vco::game {
@@ -23,49 +24,29 @@ float number(std::string text) {
 }
 } // namespace
 std::vector<SearchArea> load_search_areas(const std::filesystem::path &path, int scene) {
-    std::ifstream input(path);
     std::vector<SearchArea> areas;
-    bool selected = false, first_line = true;
-    if (!input) {
-        if (std::filesystem::exists(path))
-            throw std::runtime_error("Cannot read PATH search areas");
-        return areas;
-    }
-    std::string section = "[";
-    section += std::to_string(scene);
-    section += ']';
-    for (std::string line; std::getline(input, line);) {
-        if (first_line && line.starts_with("\xef\xbb\xbf"))
-            line.erase(0, 3);
-        first_line = false;
-        line = trim(line.substr(0, line.find(';')));
-        if (line.starts_with('[')) {
-            selected = line == section;
+    for (const auto &section : read_native_ini(path)) {
+        if (section.name != std::to_string(scene))
             continue;
+        for (const auto &[name, text] : section.entries) {
+            auto key = name;
+            for (char &c : key)
+                if (c >= 'A' && c <= 'Z')
+                    c += 'a' - 'A';
+            if (!key.starts_with("area"))
+                continue;
+            std::array<float, 4> values{};
+            std::size_t offset = 0;
+            for (std::size_t i = 0; i < values.size(); ++i) {
+                auto comma = text.find(',', offset);
+                if ((i + 1 < values.size()) != (comma != std::string::npos))
+                    throw std::runtime_error("Invalid PATH search area field count");
+                values[i] = number(text.substr(offset, comma == std::string::npos ? comma : comma - offset));
+                if (comma != std::string::npos)
+                    offset = comma + 1;
+            }
+            areas.push_back({values[0], values[1], values[2], values[3]});
         }
-        if (!selected)
-            continue;
-        auto equals = line.find('=');
-        if (equals == std::string::npos)
-            continue;
-        auto key = trim(line.substr(0, equals));
-        for (char &c : key)
-            if (c >= 'A' && c <= 'Z')
-                c += 'a' - 'A';
-        if (!key.starts_with("area"))
-            continue;
-        std::array<float, 4> values{};
-        auto text = line.substr(equals + 1);
-        std::size_t offset = 0;
-        for (std::size_t i = 0; i < values.size(); ++i) {
-            auto comma = text.find(',', offset);
-            if ((i + 1 < values.size()) != (comma != std::string::npos))
-                throw std::runtime_error("Invalid PATH search area field count");
-            values[i] = number(text.substr(offset, comma == std::string::npos ? comma : comma - offset));
-            if (comma != std::string::npos)
-                offset = comma + 1;
-        }
-        areas.push_back({values[0], values[1], values[2], values[3]});
     }
     return areas;
 }

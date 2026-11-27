@@ -1,0 +1,8 @@
+[
+  { "Name": "WorkType", "Type": "U32" },
+  { "Name": "WorkLevel", "Type": "U32" },
+  { "Name": "WorkExp", "Type": "U32" },
+  { "Name": "WorkExpMax", "Type": "U32" },
+  { "Name": "MultWorkExp", "Type": "U32" },
+  { "Name": "MultWorkExpMax", "Type": "U32" }
+]

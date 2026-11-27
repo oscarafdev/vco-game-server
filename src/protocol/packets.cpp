@@ -1,9 +1,22 @@
-#include "vco/game/character_appearance.hpp"
 #include "vco/protocol/packets.hpp"
+#include "vco/game/character_appearance.hpp"
 #include <algorithm>
 #include <iomanip>
 #include <sstream>
 namespace vco::protocol {
+namespace {
+void append_profile_contract(Json &definitions, const Json &extra, std::initializer_list<const char *> keys) {
+    for (const auto &entry : extra) {
+        const bool duplicate = std::any_of(definitions.begin(), definitions.end(), [&](const Json &existing) {
+            return std::any_of(keys.begin(), keys.end(),
+                               [&](const char *key) { return existing.at(key) == entry.at(key); });
+        });
+        if (duplicate)
+            throw std::runtime_error("Client-profile contract identifier or name collision");
+        definitions.push_back(entry);
+    }
+}
+} // namespace
 Bytes play_action(int object, int action, bool attack) {
     return Writer(attack ? 0x12 : 0x11).u32(object).u16(action).zeros(8).data;
 }
@@ -30,9 +43,13 @@ Bytes dialogue(int object, const Json &entries) {
     }
     return writer.u8(0).u16(0).u16(0).u8(0).data;
 }
-Packets::Packets(const std::filesystem::path &data)
+Packets::Packets(const std::filesystem::path &data, ClientVariant variant)
     : definitions_(read_json(data / "game/properties.json")),
       tables_(read_json(data / "contracts/tables.json")) {
+    if (variant == ClientVariant::BountyBay) {
+        append_profile_contract(definitions_, read_json(data / "contracts/bbo-properties.json"), {"Name"});
+        append_profile_contract(tables_, read_json(data / "contracts/bbo-tables.json"), {"Id", "Name"});
+    }
     for (std::size_t i = 0; i < definitions_.size(); ++i)
         indices_[definitions_[i]["Name"]] = i;
 }
@@ -167,8 +184,13 @@ Bytes server_list(const Json &c) {
         .u32(c["GamePort"])
         .data;
 }
-Bytes character_list(const Json &characters, const Json &catalog, const Json &creation) {
-    Bytes out(0x43 + 40 + 92, 0);
+Bytes character_list(const Json &characters, const Json &catalog, const Json &creation,
+                     ClientVariant variant) {
+    const bool bbo = variant == ClientVariant::BountyBay;
+    const std::size_t slot_offset = bbo ? 0x13b : 15;
+    const std::size_t slot_stride = bbo ? 0x60 : 92;
+    const auto count = std::min(characters.size(), character_slots(variant));
+    Bytes out(bbo ? 0x2bb : 0x43 + 40 + 92, 0);
     auto write = [&](std::size_t offset, std::uint32_t v) {
         for (int j = 0; j < 4; ++j)
             out.at(offset + j) = v >> (j * 8);
@@ -176,12 +198,16 @@ Bytes character_list(const Json &characters, const Json &catalog, const Json &cr
     out[0] = 1;
     write(2, 0xffffffff);
     write(6, 2145830400);
-    for (std::size_t i = 0; i < std::min<std::size_t>(characters.size(), 2); ++i) {
+    if (bbo) {
+        out[10] = count;
+        write(11, 42);
+    }
+    for (std::size_t i = 0; i < count; ++i) {
         auto c = characters[i];
         game::normalize_character_appearance(c, creation);
         auto name = latin1(c.value("Name", std::string("Player")));
-        auto start = i * 92;
-        std::copy_n(name.begin(), std::min<std::size_t>(name.size(), 31), out.begin() + start + 15);
+        const auto start = slot_offset + i * slot_stride;
+        std::copy_n(name.begin(), std::min<std::size_t>(name.size(), 31), out.begin() + start);
         int body = c.value("Body", 3401001), color = 0, hat = 0, hat_color = 0;
         if (c.contains("Bags") && !c["Bags"].is_null() && c["Bags"].contains("4")) {
             for (auto &item : c["Bags"]["4"]) {
@@ -206,7 +232,7 @@ Bytes character_list(const Json &characters, const Json &catalog, const Json &cr
             c.value("Role", 3001001), c.value("Face", 3101001), body, color, hat, hat_color, 0, 0,
             c.value("HairColor", 0),  c.value("Hair", 0)};
         for (std::size_t j = 0; j < look.size(); ++j)
-            write(start + 0x43 + 4 * j, look[j]);
+            write(start + 0x34 + 4 * j, look[j]);
     }
     return out;
 }

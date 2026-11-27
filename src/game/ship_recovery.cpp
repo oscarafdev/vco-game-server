@@ -9,7 +9,9 @@ void Player::lose_ship(const std::string &enemy) {
     auto &rules = data.sea_data["Rules"];
     data.sea_world->forget(*this);
     if (!c["Prologue"].is_null() && c["Prologue"]["Step"] == "Battle" &&
-        scene == data.prologue["BattleScene"]) {
+        scene == data.prologue["BattleScene"] &&
+        (protocol::client_variant(data.config) != protocol::ClientVariant::BountyBay ||
+         data.scene(data.prologue["HighSeasScene"]).exists)) {
         c["ShipHull"] = std::clamp(rules["SunkDurability"].get<int>(), 1, ship_max("Hull"));
         if (rules["LoseCannonsOnSinking"].get<bool>())
             c["CannonsLeft"] = c["CannonsRight"] = 0;

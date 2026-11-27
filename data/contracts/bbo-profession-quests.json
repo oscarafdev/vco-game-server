@@ -1,0 +1,41 @@
+[
+  {
+    "Group": 1,
+    "Id": 740,
+    "Objective": "SelectProfession",
+    "ProfessionExperience": 50,
+    "Silver": 8000,
+    "RewardChoice": ["ZZB005085.ini", "ZZB005001.ini", "ZZB005169.ini"],
+    "Pending": ["original_acceptance_requirements", "original_giver", "original_reward_item_definitions", "original_profession_experience_progression"]
+  },
+  {
+    "Group": 1,
+    "Id": 741,
+    "Objective": "LearnTutorSkill",
+    "TutorScene": 1024001,
+    "TutorName": "IDName00004944",
+    "TutorId": 100,
+    "ProfessionExperience": 400,
+    "Silver": 1000,
+    "Pending": ["original_acceptance_requirements", "original_giver", "original_profession_experience_progression"]
+  },
+  {
+    "Group": 100,
+    "Id": 1001,
+    "Objective": "SelectProfession",
+    "ProfessionExperience": 200,
+    "Silver": 8000,
+    "RewardChoice": ["ZZB005099.ini", "ZZB005015.ini", "ZZB005267.ini", "ZZB005183.ini"],
+    "Pending": ["original_acceptance_requirements", "original_giver", "original_reward_item_definitions", "original_profession_experience_progression"]
+  },
+  {
+    "Group": 100,
+    "Id": 1002,
+    "Objective": "LearnTutorSkill",
+    "TutorScene": 1024001,
+    "TutorName": "IDName00004944",
+    "TutorId": 100,
+    "ProfessionExperience": 1100,
+    "Pending": ["original_acceptance_requirements", "original_giver", "original_profession_experience_progression"]
+  }
+]

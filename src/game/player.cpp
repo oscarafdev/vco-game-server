@@ -1,4 +1,6 @@
 #include "vco/game/player.hpp"
+#include "vco/game/bbo_character_level.hpp"
+#include "vco/game/bbo_profession_quests.hpp"
 #include "vco/game/player_transfer.hpp"
 #include "vco/game/prologue_progress.hpp"
 #include "vco/game/warehouse.hpp"
@@ -84,7 +86,15 @@ void Player::begin(const Json &transfer) {
     if (!c.value("Title", std::string{}).empty())
         properties["Title"] = c["Title"];
     properties.update(data.appearance(c));
+    project_bbo_profession(*this);
+    if (protocol::client_variant(data.config) == protocol::ClientVariant::BountyBay) {
+        // The native PortBrowser action reads ConsName while constructing the
+        // first HUD frame, before the asynchronous social projection arrives.
+        // An absent string leaves its local pointer uninitialized in this client.
+        properties.update({{"ConsName", ""}, {"ConsFlag", 0}, {"ConsDuty", 0}, {"ConsDept", ""}});
+    }
     compute_stats();
+    project_bbo_character_level(*this, BboLevelProjection::initial);
     properties["HP"] = properties["MaxHP"];
     properties["SP"] = properties["MaxSP"];
     properties["BankMoney"] = c.value("Bank", 0);
