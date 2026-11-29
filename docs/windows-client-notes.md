@@ -49,7 +49,9 @@ alternative that applies the local entry only while the client runs.
   ```
 
 - Double-clicking `Core.exe` (no argument) shows
-  "Please update the program to start the game" and exits.
+  "Please update the program to start the game" and exits. A shortcut with
+  target `C:\VCO\Client\voyage\Core.exe $` and "Start in" set to the `voyage`
+  folder starts the game with a double click.
 - The identification code on the login screen is the development value `0000`.
 
 ## Display and windowed mode
@@ -58,8 +60,15 @@ alternative that applies the local entry only while the client runs.
   `screen_y = 768`, so the client runs in a 1024×768 window.
 - On a desktop with a different resolution the client asks
   "Current resolution is different from default setting, do you want to change
-  resolution to default setting?". **Answer No.** The game stays in a 1024×768
-  window and the desktop resolution is untouched.
+  resolution to default setting?" on every start. **Answer No**, or remove the
+  prompt with `python scripts/client_compat.py apply` (patch
+  `dx8-no-resolution-prompt`; `status` and `restore` are also available). The
+  prompt comes from two `MessageBoxA` calls in `DLL/DX8Render.dll` that read
+  `Core.INI` `[DX8RENDER]` key 5; the patch skips both calls and continues on
+  the No path. Ten bytes change (file offsets `0xB4B2` and `0xB603`), the
+  original is kept as `DX8Render.dll.orig`, and the script checks SHA-256 of
+  both builds. Setting `screen_x`/`screen_y` to the scaled desktop size does
+  not silence the prompt: the client compares against the physical mode.
 - Answering Yes switches the whole desktop to 1024×768. If the client is then
   terminated (Task Manager, `Stop-Process`) instead of closed normally, Windows
   does not restore the previous mode. Close the client with Alt+F4 or its own
@@ -73,6 +82,11 @@ alternative that applies the local entry only while the client runs.
   (`[System.Windows.Forms.Screen]::AllScreens`) before restoring a mode: the
   test machine's active display was the one attached to the discrete GPU, whose
   saved mode differed from the internal panel's native resolution.
+- High-DPI screens: `Core.exe` is DPI-unaware, so Windows scales its window.
+  On a 3840×2400 panel at 250 % the 1024×768 window is shown as a 2560×1920
+  borderless window centred on the screen, readable without any change. Do not
+  set screen_x/screen_y to the logical desktop size: at 1536×960 the scaled
+  window covers the whole 3840×2400 panel.
 - No compatibility-mode flags, DirectX runtime installs or wrappers were
   needed: the DirectX 8 renderer started on Windows 11 as installed.
 
@@ -107,4 +121,5 @@ alternative that applies the local entry only while the client runs.
 
 Windows 11 Home 10.0.26300, laptop with AMD Radeon 890M and NVIDIA GeForce RTX
 4060 Laptop GPU, Docker Desktop 4.94.0 (Engine 29.8.2, Compose v5.5.1, WSL 2
-backend). Desktop at 1920×1080 on the active display.
+backend). Tested on an external 1920×1080 display and on the internal
+3840×2400 panel at 250 % scaling.
