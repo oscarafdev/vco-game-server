@@ -71,6 +71,14 @@ void Player::open_rebuild(int target) {
                                                                     {"Amount", 1},
                                                                     {"ShipKind", kind},
                                                                     {"ShipType", type["Name"]},
+                                                                    // DLG_SHIPREBUILD renders a 3D preview of the
+                                                                    // selected hull; without these the client reads
+                                                                    // an undefined model id and crashes.
+                                                                    {"Model", type["Model"]},
+                                                                    {"ShipModel", type["Model"]},
+                                                                    {"S/SailTex", character().value("SailCloth", 2900000)},
+                                                                    {"S/Flag", 0},
+                                                                    {"RatioSailHP", 100},
                                                                     {"Level", next},
                                                                     {"ShipRebuildCost", (*step)["Silver"]},
                                                                     {"ShipRebuildRes", materials.str()}})));
