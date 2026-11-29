@@ -112,6 +112,25 @@ void npc_service_tests() {
     check(outskirts_out && outskirts_back &&
               data.config["ZoneRouting"]["Scenes"].value("1032999", std::string{}) == "zone-east",
           "Alexandria dock and outskirts are linked both ways and served by the Alexandria zone");
+
+    visit(player, 101);
+    player.choose_option(101, 293);
+    check(player.character().value("Profession", std::string{}).empty(),
+          "Only the craft alliance master enrols characters in a profession guild");
+    visit(player, 111);
+    check(!player.quest_open(13), "Mining profession task is closed to characters without the Miner Guild");
+    player.choose_option(111, 282);
+    player.choose_option(111, 287);
+    check(player.character().value("Profession", std::string{}).empty(),
+          "Choosing a guild only shows its offer until the character confirms");
+    player.choose_option(111, 293);
+    check(player.character()["Profession"] == "Miner" && player.quest_open(13),
+          "Joining the Miner Guild opens its profession task");
+    player.choose_option(111, 290);
+    check(player.character()["Profession"] == "Miner", "A guild member cannot join a second guild");
+    player.choose_option(111, 283);
+    check(player.character()["Profession"] == "" && !player.quest_open(13),
+          "Leaving the guild closes its profession task again");
     std::cout << "PASS configured NPC service authorization, stale panels, native bank transfers, SQLite "
-                 "reconnect and Alexandria port services\n";
+                 "reconnect, Alexandria port services and profession guilds\n";
 }

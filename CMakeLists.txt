@@ -48,6 +48,7 @@ add_library(vco_core
   src/game/skill_target.cpp src/game/pet_projection.cpp src/game/pet_actions.cpp
   src/game/stall_listings.cpp src/game/stall_session.cpp src/game/stall_exchange.cpp src/game/stall_repair.cpp
   src/game/nobility.cpp
+  src/game/professions.cpp
   src/game/account_directory.cpp src/game/account_leases.cpp
   src/game/mail_projection.cpp src/game/mail_delivery.cpp
   src/game/mail_send.cpp

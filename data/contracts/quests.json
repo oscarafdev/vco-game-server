@@ -131,6 +131,7 @@
     "Gold": 700,
     "Experience": 2000,
     "Skill": "SKILL_MINING",
+    "Profession": "Miner",
     "Reputation": 0,
     "Amity": 0,
     "Offer": "Due to the low value of raw materials, ores can only function when semi-manufactured metal is extracted from them and alloyed. Please try to extract 20 pieces of pig irons and give them to me.",

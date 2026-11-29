@@ -1,5 +1,6 @@
 #include "vco/game/quest_rules.hpp"
 #include "vco/game/data.hpp"
+#include <algorithm>
 #include <map>
 namespace vco::game {
 int quest_return_to(const Json &quest) {
@@ -37,6 +38,11 @@ void validate_quests(const Data &data) {
             (kind == "Bring" && !data.items.at("Goods").contains(quest.at("Item").get<std::string>())) ||
             quest.at("Prerequisite").get<int>() < 0)
             throw std::runtime_error("Invalid quest: " + std::to_string(id));
+        if (auto guild = quest.value("Profession", std::string{}); !guild.empty()) {
+            auto &guilds = data.rules.at("Professions");
+            if (std::none_of(guilds.begin(), guilds.end(), [&](const Json &g) { return g.at("Key") == guild; }))
+                throw std::runtime_error("Unknown quest profession: " + std::to_string(id));
+        }
         auto &required = requirements.at(id);
         if (!quest.at("PrerequisiteAny").empty())
             required = quest.at("PrerequisiteAny").get<std::vector<int>>();

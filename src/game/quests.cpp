@@ -44,6 +44,10 @@ bool Player::quest_open(int id) const {
     for (auto &progress : c["Quests"])
         if (progress["Id"] == id)
             return false;
+    // Profession tasks are offered only to members of that profession guild.
+    if (auto guild = q->value("Profession", std::string{});
+        !guild.empty() && c.value("Profession", std::string{}) != guild)
+        return false;
     return quest_unlocked(*q, completed);
 }
 void Player::quest_state() {

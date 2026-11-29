@@ -378,6 +378,11 @@
     "GreetingResourceKey": "",
     "Options": [
       {
+        "Action": "Profession",
+        "Text": "Profession guilds",
+        "ResourceKey": ""
+      },
+      {
         "Action": "Quests",
         "Text": "Do you have work for me?",
         "ResourceKey": ""
@@ -927,6 +932,11 @@
     "ChatSet": "",
     "GreetingResourceKey": "",
     "Options": [
+      {
+        "Action": "Profession",
+        "Text": "Profession guilds",
+        "ResourceKey": ""
+      },
       {
         "Action": "Quests",
         "Text": "Do you have work for me?",

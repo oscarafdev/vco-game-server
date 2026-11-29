@@ -31,6 +31,7 @@ void mining_tests() {
     float mx = master["X"], mz = master["Z"];
     p.motion = {mx, mz, mx, mz, 4};
     p.talking = 111;
+    p.character()["Profession"] = "Miner"; // Mining tasks belong to the Miner Guild.
     p.accept_quest(111, 13);
     check(p.character().at("Quests").size() == 1, "Original mining guild quest is accepted");
     auto &node = *std::find_if(data.resources["Nodes"].begin(), data.resources["Nodes"].end(),
