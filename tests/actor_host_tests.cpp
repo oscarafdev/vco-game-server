@@ -167,7 +167,7 @@ void actor_host_tests() {
           "Unconfirmed delegation pauses the host without poisoning its live actor");
     attached->tick(std::chrono::steady_clock::now() + std::chrono::seconds(2));
     pump();
-    check(player->session == "stable-wire-session" && player->lease_owner() == reserved["owner"] &&
+    check(player->session == "stable-wire-session" && reserved["owner"] == player->lease_owner() &&
               !attached->ready(),
           "Adoption changes only durable writer ownership, preserving original transport identity");
     auto edited = reserved["document"];

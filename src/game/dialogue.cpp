@@ -97,7 +97,7 @@ void Player::interact(int target) {
     }
     for (auto &node : data.resources["Nodes"])
         if (node["ObjectId"] == target && node["Scene"] == scene) {
-            if (work && work->kind == "harvest" && work->key == node["Id"])
+            if (work && work->kind == "harvest" && node["Id"] == work->key)
                 return;
             cancel_work();
             pending_talk = 0;

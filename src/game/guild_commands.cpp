@@ -59,7 +59,7 @@ void Player::apply_social(const Json &event) {
         return;
     if (event.contains("GuildFounding"))
         guild_founding = event.at("GuildFounding");
-    if (event.contains("Guild") && character().value("Guild", std::string{}) != event.at("Guild")) {
+    if (event.contains("Guild") && event.at("Guild") != character().value("Guild", std::string{})) {
         character()["Guild"] = event.at("Guild");
         dirty = true;
     }

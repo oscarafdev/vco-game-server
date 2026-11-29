@@ -22,7 +22,7 @@ void Player::sell_to_stall(int view, int slot, int amount) {
     if (!owner || view != 3 || !character()["Items"].contains(key))
         return;
     for (auto &[id, entry] : owner->stall.entries)
-        if (entry.buying && entry.remaining() > 0 && entry.name == character()["Items"][key]["Name"]) {
+        if (entry.buying && entry.remaining() > 0 && character()["Items"][key]["Name"] == entry.name) {
             exchange_stall_item(owner, id, slot, amount, false);
             return;
         }

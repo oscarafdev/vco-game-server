@@ -134,7 +134,7 @@ void protocol_parity() {
             encoded += hex[value >> 4];
             encoded += hex[value & 15];
         }
-        if (encoded != fixture["hex"])
+        if (fixture["hex"] != encoded)
             throw std::runtime_error("Protocol reference mismatch: " + operation + " " + args.dump());
     }
     std::cout << "PASS " << fixtures.size()

@@ -138,7 +138,7 @@ bool State::command(const std::string &session, const std::vector<std::string> &
         ocean_mode(session, *mode);
         return true;
     }
-    if (name == rules_["RequestKind"] && words.size() == 2 && (words[1] == "0" || words[1] == "1")) {
+    if (rules_["RequestKind"] == name && words.size() == 2 && (words[1] == "0" || words[1] == "1")) {
         answer(session, words[1] == "1");
         return true;
     }

@@ -171,7 +171,7 @@ Json Data::item_properties(const Json &item, int slot, std::optional<int> cost) 
                    {"Photo", item.value("Photo", 0)},
                    {"Kind", 1},
                    {"ItemType", 1}};
-    if (!cost && name == mail_rules["Paper"]["Name"]) {
+    if (!cost && mail_rules["Paper"]["Name"] == name) {
         result["Kind"] = mail_rules["Paper"]["Kind"];
         result["PaperType"] = mail_rules["Paper"]["PaperType"];
         result["MaxLen"] = mail_rules["Paper"]["MaxLength"];
