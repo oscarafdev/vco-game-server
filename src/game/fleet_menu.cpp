@@ -89,7 +89,8 @@ bool Player::fleet_command(const std::vector<std::string> &words) {
     }
     if (name == "RebuildStatuary" && words.size() == 2) {
         report_client_gap(*this, "command", name, "unimplemented", {{"Arguments", words}});
-        send(protocol::system_message("The shipwright has no figureheads to fit."));
+        send(protocol::system_message(
+            data.text("shipyard.noFigureheads", "The shipwright has no figureheads to fit.")));
         return true;
     }
     if ((name == "ShipDye" || name == "SailDye") && words.size() >= 2) {
@@ -127,7 +128,7 @@ void Player::buy_fleet_supply(int index) {
     auto supply = data.ships["Supplies"][index];
     Json products = Json::array({{{"Name", supply["Item"]}, {"Photo", supply["Photo"]}, {"Amount", 1}}});
     if (!can_receive(products)) {
-        send(protocol::system_message("Your bag is full."));
+        send(protocol::system_message(data.text("inventory.bagFull", "Your bag is full.")));
         return;
     }
     if (!pay_shipyard(supply["Price"]))

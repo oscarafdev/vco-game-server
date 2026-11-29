@@ -109,7 +109,7 @@ void Player::command(const std::vector<std::string> &words) {
     }
     if (name == "PetSkill" && words.size() >= 2) {
         report_client_gap(*this, "command", name, "unimplemented", {{"Arguments", words}});
-        send(protocol::system_message("Your pet has not learned any skills."));
+        send(protocol::system_message(data.text("pet.noSkills", "Your pet has not learned any skills.")));
         return;
     }
     if (name == "/cmd" && words.size() >= 2) {
@@ -144,7 +144,8 @@ void Player::command(const std::vector<std::string> &words) {
     if (name == "LeaveGroup") {
         if (!leave_prologue_battle() && !leave_coast()) {
             refresh_exit(true);
-            send(protocol::system_message("There is nothing to leave here."));
+            send(protocol::system_message(
+                data.text("command.nothingToLeave", "There is nothing to leave here.")));
         }
         return;
     }

@@ -59,7 +59,8 @@ void Player::repair_ship() {
         return;
     }
     if (sea) {
-        send(protocol::system_message("The ship can only be repaired at a shipyard."));
+        send(protocol::system_message(
+            data.text("shipyard.repairAtShipyard", "The ship can only be repaired at a shipyard.")));
         return;
     }
     int cost = ship_repair_cost();
@@ -90,7 +91,8 @@ void Player::change_sailors(int amount, bool dismiss) {
     amount = std::min(amount, dismiss ? healthy : ship_max("Sailors") - healthy - wounded);
     if (amount <= 0) {
         if (!dismiss)
-            send(protocol::system_message("Your ship cannot carry more sailors."));
+            send(protocol::system_message(
+                data.text("ship.sailorsFull", "Your ship cannot carry more sailors.")));
         return;
     }
     if (!dismiss && !pay_shipyard(std::int64_t(amount) * sailor_cost()))
@@ -104,7 +106,8 @@ void Player::heal_sailors() {
         return;
     int wounded = character()["SailorsWounded"];
     if (wounded <= 0) {
-        send(protocol::system_message("None of your sailors is wounded."));
+        send(
+            protocol::system_message(data.text("ship.noWoundedSailors", "None of your sailors is wounded.")));
         return;
     }
     if (!pay_shipyard(std::int64_t(wounded) * sailor_cost() / 2))
@@ -115,7 +118,8 @@ void Player::heal_sailors() {
 void Player::rename_ship(const std::string &value) {
     auto name = protocol::trim_text(value);
     if (!protocol::latin1_name(name, 16)) {
-        send(protocol::system_message("A ship name must be 1 to 16 letters long."));
+        send(protocol::system_message(
+            data.text("ship.nameLength", "A ship name must be 1 to 16 letters long.")));
         return;
     }
     if (name == ship_name())
@@ -133,7 +137,8 @@ void Player::dye_sail(const std::string &cloth) {
         if (std::to_string(entry["Cloth"].get<int>()) == cloth || entry["Item"] == cloth ||
             entry["Name"] == cloth) {
             if (character()["SailCloth"] == entry["Cloth"]) {
-                send(protocol::system_message("Your ship already carries those sails."));
+                send(protocol::system_message(
+                    data.text("ship.sameSails", "Your ship already carries those sails.")));
                 return;
             }
             if (!pay_shipyard(entry["Price"]))
@@ -148,7 +153,8 @@ void Player::dye_sail(const std::string &cloth) {
             dirty = true;
             return;
         }
-    send(protocol::system_message("The shipwright has no such sail cloth."));
+    send(protocol::system_message(
+        data.text("shipyard.noSailCloth", "The shipwright has no such sail cloth.")));
 }
 bool Player::ship_service_command(const std::vector<std::string> &words) {
     const auto &name = words[0];

@@ -48,7 +48,7 @@ void Player::receive_mail() {
         send_parcels();
         send(protocol::script("mail"));
     } else if (!arrived)
-        send(protocol::system_message("There is no mail for you."));
+        send(protocol::system_message(data.text("mail.none", "There is no mail for you.")));
 }
 void Player::keep_letter(int id) {
     for (auto &letter : character()["Letters"])

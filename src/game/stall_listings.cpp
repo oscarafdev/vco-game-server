@@ -33,7 +33,7 @@ Json Player::stall_properties(const StallEntry &entry, int slot) const {
 bool Player::stall_refused() {
     if (!stall.open)
         return false;
-    send(protocol::system_message("Vending, unable to operate."));
+    send(protocol::system_message(data.text("stall.vending", "Vending, unable to operate.")));
     return true;
 }
 bool Player::valid_stall_entry(const StallEntry &entry) {
@@ -138,7 +138,8 @@ void Player::check_stall_buy(int slot, const std::string &typed) {
     auto count = std::count_if(stall.entries.begin(), stall.entries.end(),
                                [](auto &pair) { return pair.second.buying; });
     if (count >= properties.value("StallBuyMax", 4)) {
-        send(protocol::system_message("You have reached the upper limit of the purchased amount."));
+        send(protocol::system_message(
+            data.text("stall.purchaseLimit", "You have reached the upper limit of the purchased amount.")));
         return;
     }
     auto goods = data.items["Goods"][name];
@@ -153,11 +154,13 @@ void Player::stall_buy(int slot, int amount, int price) {
         return;
     auto it = stall.entries.find(slot);
     if (it == stall.entries.end() || !it->second.buying) {
-        send(protocol::system_message("Click Check first to verify the article you want to purchase."));
+        send(protocol::system_message(
+            data.text("stall.checkFirst", "Click Check first to verify the article you want to purchase.")));
         return;
     }
     if (amount <= 0 || price <= 0) {
-        send(protocol::system_message("Enter the marked price and the amount of the purchased article."));
+        send(protocol::system_message(data.text(
+            "stall.enterPriceAmount", "Enter the marked price and the amount of the purchased article.")));
         return;
     }
     it->second.amount = amount;

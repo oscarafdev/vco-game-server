@@ -42,11 +42,13 @@ void Player::fleet_dye(bool sail, std::string key) {
         return;
     }
     if (fleet_views.dye_scene != scene || sea) {
-        send(protocol::system_message("Only a shipwright can do that for you."));
+        send(protocol::system_message(
+            data.text("shipyard.shipwrightOnly", "Only a shipwright can do that for you.")));
         return;
     }
     if (!sail && !ship_type()["Dyeable"].get<bool>()) {
-        send(protocol::system_message("Current ship colour cannot be changed."));
+        send(protocol::system_message(
+            data.text("shipyard.colourLocked", "Current ship colour cannot be changed.")));
         return;
     }
     if (sail ? character()["SailCloth"] == (*dye)["Value"] : active_ship()["Color"] == (*dye)["Value"]) {

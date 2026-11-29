@@ -111,7 +111,8 @@ void Player::use_item(int slot) {
     auto props = data.catalog.value(name, Json::object());
     int kind = props.value("CoolingKind", 0);
     if (kind > 0 && cooling.contains(kind) && cooling[kind] > Clock::now()) {
-        send(protocol::system_message("That article is cooling down.", 1));
+        send(
+            protocol::system_message(data.text("inventory.coolingDown", "That article is cooling down."), 1));
         return;
     }
     if (goods.value("Instant", false)) {

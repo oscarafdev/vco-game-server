@@ -249,7 +249,8 @@ void Player::sail_off() {
         }
     int destination = scene / 1000 * 1000 + (sea ? 1 : 3);
     if (!data.scene(destination).exists) {
-        send(protocol::system_message("There is nowhere to sail from here."));
+        send(protocol::system_message(
+            data.text("travel.nowhereToSail", "There is nowhere to sail from here.")));
         return;
     }
     auto navigation = data.navigation(destination);

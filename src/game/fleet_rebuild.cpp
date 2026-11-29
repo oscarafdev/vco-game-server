@@ -96,7 +96,8 @@ void Player::rebuild_ship(int index) {
     if (!shipyard_service())
         return;
     if (!fleet_views.rebuild_open || index < 1 || index > int(fleet_views.rebuild.size())) {
-        send(protocol::system_message("Ask a shipwright to look at your ship first."));
+        send(protocol::system_message(
+            data.text("shipyard.inspectFirst", "Ask a shipwright to look at your ship first.")));
         return;
     }
     auto target = fleet_views.rebuild[index - 1];

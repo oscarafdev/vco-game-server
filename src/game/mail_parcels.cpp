@@ -48,13 +48,14 @@ void Player::take_parcel(int slot, int destination) {
             throw std::runtime_error("Validated parcel capacity disappeared");
     } else if (destination == 2) {
         if (!Warehouse(data, character()).store(parcel["Item"])) {
-            send(protocol::system_message("Your warehouse is full."));
+            send(protocol::system_message(data.text("warehouse.full", "Your warehouse is full.")));
             return;
         }
         warehouse_projection();
         warehouse_load();
     } else if (destination == 3) {
-        send(protocol::system_message("Parcels can only be taken into your bag or your warehouse here."));
+        send(protocol::system_message(data.text(
+            "mail.parcelDestination", "Parcels can only be taken into your bag or your warehouse here.")));
         return;
     } else if (destination != 0) {
         send(protocol::system_message(

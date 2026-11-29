@@ -100,7 +100,8 @@ bool Player::perform_stunt(const Json &d, int level, int item_view, int item_ind
     if (key == "US_CHASE") {
         auto target = data.sea_world->find(sea_target, scene);
         if (!target || target->dead) {
-            send(protocol::system_message("Pursuit needs a target: attack a ship first."));
+            send(protocol::system_message(
+                data.text("naval.pursuitNeedsTarget", "Pursuit needs a target: attack a ship first.")));
             return false;
         }
         sea_strategy(2, 10 + 2 * level);

@@ -110,7 +110,9 @@ void Player::buy(int view, int index, int amount) {
     auto &c = character();
     if (amount > most_buyable(entry)) {
         send(protocol::system_message(
-            "Sorry, your load or amount of silver coins is not enough to purchase so much goods.", 1));
+            data.text("shop.loadOrSilver",
+                      "Sorry, your load or amount of silver coins is not enough to purchase so much goods."),
+            1));
         return;
     }
     std::int64_t total = std::int64_t(price) * amount;

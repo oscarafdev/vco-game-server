@@ -28,11 +28,12 @@ void Player::start_stall(int repair_price, std::string info) {
     if (stall.open)
         return;
     if (sea) {
-        send(protocol::system_message("This function cannot be used at sea."));
+        send(protocol::system_message(data.text("stall.notAtSea", "This function cannot be used at sea.")));
         return;
     }
     if (trading()) {
-        send(protocol::system_message("You cannot open a stall while trading."));
+        send(protocol::system_message(
+            data.text("stall.notWhileTrading", "You cannot open a stall while trading.")));
         return;
     }
     std::vector<int> invalid;
@@ -42,7 +43,8 @@ void Player::start_stall(int repair_price, std::string info) {
     for (int id : invalid)
         remove_stall_entry(id);
     if (stall.entries.empty()) {
-        send(protocol::system_message("Put at least one article on sale or on the purchase list first."));
+        send(protocol::system_message(data.text(
+            "stall.needArticles", "Put at least one article on sale or on the purchase list first.")));
         return;
     }
     close_booth();
@@ -116,7 +118,7 @@ std::shared_ptr<Player> Player::booth_owner() {
         !sea && !trading() && !stall.open && within_trade_range(*owner))
         return owner;
     close_booth();
-    send(protocol::system_message("The stall is closed."));
+    send(protocol::system_message(data.text("stall.closed", "The stall is closed.")));
     return {};
 }
 bool Player::stall_command(const std::vector<std::string> &w) {

@@ -6,7 +6,8 @@ void Player::offer_trade_item(int view, int slot, int amount) {
     if (!partner)
         return;
     if (trade.ready) {
-        send(protocol::system_message("Untick Confirm before changing your offer."));
+        send(protocol::system_message(
+            data.text("trade.untickConfirm", "Untick Confirm before changing your offer.")));
         return;
     }
     if (view != 1 && view != 3) {
@@ -32,7 +33,7 @@ void Player::offer_trade_item(int view, int slot, int amount) {
     if (amount <= 0)
         amount = available;
     if (available <= 0 || amount > available) {
-        send(protocol::system_message("You do not have that many."));
+        send(protocol::system_message(data.text("trade.notEnoughItems", "You do not have that many.")));
         return;
     }
     if (index) {
@@ -48,7 +49,7 @@ void Player::offer_trade_item(int view, int slot, int amount) {
                 break;
             }
         if (!index) {
-            send(protocol::system_message("The trade window is full."));
+            send(protocol::system_message(data.text("trade.windowFull", "The trade window is full.")));
             return;
         }
         trade.offers.emplace(index, TradeOffer{view, slot, amount, item});
@@ -63,7 +64,8 @@ void Player::withdraw_trade_item(int slot) {
     if (!partner || !trade.offers.contains(slot))
         return;
     if (trade.ready) {
-        send(protocol::system_message("Untick Confirm before changing your offer."));
+        send(protocol::system_message(
+            data.text("trade.untickConfirm", "Untick Confirm before changing your offer.")));
         return;
     }
     trade.offers.erase(slot);
@@ -81,15 +83,16 @@ bool Player::trade_select(int view, int slot) {
 void Player::offer_trade_money(int amount) {
     auto partner = trade.partner.lock();
     if (!partner) {
-        send(protocol::system_message("You are not trading."));
+        send(protocol::system_message(data.text("trade.notTrading", "You are not trading.")));
         return;
     }
     if (trade.ready) {
-        send(protocol::system_message("Untick Confirm before changing your offer."));
+        send(protocol::system_message(
+            data.text("trade.untickConfirm", "Untick Confirm before changing your offer.")));
         return;
     }
     if (amount < 0 || amount > character()["Money"].get<int>()) {
-        send(protocol::system_message("Not enough money."));
+        send(protocol::system_message(data.text("money.notEnough", "Not enough money.")));
         return;
     }
     trade.money = amount;

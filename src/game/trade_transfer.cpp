@@ -87,7 +87,8 @@ void Player::confirm_trade() {
     if (!partner)
         return;
     if (!trade.ready || !partner->trade.ready) {
-        send(protocol::system_message("Both sides have to tick Confirm before the trade can be completed."));
+        send(protocol::system_message(data.text(
+            "trade.bothConfirm", "Both sides have to tick Confirm before the trade can be completed.")));
         trade_state();
         return;
     }
@@ -122,7 +123,7 @@ void Player::confirm_trade() {
         }};
     if (!transact || !transact(std::move(operation))) {
         reset_trade_confirmation();
-        send(protocol::system_message("The trade could not be completed."));
+        send(protocol::system_message(data.text("trade.failed", "The trade could not be completed.")));
     }
 }
 } // namespace vco::game

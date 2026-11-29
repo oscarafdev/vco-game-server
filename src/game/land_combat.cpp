@@ -158,7 +158,8 @@ void Player::take_monster_hit(const Json &definition, Monster &state) {
             std::clamp(data.rules["Character"]["DeathReputationLossPercent"].get<int>(), 0, 100) / 100);
     set("Credit", character()["Reputation"]);
     set("HP", properties["MaxHP"]);
-    send(protocol::system_message("You were knocked out and wake up in your home port."));
+    send(protocol::system_message(
+        data.text("combat.knockedOut", "You were knocked out and wake up in your home port.")));
     travel(data.config["World"]["StartScene"],
            {data.config["World"]["StartX"], data.config["World"]["StartY"], data.config["World"]["StartZ"]});
 }

@@ -29,10 +29,14 @@ void Player::wear_equipment() {
         send(data.packets.view_item(4, std::stoi(it.key()), data.packets.known(update), true));
         int alert = maximum * rules["WearAlertPercent"].get<int>() / 100;
         if (before - 1 == 0)
-            send(protocol::system_message("A piece of your equipment is worn out. Have it repaired.", 1));
+            send(protocol::system_message(
+                data.text("equipment.wornOut", "A piece of your equipment is worn out. Have it repaired."),
+                1));
         else if (before > alert && before - 1 <= alert)
-            send(protocol::system_message("A piece of your equipment is badly worn. Have it repaired soon.",
-                                          1));
+            send(protocol::system_message(
+                data.text("equipment.badlyWorn",
+                          "A piece of your equipment is badly worn. Have it repaired soon."),
+                1));
     }
     if (changed) {
         dirty = true;

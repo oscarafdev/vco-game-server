@@ -30,7 +30,9 @@ int Player::most_buyable(const Json &entry) {
     Items items(data, character());
     auto metadata = data.catalog.value(name, Json::object());
     if (items.type(name) == 14 && metadata.value("Level", 1) > std::max(1, unique("US_TRADE"))) {
-        send(protocol::system_message("Purchasing Skill Level insufficient, cannot Purchase the Goods!", 1));
+        send(protocol::system_message(
+            data.text("shop.skillTooLow", "Purchasing Skill Level insufficient, cannot Purchase the Goods!"),
+            1));
         return 0;
     }
     int view = items.hold(name) ? 8 : items.type(name) == 10 ? 1 : 3;
@@ -54,7 +56,9 @@ int Player::most_buyable(const Json &entry) {
     int most = std::max(0, std::min(room, cost > 0 ? character().value("Money", 0) / cost : 99));
     if (most <= 0)
         send(protocol::system_message(
-            "Sorry, your load or amount of silver coins is not enough to purchase so much goods.", 1));
+            data.text("shop.loadOrSilver",
+                      "Sorry, your load or amount of silver coins is not enough to purchase so much goods."),
+            1));
     return most;
 }
 int Player::sale_price(const std::string &name) {

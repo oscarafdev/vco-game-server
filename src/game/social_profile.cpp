@@ -51,7 +51,7 @@ bool Player::social_command(const std::vector<std::string> &words) {
     if (social_action)
         social_action(words);
     else
-        send(protocol::system_message("The social service is unavailable."));
+        send(protocol::system_message(data.text("social.unavailable", "The social service is unavailable.")));
     return true;
 }
 } // namespace vco::game

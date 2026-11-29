@@ -22,7 +22,8 @@ void Player::send_letter(int view, int slot, const std::string &recipients, std:
     auto &bag = character()["Items"];
     if (view != 3 || !bag.contains(key) || bag[key]["Name"] != data.mail_rules["Paper"]["Name"] ||
         bag[key].value("Amount", 1) < 1) {
-        send(protocol::system_message("You need letter paper to write a letter."));
+        send(protocol::system_message(
+            data.text("mail.needPaper", "You need letter paper to write a letter.")));
         return;
     }
     std::vector<std::string> names;
@@ -44,7 +45,8 @@ void Player::send_letter(int view, int slot, const std::string &recipients, std:
         return;
     }
     if (!resolve_characters) {
-        send(protocol::system_message("The mail directory is unavailable."));
+        send(protocol::system_message(
+            data.text("mail.directoryUnavailable", "The mail directory is unavailable.")));
         return;
     }
     auto self = data.world->player(session);
@@ -115,24 +117,26 @@ void Player::send_letter(int view, int slot, const std::string &recipients, std:
                 notify_delivery(targets, false);
             }};
         if (!self->transact || !self->transact(std::move(operation)))
-            self->send(protocol::system_message("The letter could not be sent. Try again."));
+            self->send(protocol::system_message(
+                self->data.text("mail.letterFailed", "The letter could not be sent. Try again.")));
     });
 }
 void Player::send_parcel(int view, int slot, int amount, const std::string &recipient, std::string message) {
     if (leaving || properties.value("HP", 0) <= 0 || trading() || stall.open)
         return;
     if (view != 1 && view != 2 && view != 3) {
-        send(protocol::system_message("That cannot be mailed."));
+        send(protocol::system_message(data.text("mail.cannotMail", "That cannot be mailed.")));
         return;
     }
     auto &bag = Items(data, character()).slots(view);
     auto key = std::to_string(slot);
     if (!bag.contains(key) || amount <= 0 || amount > bag[key].value("Amount", 1)) {
-        send(protocol::system_message("That cannot be mailed."));
+        send(protocol::system_message(data.text("mail.cannotMail", "That cannot be mailed.")));
         return;
     }
     if (!resolve_characters) {
-        send(protocol::system_message("The mail directory is unavailable."));
+        send(protocol::system_message(
+            data.text("mail.directoryUnavailable", "The mail directory is unavailable.")));
         return;
     }
     auto self = data.world->player(session);
@@ -191,7 +195,8 @@ void Player::send_parcel(int view, int slot, int amount, const std::string &reci
                 notify_delivery(targets, true);
             }};
         if (!self->transact || !self->transact(std::move(operation)))
-            self->send(protocol::system_message("The parcel could not be sent. Try again."));
+            self->send(protocol::system_message(
+                self->data.text("mail.parcelFailed", "The parcel could not be sent. Try again.")));
     });
 }
 } // namespace vco::game

@@ -58,7 +58,8 @@ void commit_guild_plan(const std::shared_ptr<Player> &player, const Json &result
     if (!player->transact || !player->transact(std::move(operation))) {
         release([](Json) {});
         if (!player->leaving)
-            player->send(protocol::system_message("The guild command could not be completed. Try again."));
+            player->send(protocol::system_message(player->data.text(
+                "guild.commandFailed", "The guild command could not be completed. Try again.")));
     }
 }
 } // namespace vco::game
