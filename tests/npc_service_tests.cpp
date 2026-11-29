@@ -89,5 +89,29 @@ void npc_service_tests() {
     player.inventory_command({"DepositMoney", "100"});
     player.inventory_command({"EncashMoney", "100"});
     check(player.character() == unbound, "Bank transfers require a current bound interaction");
-    std::cout << "PASS configured NPC service authorization, stale panels, native bank transfers and SQLite reconnect\n";
+
+    visit(player, 141);
+    player.inventory_command({"DepositMoney", "100"});
+    check(player.character()["Bank"] == unbound["Bank"].get<int>() + 100,
+          "Alexandria bank clerk accepts deposits like the Athens bank");
+    visit(player, 142);
+    player.open_warehouse(142);
+    check(player.warehouse_open, "Alexandria warehouse manager opens the warehouse");
+    player.close_warehouse();
+    visit(player, 160);
+    player.open_yard();
+    check(player.shop.contains("18"), "Alexandria shipyard boss opens the shipyard");
+    player.open_rebuild(160);
+    check(player.fleet_views.rebuild_open && player.fleet_views.rebuild.size() == 3,
+          "Alexandria is a tier-1 rebuild yard with the three original ship lines");
+    bool outskirts_out = false, outskirts_back = false;
+    for (auto &link : data.links["Links"]) {
+        outskirts_out = outskirts_out || (link["Scene"] == 1032002 && link["TargetScene"] == 1032999);
+        outskirts_back = outskirts_back || (link["Scene"] == 1032999 && link["TargetScene"] == 1032002);
+    }
+    check(outskirts_out && outskirts_back &&
+              data.config["ZoneRouting"]["Scenes"].value("1032999", std::string{}) == "zone-east",
+          "Alexandria dock and outskirts are linked both ways and served by the Alexandria zone");
+    std::cout << "PASS configured NPC service authorization, stale panels, native bank transfers, SQLite "
+                 "reconnect and Alexandria port services\n";
 }

@@ -247,5 +247,19 @@
   "npc.option.Collect": "Recoger mi correo",
   "npc.option.Guild": "Asuntos del gremio",
   "npc.option.Pet": "Sobre las mascotas",
-  "npc.option.Nobility": "Solicitar un título nobiliario"
+  "npc.option.Nobility": "Solicitar un título nobiliario",
+  "npc.140.greeting": "Toda habilidad empieza con un límite de nivel 31. Ven a verme para aprender habilidades nuevas, abrir la segunda fase y aprender habilidades especiales hasta el nivel 3.",
+  "npc.141.greeting": "Bienvenido al Banco de Alejandría. Tu plata está segura con nosotros.",
+  "npc.142.greeting": "Tus mercancías están seguras en este almacén, y por aquí pasan los paquetes y las cartas de todos los puertos.",
+  "npc.143.greeting": "Si tienes buena reputación, puedes fundar un gremio.",
+  "npc.144.greeting": "Armas y herramientas para todo capitán que llegue a Alejandría.",
+  "npc.145.greeting": "Pociones, frascos, tintes y papel de carta.",
+  "npc.146.greeting": "Ropa y sombreros para marineros, soldados y mercaderes.",
+  "npc.147.greeting": "Aquí son bienvenidos los capitanes honrados. Con reputación, amistad y una tarifa podrás obtener un título.",
+  "npc.148.greeting": "Mineros, leñadores, granjeros y artesanos pertenecen a nuestra alianza.",
+  "npc.149.greeting": "Compra barato y vende caro; no hay más secreto.",
+  "npc.150.greeting": "La paz sea contigo, hijo.",
+  "npc.160.greeting": "Bienvenido al astillero de Alejandría.",
+  "npc.161.greeting": "La Alianza de Ares mantiene seguras estas aguas. También puedes pedirme trabajo.",
+  "npc.162.greeting": "La Alianza de Aventureros traza las cartas de los mares desconocidos."
 }
