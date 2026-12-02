@@ -71,5 +71,15 @@ void travel_tests() {
     check(outside, "Ocean arrival is outside harbour radius to prevent bouncing back");
     player.character()["ShipHull"] = 0;
     check(!player.ready_to_sail(), "Wrecked hull requires repair before sailing");
-    std::cout << "PASS native city/beach gate, coastal exit, ocean harbour, readiness and saved scene\n";
+
+    player.travel(1032002, {125, 9.78822f, 106});
+    check(player.click_link(744) && player.scene == 1032999,
+          "Alexandria dock gate reaches the outskirts");
+    check(player.click_link(745) && player.scene == 1032001 && player.character()["Scene"] == 1032001,
+          "Alexandria outskirts gate reaches and saves the city scene");
+    at = player.motion.now();
+    check(std::abs(at.x - 33) < .01f && std::abs(at.z + 17) < .01f,
+          "Outskirts gate uses the existing Alexandria city arrival");
+    std::cout << "PASS native city/beach gate, coastal exit, ocean harbour, readiness, saved scene and "
+                 "Alexandria outskirts return\n";
 }

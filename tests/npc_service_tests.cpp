@@ -90,14 +90,11 @@ void npc_service_tests() {
     player.inventory_command({"EncashMoney", "100"});
     check(player.character() == unbound, "Bank transfers require a current bound interaction");
 
-    visit(player, 141);
-    player.inventory_command({"DepositMoney", "100"});
-    check(player.character()["Bank"] == unbound["Bank"].get<int>() + 100,
-          "Alexandria bank clerk accepts deposits like the Athens bank");
-    visit(player, 142);
-    player.open_warehouse(142);
-    check(player.warehouse_open, "Alexandria warehouse manager opens the warehouse");
-    player.close_warehouse();
+    for (const auto &npc : data.npcs)
+        if (npc["Scene"] == 1032001)
+            for (const auto &option : npc["Options"])
+                check(option["Action"] != "Bank" && option["Action"] != "Warehouse",
+                      "Alexandria bank and warehouse require original-client evidence");
     visit(player, 160);
     player.open_yard();
     check(player.shop.contains("18"), "Alexandria shipyard boss opens the shipyard");
@@ -107,11 +104,11 @@ void npc_service_tests() {
     bool outskirts_out = false, outskirts_back = false;
     for (auto &link : data.links["Links"]) {
         outskirts_out = outskirts_out || (link["Scene"] == 1032002 && link["TargetScene"] == 1032999);
-        outskirts_back = outskirts_back || (link["Scene"] == 1032999 && link["TargetScene"] == 1032002);
+        outskirts_back = outskirts_back || (link["Scene"] == 1032999 && link["TargetScene"] == 1032001);
     }
     check(outskirts_out && outskirts_back &&
               data.config["ZoneRouting"]["Scenes"].value("1032999", std::string{}) == "zone-east",
-          "Alexandria dock and outskirts are linked both ways and served by the Alexandria zone");
+          "The Alexandria zone serves the dock-to-outskirts and outskirts-to-city links");
 
     visit(player, 101);
     player.choose_option(101, 293);

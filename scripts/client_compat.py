@@ -14,13 +14,15 @@ Patches:
     [DX8RENDER] key 5) and continues exactly as if No had been chosen. The
     four relocated bytes of each call are left untouched.
 
-`apply` keeps the original as <file>.orig and refuses to touch a file whose
-SHA-256 is neither the original nor the patched build.
+`apply` keeps a verified original as <file>.orig. `restore` requires the
+exact patched build and a verified backup. Close the client before either
+operation.
 """
 import argparse
 import hashlib
 import shutil
 import sys
+import tempfile
 from pathlib import Path
 
 PATCHES = [
@@ -39,51 +41,82 @@ PATCHES = [
 ]
 
 
-def sha256(path):
-    return hashlib.sha256(path.read_bytes()).hexdigest().upper()
+def sha256(data):
+    return hashlib.sha256(data).hexdigest().upper()
 
 
 def state(client, patch):
     path = client / patch["file"]
-    if not path.exists():
-        return path, "missing"
-    digest = sha256(path)
+    try:
+        data = path.read_bytes()
+    except FileNotFoundError:
+        return path, "missing", None
+    digest = sha256(data)
     if digest == patch["original"]:
-        return path, "original"
+        return path, "original", data
     if digest == patch["patched"]:
-        return path, "patched"
-    return path, "unknown"
+        return path, "patched", data
+    return path, "unknown", data
+
+
+def verified_backup(backup, patch):
+    try:
+        data = backup.read_bytes()
+    except FileNotFoundError:
+        data = None
+    if data is None or sha256(data) != patch["original"]:
+        raise SystemExit(f"{patch['name']}: no verified original at {backup}")
+    return data
+
+
+def replace_target(path, previous, data):
+    temporary = tempfile.NamedTemporaryFile(dir=path.parent, delete=False)
+    staged = Path(temporary.name)
+    try:
+        with temporary:
+            temporary.write(data)
+        shutil.copymode(path, staged)
+        if path.read_bytes() != previous:
+            raise SystemExit(f"{path} changed during the operation; refusing to replace it")
+        staged.replace(path)
+    finally:
+        staged.unlink(missing_ok=True)
 
 
 def apply(client, patch):
-    path, current = state(client, patch)
+    path, current, previous = state(client, patch)
+    backup = path.with_name(path.name + ".orig")
     if current == "patched":
+        verified_backup(backup, patch)
         return f"{patch['name']}: already applied"
     if current != "original":
         raise SystemExit(f"{patch['name']}: {path} is {current}; refusing to patch")
-    data = bytearray(path.read_bytes())
+    data = bytearray(previous)
     for offset, old, new in patch["edits"]:
         old_bytes, new_bytes = bytes.fromhex(old), bytes.fromhex(new)
         if data[offset:offset + len(old_bytes)] != old_bytes:
             raise SystemExit(f"{patch['name']}: unexpected bytes at {offset:#x}")
         data[offset:offset + len(new_bytes)] = new_bytes
-    if hashlib.sha256(data).hexdigest().upper() != patch["patched"]:
+    if sha256(data) != patch["patched"]:
         raise SystemExit(f"{patch['name']}: patched result does not match the expected hash")
-    backup = path.with_name(path.name + ".orig")
-    if not backup.exists():
-        shutil.copy2(path, backup)
-    path.write_bytes(data)
+    try:
+        with backup.open("xb") as stream:
+            stream.write(previous)
+    except FileExistsError:
+        pass
+    verified_backup(backup, patch)
+    replace_target(path, previous, data)
     return f"{patch['name']}: applied (original kept as {backup.name})"
 
 
 def restore(client, patch):
-    path, current = state(client, patch)
+    path, current, previous = state(client, patch)
     if current == "original":
         return f"{patch['name']}: already original"
+    if current != "patched":
+        raise SystemExit(f"{patch['name']}: {path} is {current}; refusing to restore")
     backup = path.with_name(path.name + ".orig")
-    if not backup.exists() or sha256(backup) != patch["original"]:
-        raise SystemExit(f"{patch['name']}: no verified backup at {backup}")
-    shutil.copy2(backup, path)
+    replace_target(path, previous, verified_backup(backup, patch))
     return f"{patch['name']}: restored"
 
 

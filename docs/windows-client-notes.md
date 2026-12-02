@@ -66,8 +66,10 @@ alternative that applies the local entry only while the client runs.
   prompt comes from two `MessageBoxA` calls in `DLL/DX8Render.dll` that read
   `Core.INI` `[DX8RENDER]` key 5; the patch skips both calls and continues on
   the No path. Ten bytes change (file offsets `0xB4B2` and `0xB603`), the
-  original is kept as `DX8Render.dll.orig`, and the script checks SHA-256 of
-  both builds. Setting `screen_x`/`screen_y` to the scaled desktop size does
+  original is kept as `DX8Render.dll.orig`. Close the client before applying
+  or restoring. `apply` verifies the backup before replacing the DLL.
+  `restore` requires the exact patched build and a backup with the original
+  SHA-256. Setting `screen_x`/`screen_y` to the scaled desktop size does
   not silence the prompt: the client compares against the physical mode.
 - Answering Yes switches the whole desktop to 1024×768. If the client is then
   terminated (Task Manager, `Stop-Process`) instead of closed normally, Windows

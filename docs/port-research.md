@@ -169,16 +169,15 @@ bank, warehouse and mail menus are `Options[].Action` values (`Bank`,
    each sells need a source; Athens' Trader greeting lists Athens'
    specialities, Alexandria's are not documented in the client marks.
 3. **Bank and warehouse** – the original Alexandria city map marks neither.
-   Adding them follows the request to match Athens but departs from the
-   client evidence; if added, place them at unmarked spots and say so in
-   the data.
+   Their placement and services need evidence from this client version before
+   they can be enabled.
 4. **Other city NPCs** – Skill Tutor (29, −21), Official (−34, 17), Guild
    (18, −21), Merchant Guild Master (35, 59), craft union leader (44, 49),
    Cleric (34, 47), and the two alliance masters on the dock. Decide whether
    "Mahmoud" stays or becomes one of these roles.
-5. **Outskirts** – link `1032002` (125, 106) ↔ `1032999` (−245, −324), and
-   add `1032999` (and `1032004` if used) to `ZoneRouting` → `zone-east`.
-   Otherwise the outskirts would load in the default `zone` process.
+5. **Outskirts** – link dock `1032002` (125, 106) to outskirts `1032999`.
+   The return marker at (−245, −324) names city `1032001`. Route the outskirts
+   through `zone-east` with the rest of Alexandria.
 6. **Heights** – marks only give X/Z. Take Y from the server's surface data
    (`Surface::height`, `src/game/surface.cpp`) or from an in-game position
    readout; city ground is near Y ≈ 5 (Mahmoud 5.22, link 741 at 5.15).
@@ -192,8 +191,6 @@ the height returned by `Surface::height`:
 | Id | Scene | Role | X, Y, Z | Note |
 | --- | --- | --- | --- | --- |
 | 140 | 1032001 | Skill Tutor | 29, 4.75, −21 | |
-| 141 | 1032001 | Bank Clerk | 12, 3.49, 24 | **Not in the original map**; placed at the unnamed mark |
-| 142 | 1032001 | Warehouse Manager | 16, 3.24, 24 | **Not in the original map**; next to the bank |
 | 143 | 1032001 | Guild Manager | 18, 5.46, −21 | |
 | 144 | 1032001 | Blacksmith | −14, 3.25, 16 | Athens stock |
 | 145 | 1032001 | Alchemist | 22, 3.55, 5 | Athens stock |
@@ -206,12 +203,12 @@ the height returned by `Surface::height`:
 | 161 | 1032002 | Ares Warrior Alliance Master | 84, 8.96, 66 | |
 | 162 | 1032002 | Adventurer Alliance Master | 130, 5.42, 46 | |
 
-Scene links 744 (dock (125, 106) → outskirts) and 745 (outskirts
-(−245, −324) → dock) arrive four steps inside the opposite exit, as the
-Athens links do, and `1032999` is routed to `zone-east` in all three config
-templates. Spanish greetings are in `data/localization/es.json`. The Trader is
-left out until Alexandria's trade goods have a source. `tests/npc_service_tests.cpp`
-covers the bank, warehouse, shipyard, tier-1 rebuild and outskirts routing.
+Scene link 744 leads from the dock (125, 106) to the outskirts. Link 745
+leads from the outskirts (−245, −324) to the existing city arrival at (33, −17).
+Both server config templates route `1032999` to `zone-east`. Spanish greetings
+are in `data/localization/es.json`. The Trader's stock and the bank and
+warehouse services still require original data. The server tests cover
+shipyard services, tier-1 rebuilds and the outskirts route.
 
 Heights were computed by linking a small probe against `libvco_core.a` in the
 Docker build stage and calling `Data::navigation(scene)->height({x, z})`; it

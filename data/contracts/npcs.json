@@ -668,68 +668,6 @@
     "StuntCap": 3
   },
   {
-    "Id": 141,
-    "Scene": 1032001,
-    "Model": 3201005,
-    "Name": "Bank Clerk",
-    "X": 12,
-    "Y": 3.48813,
-    "Z": 24,
-    "Greeting": "Welcome to the Bank of Alexandria. Your silver is safe with us.",
-    "ChatSet": "",
-    "GreetingResourceKey": "",
-    "Options": [
-      {
-        "Action": "Bank",
-        "Text": "My account",
-        "ResourceKey": ""
-      },
-      {
-        "Action": "Bye",
-        "Text": "Goodbye",
-        "ResourceKey": ""
-      }
-    ],
-    "Shop": null,
-    "StuntCap": 10
-  },
-  {
-    "Id": 142,
-    "Scene": 1032001,
-    "Model": 3201032,
-    "Name": "Warehouse Manager",
-    "X": 16,
-    "Y": 3.24295,
-    "Z": 24,
-    "Greeting": "Your goods are safe in this warehouse, and parcels and letters for every port pass through it.",
-    "ChatSet": "",
-    "GreetingResourceKey": "",
-    "Options": [
-      {
-        "Action": "Warehouse",
-        "Text": "Open my warehouse",
-        "ResourceKey": ""
-      },
-      {
-        "Action": "Mail",
-        "Text": "Send a parcel",
-        "ResourceKey": ""
-      },
-      {
-        "Action": "Collect",
-        "Text": "Collect my mail",
-        "ResourceKey": ""
-      },
-      {
-        "Action": "Bye",
-        "Text": "Goodbye",
-        "ResourceKey": ""
-      }
-    ],
-    "Shop": null,
-    "StuntCap": 10
-  },
-  {
     "Id": 143,
     "Scene": 1032001,
     "Model": 3201012,
