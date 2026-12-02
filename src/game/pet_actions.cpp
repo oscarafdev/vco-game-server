@@ -21,13 +21,14 @@ void Player::gain_pet_experience(int amount) {
 void Player::command_pet(const std::string &order) {
     auto &pet = character()["Pet"];
     if (pet.is_null() || !pet.value("Out", false)) {
-        send(protocol::system_message("Your pet is not with you."));
+        send(protocol::system_message(data.text("pet.notWithYou", "Your pet is not with you.")));
         return;
     }
     if (order == "Pet_Attack") {
         auto target = skill_target();
         if (!target) {
-            send(protocol::system_message("There is no enemy within reach."));
+            send(protocol::system_message(
+                data.text("combat.noEnemyInReach", "There is no enemy within reach.")));
             return;
         }
         auto &state = data.world->monster(*target);
@@ -45,6 +46,7 @@ void Player::command_pet(const std::string &order) {
     } else if (order == "Pet_Stop")
         send(protocol::system_message(pet["Name"].get<std::string>() + " stays where it is."));
     else
-        send(protocol::system_message("Your pet does not understand that order."));
+        send(protocol::system_message(
+            data.text("pet.unknownOrder", "Your pet does not understand that order.")));
 }
 } // namespace vco::game

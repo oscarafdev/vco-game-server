@@ -39,7 +39,7 @@ bool Player::guild_command(const std::vector<std::string> &words) {
     if (guild_action)
         guild_action({{"op", "guild-command"}, {"words", words}, {"context", guild_context()}});
     else
-        send(protocol::system_message("The guild service is unavailable."));
+        send(protocol::system_message(data.text("guild.unavailable", "The guild service is unavailable.")));
     return true;
 }
 void Player::guild_option(int npc, int option) {
@@ -49,7 +49,7 @@ void Player::guild_option(int npc, int option) {
         guild_action(
             {{"op", "guild-option"}, {"target", npc}, {"option", option}, {"context", guild_context()}});
     else
-        send(protocol::system_message("The guild service is unavailable."));
+        send(protocol::system_message(data.text("guild.unavailable", "The guild service is unavailable.")));
 }
 void Player::apply_social(const Json &event) {
     if (!event.contains("GuildFounding") && !event.contains("Guild") && !event.contains("properties") &&
@@ -59,7 +59,7 @@ void Player::apply_social(const Json &event) {
         return;
     if (event.contains("GuildFounding"))
         guild_founding = event.at("GuildFounding");
-    if (event.contains("Guild") && character().value("Guild", std::string{}) != event.at("Guild")) {
+    if (event.contains("Guild") && event.at("Guild") != character().value("Guild", std::string{})) {
         character()["Guild"] = event.at("Guild");
         dirty = true;
     }

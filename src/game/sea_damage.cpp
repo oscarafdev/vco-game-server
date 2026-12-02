@@ -44,8 +44,8 @@ void SeaWorld::land_volley(int id, int scene, int shell, int balls, int hits, Vo
         std::any_of(data_.prologue["PracticeShips"].begin(), data_.prologue["PracticeShips"].end(),
                     [&](const Json &entry) { return entry["Id"] == id; });
     if (practice) {
-        owner->send(
-            protocol::system_message("Has hundido el barco de práctica. Puedes continuar hacia alta mar."));
+        owner->send(protocol::system_message(data_.text(
+            "prologue.practiceShipSunk", "You sank the practice ship. You can continue to the high seas.")));
         owner->dirty = true;
         return;
     }

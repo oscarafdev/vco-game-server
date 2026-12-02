@@ -6,7 +6,7 @@ bool Player::strike_stunt(int level, const std::string &target_state, const std:
                           int percent, bool ignore_defence) {
     const Json *target = skill_target();
     if (!target) {
-        send(protocol::system_message("There is no enemy within reach."));
+        send(protocol::system_message(data.text("combat.noEnemyInReach", "There is no enemy within reach.")));
         return false;
     }
     auto &state = data.world->monster(*target);
@@ -47,11 +47,12 @@ bool Player::rapid_repair(int kind, int item_view, int item_index) {
         repaired = true;
     }
     if (!repaired) {
-        send(protocol::system_message("Nothing you are wearing needs that repair."));
+        send(protocol::system_message(
+            data.text("repair.nothingToRepair", "Nothing you are wearing needs that repair.")));
         return false;
     }
     sync_inventory(before);
-    send(protocol::system_message("Your equipment is as good as new."));
+    send(protocol::system_message(data.text("repair.asGoodAsNew", "Your equipment is as good as new.")));
     dirty = true;
     return true;
 }

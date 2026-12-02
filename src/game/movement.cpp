@@ -48,7 +48,8 @@ void Player::next_segment() {
         int turned = std::abs(motion.heading - course) % 3600;
         if (std::min(turned, 3600 - turned) > 50) {
             clear_sea_strategy(false);
-            send(protocol::system_message("You changed course and lost your speed.", 1));
+            send(protocol::system_message(
+                data.text("voyage.courseChanged", "You changed course and lost your speed."), 1));
         }
     }
     bool walk = walking ||

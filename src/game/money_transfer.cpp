@@ -13,7 +13,7 @@ void send_money(const std::shared_ptr<Player> &self, CharacterAddress recipient,
         return;
     }
     if (amount <= 0 || amount > self->character()["Money"].get<int>()) {
-        self->send(protocol::system_message("Not enough money."));
+        self->send(protocol::system_message(self->data.text("money.notEnough", "Not enough money.")));
         return;
     }
     ActorOperation operation{
@@ -24,7 +24,7 @@ void send_money(const std::shared_ptr<Player> &self, CharacterAddress recipient,
             if (local && self->data.world->player(local->session) != local)
                 return false;
             if (amount > self->character()["Money"].get<int>()) {
-                self->send(protocol::system_message("Not enough money."));
+                self->send(protocol::system_message(self->data.text("money.notEnough", "Not enough money.")));
                 return false;
             }
             auto balance = std::int64_t(recipient.character()["Money"].get<int>()) + amount;
@@ -50,7 +50,8 @@ void send_money(const std::shared_ptr<Player> &self, CharacterAddress recipient,
                                                            " sent you " + std::to_string(amount) + " gold."));
         }};
     if (!self->transact || !self->transact(std::move(operation)))
-        self->send(protocol::system_message("The money transfer could not be completed."));
+        self->send(protocol::system_message(
+            self->data.text("money.transferFailed", "The money transfer could not be completed.")));
 }
 } // namespace
 void transfer_money(Player &sender, const std::string &name, int amount) {

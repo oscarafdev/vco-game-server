@@ -18,7 +18,9 @@ void Player::lose_ship(const std::string &enemy) {
         travel(data.prologue["HighSeasScene"], {at[0], at[1], at[2]});
         prologue_state();
         send(protocol::system_message(
-            "Tu barco ha sido rescatado. Continúa hasta el puerto para entregar la carta.", 1));
+            data.text("prologue.shipRescued",
+                      "Your ship has been rescued. Continue to the port to deliver the letter."),
+            1));
         return;
     }
     sea_sunk = true;

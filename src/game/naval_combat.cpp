@@ -45,7 +45,10 @@ void Player::fire_broadside(SeaShip &ship) {
         return;
     if (sea_stance == 3) {
         clear_sea_strategy();
-        send(protocol::system_message("No attack is allowed at Full Speed. Full Speed was cancelled.", 1));
+        send(protocol::system_message(
+            data.text("naval.fullSpeedCancelled",
+                      "No attack is allowed at Full Speed. Full Speed was cancelled."),
+            1));
         return;
     }
     auto gun = cannon(), ball = ammunition(side);

@@ -17,7 +17,8 @@ void Player::repair_equipment(int tool_view, int view, int slot) {
         if (npc["Id"] == talking && !npc["Shop"].is_null() && npc["Shop"].contains("18"))
             yard = true;
     if (shop.empty() && !yard) {
-        send(protocol::system_message("Find a merchant or a stall that repairs equipment."));
+        send(protocol::system_message(
+            data.text("repair.findRepairer", "Find a merchant or a stall that repairs equipment.")));
         return;
     }
     if (!require_npc_service("Trade"))
@@ -26,17 +27,17 @@ void Player::repair_equipment(int tool_view, int view, int slot) {
     auto key = std::to_string(slot);
     if ((view != 1 && view != 4) || !items.slots(view).contains(key) ||
         equipment_maximum(data, items.slots(view)[key]) <= 0) {
-        send(protocol::system_message("That item cannot be repaired."));
+        send(protocol::system_message(data.text("repair.cannotRepair", "That item cannot be repaired.")));
         return;
     }
     auto &item = items.slots(view)[key];
     if (data.catalog[item["Name"].get<std::string>()].value("Unrepairable", 0) != 0) {
-        send(protocol::system_message("This article is unrepairable."));
+        send(protocol::system_message(data.text("repair.unrepairable", "This article is unrepairable.")));
         return;
     }
     int lost = equipment_maximum(data, item) - equipment_durability(data, item);
     if (lost <= 0) {
-        send(protocol::system_message("That item does not need repairing."));
+        send(protocol::system_message(data.text("repair.notNeeded", "That item does not need repairing.")));
         return;
     }
     int cost = std::max(1, lost * data.ships["Rules"]["RepairPricePerPoint"].get<int>());

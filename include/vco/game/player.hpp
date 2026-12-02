@@ -338,6 +338,10 @@ struct Player : AccountActor {
     bool fleet_command(const std::vector<std::string> &words);
     bool fleet_option(int target, int option);
     void fleet_menu(int target);
+    const Json *profession_guild(const std::string &key) const;
+    std::string profession_name(const Json &guild) const;
+    void profession_menu(int target);
+    bool profession_option(int target, int option);
     void ship_market();
     void buy_ship(int index, bool flagship, std::string name);
     void open_dock();

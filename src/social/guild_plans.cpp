@@ -4,7 +4,7 @@ bool GuildService::handle(const std::string &session, const Json &input, const s
                           game::ActorHost::Reply reply) {
     auto op = input.at("op").get<std::string>();
     if (op == "guild-finish") {
-        if (!plan_ || plan_->coordinator != coordinator || plan_->owner != input.at("owner")) {
+        if (!plan_ || plan_->coordinator != coordinator || input.at("owner") != plan_->owner) {
             reply({{"ok", false}, {"error", "Guild plan is no longer reserved"}});
             return true;
         }

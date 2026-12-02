@@ -86,9 +86,10 @@ void Player::gain_skill(const std::string &key, std::int64_t amount) {
                 break;
             skill_level(reduce, lowest - 1);
             c["SkillExperience"].erase(reduce);
-            send(protocol::system_message(
-                "The total of your skill levels is at its limit, so your lowest skill dropped one level.",
-                1));
+            send(protocol::system_message(data.text("skill.totalCapDrop",
+                                                    "The total of your skill levels is at its limit, so your "
+                                                    "lowest skill dropped one level."),
+                                          1));
         }
         send(protocol::system_message(
             data.text(level >= cap && !advanced ? "skill.phaseComplete" : "skill.levelUp",

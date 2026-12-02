@@ -41,11 +41,11 @@ void Player::show_pet() {
 void Player::open_pet_window() {
     auto &pet = character()["Pet"];
     if (pet.is_null()) {
-        send(protocol::system_message("You do not have a pet."));
+        send(protocol::system_message(data.text("pet.none", "You do not have a pet.")));
         return;
     }
     if (sea) {
-        send(protocol::system_message("Your pet stays below deck at sea."));
+        send(protocol::system_message(data.text("pet.belowDeck", "Your pet stays below deck at sea.")));
         return;
     }
     if (!pet.value("Out", false)) {
@@ -69,7 +69,7 @@ void Player::pet_menu(int target) {
     if (pet.is_null()) {
         pet = data.pet_rules["Defaults"];
         dirty = true;
-        send(protocol::system_message("You have been given a pet.", 3));
+        send(protocol::system_message(data.text("pet.given", "You have been given a pet."), 3));
     }
     std::string name = pet["Name"];
     send(protocol::dialogue(
@@ -94,7 +94,7 @@ void Player::toggle_pet() {
 void Player::rename_pet(const std::string &name) {
     auto &pet = character()["Pet"];
     if (pet.is_null() || name.empty()) {
-        send(protocol::system_message("You do not have a pet to name."));
+        send(protocol::system_message(data.text("pet.noneToName", "You do not have a pet to name.")));
         return;
     }
     pet["Name"] = protocol::truncate_latin1(name, data.pet_rules["LongestName"].get<std::size_t>());

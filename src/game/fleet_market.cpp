@@ -61,7 +61,8 @@ void Player::buy_ship(int index, bool flagship, std::string name) {
         return;
     active_ship();
     if (!shop.contains("22") || index < 1 || index > int(fleet_views.market.size())) {
-        send(protocol::system_message("Ask a shipwright to show you the ships for sale first."));
+        send(protocol::system_message(
+            data.text("shipyard.showShipsFirst", "Ask a shipwright to show you the ships for sale first.")));
         return;
     }
     auto type = fleet_views.market[index - 1];
@@ -78,7 +79,8 @@ void Player::buy_ship(int index, bool flagship, std::string name) {
     if (name.empty())
         name = type["Label"].get<std::string>().substr(0, 16);
     if (!protocol::latin1_name(name, 16)) {
-        send(protocol::system_message("A ship name must be 1 to 16 letters long."));
+        send(protocol::system_message(
+            data.text("ship.nameLength", "A ship name must be 1 to 16 letters long.")));
         return;
     }
     if (!pay_shipyard(type["Price"]))
@@ -179,16 +181,18 @@ void Player::change_ship(int index) {
     if (!shipyard_service())
         return;
     if (!fleet_views.dock_open || index < 1 || index > int(fleet_views.dock.size())) {
-        send(protocol::system_message("Visit the dock at a shipyard to change ships."));
+        send(protocol::system_message(
+            data.text("shipyard.visitDock", "Visit the dock at a shipyard to change ships.")));
         return;
     }
     int chosen = fleet_views.dock[index - 1];
     if (chosen == character()["ActiveShip"]) {
-        send(protocol::system_message("That ship is already your flagship."));
+        send(protocol::system_message(
+            data.text("shipyard.alreadyFlagship", "That ship is already your flagship.")));
         return;
     }
     if (sea) {
-        send(protocol::system_message("You can only change ships in port."));
+        send(protocol::system_message(data.text("shipyard.portOnly", "You can only change ships in port.")));
         return;
     }
     switch_ship(chosen);

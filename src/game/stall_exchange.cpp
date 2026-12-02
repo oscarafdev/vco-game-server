@@ -10,8 +10,9 @@ void Player::buy_from_stall(int slot, int amount) {
     if (it == owner->stall.entries.end())
         return;
     if (it->second.buying) {
-        send(protocol::system_message(
-            "This article is being purchased by the stall. Choose Sell and click the article in your bag."));
+        send(protocol::system_message(data.text(
+            "stall.useSell",
+            "This article is being purchased by the stall. Choose Sell and click the article in your bag.")));
         return;
     }
     exchange_stall_item(owner, slot, it->second.bag_slot, amount, true);
@@ -22,11 +23,12 @@ void Player::sell_to_stall(int view, int slot, int amount) {
     if (!owner || view != 3 || !character()["Items"].contains(key))
         return;
     for (auto &[id, entry] : owner->stall.entries)
-        if (entry.buying && entry.remaining() > 0 && entry.name == character()["Items"][key]["Name"]) {
+        if (entry.buying && entry.remaining() > 0 && character()["Items"][key]["Name"] == entry.name) {
             exchange_stall_item(owner, id, slot, amount, false);
             return;
         }
-    send(protocol::system_message("This stall does not purchase that article."));
+    send(
+        protocol::system_message(data.text("stall.notBuying", "This stall does not purchase that article.")));
 }
 void Player::exchange_stall_item(const std::shared_ptr<Player> &owner, int listing, int bag_slot, int amount,
                                  bool buying) {
@@ -103,6 +105,7 @@ void Player::exchange_stall_item(const std::shared_ptr<Player> &owner, int listi
             owner->send(protocol::system_message(text));
         }};
     if (!transact || !transact(std::move(operation)))
-        send(protocol::system_message("The stall transaction could not be completed."));
+        send(protocol::system_message(
+            data.text("stall.transactionFailed", "The stall transaction could not be completed.")));
 }
 } // namespace vco::game

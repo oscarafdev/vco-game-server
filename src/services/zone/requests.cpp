@@ -67,7 +67,7 @@ void Zone::handle(Json message, runtime::Reply reply, std::shared_ptr<runtime::P
     }
     if (op == "complete-transfer") {
         auto transfer = found->second.transfer;
-        if (!transfer || transfer->id != message.at("id") ||
+        if (!transfer || message.at("id") != transfer->id ||
             transfer->phase != SceneTransfer::Phase::Detached) {
             reply({{"ok", false}});
             return;

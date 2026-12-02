@@ -34,7 +34,8 @@
     "Scenes": {
       "1032001": "zone-east",
       "1032002": "zone-east",
-      "1032003": "zone-east"
+      "1032003": "zone-east",
+      "1032999": "zone-east"
     }
   },
   "LegacyAccountAliases": {}

@@ -68,6 +68,6 @@ void Player::repair_at_stall(int view, int slot) {
                                                  " and earned " + std::to_string(price) + " gold."));
         }};
     if (!transact || !transact(std::move(operation)))
-        send(protocol::system_message("The repair could not be completed."));
+        send(protocol::system_message(data.text("stall.repairFailed", "The repair could not be completed.")));
 }
 } // namespace vco::game

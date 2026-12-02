@@ -378,6 +378,11 @@
     "GreetingResourceKey": "",
     "Options": [
       {
+        "Action": "Profession",
+        "Text": "Profession guilds",
+        "ResourceKey": ""
+      },
+      {
         "Action": "Quests",
         "Text": "Do you have work for me?",
         "ResourceKey": ""
@@ -633,6 +638,389 @@
     "ChatSet": "npc02421",
     "GreetingResourceKey": "31",
     "Options": [],
+    "Shop": null,
+    "StuntCap": 10
+  },
+  {
+    "Id": 140,
+    "Scene": 1032001,
+    "Model": 3201074,
+    "Name": "Skill Tutor",
+    "X": 29,
+    "Y": 4.74907,
+    "Z": -21,
+    "Greeting": "Every skill starts with a limit of level 31. Come to me to learn new skills, to open the second phase and to learn special skills up to level 3.",
+    "ChatSet": "",
+    "GreetingResourceKey": "",
+    "Options": [
+      {
+        "Action": "SkillTutor",
+        "Text": "Learn skills",
+        "ResourceKey": ""
+      },
+      {
+        "Action": "Bye",
+        "Text": "Goodbye",
+        "ResourceKey": ""
+      }
+    ],
+    "Shop": null,
+    "StuntCap": 3
+  },
+  {
+    "Id": 143,
+    "Scene": 1032001,
+    "Model": 3201012,
+    "Name": "Guild Manager",
+    "X": 18,
+    "Y": 5.45941,
+    "Z": -21,
+    "Greeting": "If you have good Reputation, you can organize a guild.",
+    "ChatSet": "",
+    "GreetingResourceKey": "",
+    "Options": [
+      {
+        "Action": "Guild",
+        "Text": "Guild affairs",
+        "ResourceKey": ""
+      },
+      {
+        "Action": "Bye",
+        "Text": "Goodbye",
+        "ResourceKey": ""
+      }
+    ],
+    "Shop": null,
+    "StuntCap": 10
+  },
+  {
+    "Id": 144,
+    "Scene": 1032001,
+    "Model": 3201063,
+    "Name": "Blacksmith",
+    "X": -14,
+    "Y": 3.24655,
+    "Z": 16,
+    "Greeting": "Weapons and tools for every captain who comes to Alexandria.",
+    "ChatSet": "",
+    "GreetingResourceKey": "",
+    "Options": [
+      {
+        "Action": "Trade",
+        "Text": "Buy weapons and tools",
+        "ResourceKey": ""
+      },
+      {
+        "Action": "Bye",
+        "Text": "Goodbye",
+        "ResourceKey": ""
+      }
+    ],
+    "Shop": {
+      "17": [],
+      "23": [
+        "IDName00003397",
+        "IDName00003400",
+        "IDName00003403",
+        "IDName00003406",
+        "NEW_009",
+        "IDName00003823",
+        "IDName00003846"
+      ],
+      "15": [
+        "IDName00000347",
+        "IDName00000394",
+        "IDName00000441",
+        "IDName00003542"
+      ]
+    },
+    "StuntCap": 10
+  },
+  {
+    "Id": 145,
+    "Scene": 1032001,
+    "Model": 3201064,
+    "Name": "Alchemist",
+    "X": 22,
+    "Y": 3.5523,
+    "Z": 5,
+    "Greeting": "Potions, vessels, dyes and letter paper.",
+    "ChatSet": "",
+    "GreetingResourceKey": "",
+    "Options": [
+      {
+        "Action": "Trade",
+        "Text": "Buy potions",
+        "ResourceKey": ""
+      },
+      {
+        "Action": "Pet",
+        "Text": "About pets",
+        "ResourceKey": ""
+      },
+      {
+        "Action": "Bye",
+        "Text": "Goodbye",
+        "ResourceKey": ""
+      }
+    ],
+    "Shop": {
+      "17": [
+        "IDName00003637",
+        "IDName00003649",
+        "IDName00003655",
+        "IDName00003685",
+        "IDName00004391"
+      ],
+      "23": [
+        "IDName00000916",
+        "IDName00000919",
+        "NEW_004",
+        "NEW_005",
+        "NEW_006",
+        "NEW_007"
+      ],
+      "15": []
+    },
+    "StuntCap": 10
+  },
+  {
+    "Id": 146,
+    "Scene": 1032001,
+    "Model": 3201002,
+    "Name": "Tailor",
+    "X": -10,
+    "Y": 3.71938,
+    "Z": 46,
+    "Greeting": "Clothes and hats for sailors, soldiers and merchants.",
+    "ChatSet": "",
+    "GreetingResourceKey": "",
+    "Options": [
+      {
+        "Action": "Trade",
+        "Text": "Buy clothes",
+        "ResourceKey": ""
+      },
+      {
+        "Action": "Bye",
+        "Text": "Goodbye",
+        "ResourceKey": ""
+      }
+    ],
+    "Shop": {
+      "17": [],
+      "23": [
+        "NEW_010",
+        "IDName00003835"
+      ],
+      "15": [
+        "IDName00000651",
+        "IDName00000652",
+        "IDName00000659",
+        "IDName00000660",
+        "IDName00000657",
+        "IDName00000658",
+        "IDName00000761",
+        "IDName00000764",
+        "IDName00000500",
+        "IDName00000530",
+        "IDName00000501",
+        "IDName00000531",
+        "IDName00000502",
+        "IDName00000532"
+      ]
+    },
+    "StuntCap": 10
+  },
+  {
+    "Id": 147,
+    "Scene": 1032001,
+    "Model": 3201017,
+    "Name": "Official",
+    "X": -34,
+    "Y": 3.86397,
+    "Z": 17,
+    "Greeting": "Honest captains are welcome here. Reputation, amity and a fee will earn you a title.",
+    "ChatSet": "",
+    "GreetingResourceKey": "",
+    "Options": [
+      {
+        "Action": "Nobility",
+        "Text": "Apply for a noble title",
+        "ResourceKey": ""
+      },
+      {
+        "Action": "Bye",
+        "Text": "Goodbye",
+        "ResourceKey": ""
+      }
+    ],
+    "Shop": null,
+    "StuntCap": 10
+  },
+  {
+    "Id": 148,
+    "Scene": 1032001,
+    "Model": 3201071,
+    "Name": "Master of Alliance",
+    "X": 44,
+    "Y": 5.4912,
+    "Z": 49,
+    "Greeting": "Miners, loggers, farmers and craftsmen all belong to our alliance.",
+    "ChatSet": "",
+    "GreetingResourceKey": "",
+    "Options": [
+      {
+        "Action": "Profession",
+        "Text": "Profession guilds",
+        "ResourceKey": ""
+      },
+      {
+        "Action": "Quests",
+        "Text": "Do you have work for me?",
+        "ResourceKey": ""
+      },
+      {
+        "Action": "Bye",
+        "Text": "Goodbye",
+        "ResourceKey": ""
+      }
+    ],
+    "Shop": null,
+    "StuntCap": 10
+  },
+  {
+    "Id": 149,
+    "Scene": 1032001,
+    "Model": 3201046,
+    "Name": "Merchant Guild Master",
+    "X": 35,
+    "Y": 5.49998,
+    "Z": 59,
+    "Greeting": "Buy low and sell high, that is all there is to it.",
+    "ChatSet": "",
+    "GreetingResourceKey": "",
+    "Options": [
+      {
+        "Action": "Quests",
+        "Text": "Do you have work for me?",
+        "ResourceKey": ""
+      },
+      {
+        "Action": "Bye",
+        "Text": "Goodbye",
+        "ResourceKey": ""
+      }
+    ],
+    "Shop": null,
+    "StuntCap": 10
+  },
+  {
+    "Id": 150,
+    "Scene": 1032001,
+    "Model": 3201013,
+    "Name": "Cleric",
+    "X": 34,
+    "Y": 5.49982,
+    "Z": 47,
+    "Greeting": "Peace be with you, child.",
+    "ChatSet": "",
+    "GreetingResourceKey": "",
+    "Options": [
+      {
+        "Action": "Bye",
+        "Text": "Goodbye",
+        "ResourceKey": ""
+      }
+    ],
+    "Shop": null,
+    "StuntCap": 10
+  },
+  {
+    "Id": 160,
+    "Scene": 1032002,
+    "Model": 3201020,
+    "Name": "Shipyard Boss",
+    "X": 133,
+    "Y": 5.01442,
+    "Z": 77,
+    "Greeting": "Welcome to the shipyard of Alexandria.",
+    "ChatSet": "",
+    "GreetingResourceKey": "",
+    "Options": [
+      {
+        "Action": "Trade",
+        "Text": "Shipyard",
+        "ResourceKey": ""
+      },
+      {
+        "Action": "Sail",
+        "Text": "Set sail",
+        "ResourceKey": ""
+      },
+      {
+        "Action": "Bye",
+        "Text": "Goodbye",
+        "ResourceKey": ""
+      }
+    ],
+    "Shop": {
+      "18": [
+        "IDName00000579",
+        "IDName00000333"
+      ]
+    },
+    "StuntCap": 10
+  },
+  {
+    "Id": 161,
+    "Scene": 1032002,
+    "Model": 3201043,
+    "Name": "Ares Warrior Alliance Master",
+    "X": 84,
+    "Y": 8.9581,
+    "Z": 66,
+    "Greeting": "The Ares Warrior Alliance keeps these waters safe.",
+    "ChatSet": "",
+    "GreetingResourceKey": "",
+    "Options": [
+      {
+        "Action": "Quests",
+        "Text": "Do you have work for me?",
+        "ResourceKey": ""
+      },
+      {
+        "Action": "Bye",
+        "Text": "Goodbye",
+        "ResourceKey": ""
+      }
+    ],
+    "Shop": null,
+    "StuntCap": 10
+  },
+  {
+    "Id": 162,
+    "Scene": 1032002,
+    "Model": 3201014,
+    "Name": "Adventurer Alliance Master",
+    "X": 130,
+    "Y": 5.42306,
+    "Z": 46,
+    "Greeting": "The Adventurer Alliance charts the unknown seas.",
+    "ChatSet": "",
+    "GreetingResourceKey": "",
+    "Options": [
+      {
+        "Action": "Quests",
+        "Text": "Do you have work for me?",
+        "ResourceKey": ""
+      },
+      {
+        "Action": "Bye",
+        "Text": "Goodbye",
+        "ResourceKey": ""
+      }
+    ],
     "Shop": null,
     "StuntCap": 10
   }

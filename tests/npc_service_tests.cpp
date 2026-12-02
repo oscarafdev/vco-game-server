@@ -89,5 +89,45 @@ void npc_service_tests() {
     player.inventory_command({"DepositMoney", "100"});
     player.inventory_command({"EncashMoney", "100"});
     check(player.character() == unbound, "Bank transfers require a current bound interaction");
-    std::cout << "PASS configured NPC service authorization, stale panels, native bank transfers and SQLite reconnect\n";
+
+    for (const auto &npc : data.npcs)
+        if (npc["Scene"] == 1032001)
+            for (const auto &option : npc["Options"])
+                check(option["Action"] != "Bank" && option["Action"] != "Warehouse",
+                      "Alexandria bank and warehouse require original-client evidence");
+    visit(player, 160);
+    player.open_yard();
+    check(player.shop.contains("18"), "Alexandria shipyard boss opens the shipyard");
+    player.open_rebuild(160);
+    check(player.fleet_views.rebuild_open && player.fleet_views.rebuild.size() == 3,
+          "Alexandria is a tier-1 rebuild yard with the three original ship lines");
+    bool outskirts_out = false, outskirts_back = false;
+    for (auto &link : data.links["Links"]) {
+        outskirts_out = outskirts_out || (link["Scene"] == 1032002 && link["TargetScene"] == 1032999);
+        outskirts_back = outskirts_back || (link["Scene"] == 1032999 && link["TargetScene"] == 1032001);
+    }
+    check(outskirts_out && outskirts_back &&
+              data.config["ZoneRouting"]["Scenes"].value("1032999", std::string{}) == "zone-east",
+          "The Alexandria zone serves the dock-to-outskirts and outskirts-to-city links");
+
+    visit(player, 101);
+    player.choose_option(101, 293);
+    check(player.character().value("Profession", std::string{}).empty(),
+          "Only the craft alliance master enrols characters in a profession guild");
+    visit(player, 111);
+    check(!player.quest_open(13), "Mining profession task is closed to characters without the Miner Guild");
+    player.choose_option(111, 282);
+    player.choose_option(111, 287);
+    check(player.character().value("Profession", std::string{}).empty(),
+          "Choosing a guild only shows its offer until the character confirms");
+    player.choose_option(111, 293);
+    check(player.character()["Profession"] == "Miner" && player.quest_open(13),
+          "Joining the Miner Guild opens its profession task");
+    player.choose_option(111, 290);
+    check(player.character()["Profession"] == "Miner", "A guild member cannot join a second guild");
+    player.choose_option(111, 283);
+    check(player.character()["Profession"] == "" && !player.quest_open(13),
+          "Leaving the guild closes its profession task again");
+    std::cout << "PASS configured NPC service authorization, stale panels, native bank transfers, SQLite "
+                 "reconnect, Alexandria port services and profession guilds\n";
 }

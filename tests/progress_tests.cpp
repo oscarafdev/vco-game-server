@@ -88,6 +88,7 @@ void progress_tests() {
             player.motion = {x, z, x, z, 4};
             player.talking = 111;
         }
+    player.character()["Profession"] = "Miner"; // Mining tasks belong to the Miner Guild.
     player.accept_quest(111, 13);
     player.accept_quest(111, 13);
     check(player.character()["Quests"].size() == 1, "A quest cannot be accepted twice");

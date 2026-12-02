@@ -174,5 +174,37 @@
   "CityNames": {
     "1024001": "IDName00000306",
     "1024002": "IDName00000306"
-  }
+  },
+  "Professions": [
+    {
+      "Key": "Sailor",
+      "Name": "Sailor Guild",
+      "Offer": "After joining the Sailor Guild, you can find a job from the docker, trader or guard. Do you want to join?",
+      "Welcome": "Welcome to join the Sailor Guild."
+    },
+    {
+      "Key": "Hunter",
+      "Name": "Hunter Guild",
+      "Offer": "After joining the Hunter Guild, you can find a job from the Tavern Boss, guard and city official. Do you want to join?",
+      "Welcome": "Welcome to join the Hunter Guild."
+    },
+    {
+      "Key": "Logger",
+      "Name": "Logger Guild",
+      "Offer": "After joining the Logger Guild, you can work at the shipyard. Do you want to join?",
+      "Welcome": "Welcome to join the Logger Guild."
+    },
+    {
+      "Key": "Miner",
+      "Name": "Miner Guild",
+      "Offer": "After joining the Miner Guild, you can work at the blacksmith shop. Do you want to join?",
+      "Welcome": "Welcome to join the Miner Guild."
+    },
+    {
+      "Key": "Farmer",
+      "Name": "Farmer Guild",
+      "Offer": "After joining the Farmer Guild, you can find a job from the tailor or alchemist. Do you want to join?",
+      "Welcome": "Welcome to join the Farmer Guild."
+    }
+  ]
 }

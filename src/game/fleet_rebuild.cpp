@@ -71,6 +71,14 @@ void Player::open_rebuild(int target) {
                                                                     {"Amount", 1},
                                                                     {"ShipKind", kind},
                                                                     {"ShipType", type["Name"]},
+                                                                    // DLG_SHIPREBUILD renders a 3D preview of the
+                                                                    // selected hull; without these the client reads
+                                                                    // an undefined model id and crashes.
+                                                                    {"Model", type["Model"]},
+                                                                    {"ShipModel", type["Model"]},
+                                                                    {"S/SailTex", character().value("SailCloth", 2900000)},
+                                                                    {"S/Flag", 0},
+                                                                    {"RatioSailHP", 100},
                                                                     {"Level", next},
                                                                     {"ShipRebuildCost", (*step)["Silver"]},
                                                                     {"ShipRebuildRes", materials.str()}})));
@@ -96,7 +104,8 @@ void Player::rebuild_ship(int index) {
     if (!shipyard_service())
         return;
     if (!fleet_views.rebuild_open || index < 1 || index > int(fleet_views.rebuild.size())) {
-        send(protocol::system_message("Ask a shipwright to look at your ship first."));
+        send(protocol::system_message(
+            data.text("shipyard.inspectFirst", "Ask a shipwright to look at your ship first.")));
         return;
     }
     auto target = fleet_views.rebuild[index - 1];

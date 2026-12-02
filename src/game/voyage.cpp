@@ -31,8 +31,10 @@ void Player::tick_voyage() {
             }
             if (items.owned("IDName00004590") == 0 && !supplies_warned) {
                 supplies_warned = true;
-                send(protocol::system_message("Your ship has run out of provisions. Buy more from a Docker.",
-                                              1));
+                send(protocol::system_message(
+                    data.text("voyage.outOfProvisions",
+                              "Your ship has run out of provisions. Buy more from a Docker."),
+                    1));
             }
         }
         auto at = motion.now();

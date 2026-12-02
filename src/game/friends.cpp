@@ -8,7 +8,7 @@ void Player::change_friend(std::string name, bool add, bool blacklist) {
         if (auto other = data.world->by_name(name))
             name = other->character()["Name"];
         if (protocol::equal_text(name, character()["Name"])) {
-            send(protocol::system_message("You cannot add yourself."));
+            send(protocol::system_message(data.text("friends.cannotAddSelf", "You cannot add yourself.")));
             return;
         }
         if (std::any_of(names.begin(), names.end(), [&](auto &entry) {

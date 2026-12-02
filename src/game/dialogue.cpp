@@ -22,7 +22,8 @@ int action(const std::string &key) {
                                                   {"WarehouseExpand", 13},
                                                   {"Nobility", 14},
                                                   {"NobilityApply", 15},
-                                                  {"Guild", 200}};
+                                                  {"Guild", 200},
+                                                  {"Profession", 280}};
     return codes.contains(key) ? codes.at(key) : 0;
 }
 std::string option_service(int option) {
@@ -97,7 +98,7 @@ void Player::interact(int target) {
     }
     for (auto &node : data.resources["Nodes"])
         if (node["ObjectId"] == target && node["Scene"] == scene) {
-            if (work && work->kind == "harvest" && work->key == node["Id"])
+            if (work && work->kind == "harvest" && node["Id"] == work->key)
                 return;
             cancel_work();
             pending_talk = 0;
@@ -218,6 +219,8 @@ void Player::choose_option(int target, int option) {
     if (shipyard_option(target, option))
         return;
     if (fleet_option(target, option))
+        return;
+    if (profession_option(target, option))
         return;
     if (option >= 200 && option <= 239) {
         guild_option(target, option);

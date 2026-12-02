@@ -80,7 +80,7 @@ void Player::warehouse_deposit(int view, int slot, int amount) {
         }
     }
     if (!warehouse.store(Items::clone(item, amount))) {
-        send(protocol::system_message("Your warehouse is full."));
+        send(protocol::system_message(data.text("warehouse.full", "Your warehouse is full.")));
         return;
     }
     auto before = character();
@@ -103,7 +103,7 @@ void Player::warehouse_take(int slot, int amount) {
     auto before = character();
     int view = items.type(item["Name"]) == 10 ? 1 : 3;
     if (!items.give(Items::clone(item, amount), view)) {
-        send(protocol::system_message("Your bag is full."));
+        send(protocol::system_message(data.text("inventory.bagFull", "Your bag is full.")));
         return;
     }
     int remaining = item.value("Amount", 1) - amount;

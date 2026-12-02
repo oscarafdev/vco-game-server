@@ -99,7 +99,7 @@ struct Social : Service {
                 auto profiles = state->profiles();
                 for (auto &[name, profile] : profiles.items()) {
                     (void)name;
-                    if (profile.value("Account", std::string{}) == command.at("account") &&
+                    if (command.at("account") == profile.value("Account", std::string{}) &&
                         profile.contains("Zone")) {
                         reply({{"ok", true}, {"found", true}, {"zone", profile.at("Zone")}});
                         return;
